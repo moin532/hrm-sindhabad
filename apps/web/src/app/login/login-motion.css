@@ -181,7 +181,7 @@ html[dir="rtl"] .auth-lux-btn__progress > span {
   inset: 0;
   pointer-events: none;
   background-image: radial-gradient(
-    color-mix(in srgb, #111 16%, transparent) 1px,
+    color-mix(in srgb, var(--gold, #c6a15b) 42%, transparent) 1px,
     transparent 1px
   );
   background-size: 18px 18px;
