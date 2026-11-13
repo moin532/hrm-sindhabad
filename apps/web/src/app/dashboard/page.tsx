@@ -162,7 +162,7 @@ export default function DashboardPage() {
         },
       },
       colors: ["#17232B"],
-      fill: { type: "solid", opacity: 0.92 },
+      fill: { type: "solid", opacity: 1 },
       xaxis: { ...base.xaxis, categories: months },
       legend: { show: false },
     }),

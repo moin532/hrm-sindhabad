@@ -194,7 +194,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         className="flex min-h-screen w-full min-w-0 flex-1 flex-col transition-[margin] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:ms-[var(--shell-sidebar)]"
       >
         <TopNavbar onMenuClick={() => setMobileOpen(true)} />
-        <main className="relative z-0 min-w-0 flex-1 overflow-x-hidden px-[var(--page-gutter)] pb-16 pt-[var(--page-top)]">
+        <main className="relative z-0 min-w-0 flex-1 overflow-x-clip px-[var(--page-gutter)] pb-16 pt-[var(--page-top)]">
           {children}
         </main>
       </div>

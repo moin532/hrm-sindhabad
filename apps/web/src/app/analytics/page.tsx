@@ -350,6 +350,7 @@ export default function AnalyticsHubPage() {
             ? "مؤشرات حية من وحدات القوى العاملة والرواتب والأداء والتعلم والمشاركة — دون بيانات وهمية."
             : "Live KPIs from workforce, payroll, performance, learning, and engagement — no fabricated stats."
         }
+        stickyCondense={false}
         links={[
           {
             label: ar ? "التقارير التشغيلية" : "Operational reports",

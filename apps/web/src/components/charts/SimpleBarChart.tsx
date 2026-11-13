@@ -4,6 +4,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Cell,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -22,33 +23,27 @@ export function SimpleBarChart({ data }: { data: Point[] }) {
           barCategoryGap="28%"
           margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
         >
-          <defs>
-            <linearGradient id="luxBarFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={CHART_COLORS_HEX[0]} stopOpacity={1} />
-              <stop offset="100%" stopColor={CHART_COLORS_HEX[1]} stopOpacity={0.85} />
-            </linearGradient>
-          </defs>
           <CartesianGrid
             strokeDasharray="0"
             vertical={false}
-            stroke="rgba(23,35,43,0.06)"
+            stroke="rgba(23,35,43,0.11)"
           />
           <XAxis
             dataKey="name"
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 11, fill: "#8B8175", fontWeight: 500 }}
+            tick={{ fontSize: 11, fill: "#4A453F", fontWeight: 600 }}
             dy={6}
           />
           <YAxis
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 11, fill: "#8B8175", fontWeight: 500 }}
+            tick={{ fontSize: 11, fill: "#4A453F", fontWeight: 600 }}
             allowDecimals={false}
             width={36}
           />
           <Tooltip
-            cursor={{ fill: "rgba(23,35,43,0.03)" }}
+            cursor={{ fill: "rgba(23,35,43,0.04)" }}
             contentStyle={{
               borderRadius: 14,
               border: "1px solid var(--border-subtle)",
@@ -59,12 +54,14 @@ export function SimpleBarChart({ data }: { data: Point[] }) {
               color: "#17232B",
             }}
           />
-          <Bar
-            dataKey="value"
-            fill="url(#luxBarFill)"
-            radius={[9, 9, 0, 0]}
-            maxBarSize={42}
-          />
+          <Bar dataKey="value" radius={[8, 8, 0, 0]} maxBarSize={44}>
+            {data.map((_, i) => (
+              <Cell
+                key={`bar-${i}`}
+                fill={CHART_COLORS_HEX[i % CHART_COLORS_HEX.length]}
+              />
+            ))}
+          </Bar>
         </BarChart>
       </ResponsiveContainer>
     </div>

@@ -7,10 +7,10 @@ const toneStyles: Record<
   { wrap: string; iconBg: string; title: string; bar: string }
 > = {
   success: {
-    wrap: "border-[var(--semantic-success)]/80 bg-white shadow-[0_12px_40px_-12px_rgba(5,150,105,0.35)]",
-    iconBg: "bg-[var(--semantic-success-bg)] text-white",
-    title: "text-[var(--semantic-success-fg)]",
-    bar: "bg-[var(--semantic-success-bg)]",
+    wrap: "border-[var(--semantic-success)]/80 bg-white shadow-[0_12px_40px_-12px_rgba(79,87,48,0.28)]",
+    iconBg: "bg-[var(--color-success-bg)] text-[var(--color-success-text)]",
+    title: "text-[var(--color-success-text)]",
+    bar: "bg-[var(--olive-500)]",
   },
   error: {
     wrap: "border-red-200/80 bg-white shadow-[0_12px_40px_-12px_rgba(220,38,38,0.3)]",

@@ -699,6 +699,14 @@ export const navGroups: NavGroup[] = [
         audience: ["admin"],
       },
       {
+        labelEn: "Style guide",
+        labelAr: "دليل الأسلوب",
+        href: "/settings/style-guide",
+        icon: Library,
+        anyOf: ["settings.read", "settings.write"],
+        audience: ["admin"],
+      },
+      {
         labelEn: "Workflows",
         labelAr: "مسارات الاعتماد",
         href: "/workflows",

@@ -2845,12 +2845,26 @@ html[dir="rtl"] .gahwa-card__art .gahwa-pour {
 }
 
 .apexcharts-legend-text {
-  color: var(--text-secondary) !important;
+  color: var(--stone-800, #4a453f) !important;
   font-size: 12px !important;
+  font-weight: 600 !important;
 }
 
 .apexcharts-gridline {
   stroke-dasharray: 0 !important;
+  stroke: rgba(23, 35, 43, 0.11) !important;
+}
+
+.apexcharts-bar-area,
+.apexcharts-series path.apexcharts-bar-area,
+.apexcharts-pie-area {
+  fill-opacity: 1 !important;
+}
+
+.apexcharts-xaxis text,
+.apexcharts-yaxis text {
+  fill: #4a453f !important;
+  font-weight: 600 !important;
 }
 
 .auth-stage {
@@ -3901,11 +3915,19 @@ html[dir="rtl"] .folder-tabs__panel {
 
 .folder-tabs__bar.is-sticky {
   position: sticky;
-  top: calc(var(--lux-header-offset, 4.75rem) + 0.35rem);
-  z-index: 24;
-  padding-top: 0.35rem;
-  /* No solid band behind the tab labels — page cream shows through */
-  background: transparent;
+  /* Sit snug under the floating header — avoid a large cream gap */
+  top: calc(var(--lux-header-offset, 5.35rem) + 0.15rem);
+  z-index: 45;
+  padding-block: 0.2rem 0.15rem;
+  margin-block: -0.1rem;
+  background: color-mix(in srgb, var(--cream-100, #faf9f6) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* When the condensed page-hero pill is showing, tuck tabs just under it */
+html.is-page-hero-stuck .folder-tabs__bar.is-sticky {
+  top: calc(var(--lux-header-offset, 5.35rem) + 3.05rem);
 }
 
 @keyframes folder-card-in {
@@ -4560,7 +4582,7 @@ html[dir="rtl"] .page-hero__link-pill:hover svg {
 
 .page-hero-sticky {
   position: fixed;
-  top: calc(0.85rem + 4.35rem + 0.45rem);
+  top: calc(var(--lux-header-offset, 5.35rem) + 0.2rem);
   inset-inline-start: 0.85rem;
   inset-inline-end: 0.85rem;
   z-index: 50;

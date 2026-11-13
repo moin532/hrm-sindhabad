@@ -116,8 +116,19 @@ export function PageHero({
       { rootMargin: "-72px 0px 0px 0px", threshold: 0 },
     );
     obs.observe(el);
-    return () => obs.disconnect();
+    return () => {
+      obs.disconnect();
+      document.documentElement.classList.remove("is-page-hero-stuck");
+    };
   }, [stickyCondense, variant]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle(
+      "is-page-hero-stuck",
+      Boolean(stickyCondense && stuck && variant !== "compact"),
+    );
+    return () => document.documentElement.classList.remove("is-page-hero-stuck");
+  }, [stickyCondense, stuck, variant]);
 
   useEffect(() => {
     if (!moreOpen) return;

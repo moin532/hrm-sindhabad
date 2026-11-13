@@ -148,15 +148,8 @@ export function AnalyticsChart({
           lineCap: "round" as const,
         },
         fill: {
-          type: "gradient",
-          gradient: {
-            shade: "light",
-            type: "diagonal1",
-            shadeIntensity: 0.4,
-            opacityFrom: 1,
-            opacityTo: 0.78,
-            stops: [0, 50, 100],
-          },
+          type: "solid",
+          opacity: 1,
         },
         tooltip: {
           y: {
@@ -175,9 +168,9 @@ export function AnalyticsChart({
       },
       stroke: {
         curve: "smooth" as const,
-        width: chartType === "line" || chartType === "area" ? 2.5 : 0,
+        width: chartType === "line" || chartType === "area" ? 3 : 0,
       },
-      fill: chartType === "area" ? areaFill(0.32, 0.02) : base.fill,
+      fill: chartType === "area" ? areaFill(0.42, 0.06) : { type: "solid", opacity: 1 },
       plotOptions:
         chartType === "bar"
           ? {

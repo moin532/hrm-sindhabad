@@ -62,10 +62,25 @@
   --gold-bronze: #9a7b4f;
   --champagne-glow: rgba(198, 161, 91, 0.14);
 
-  /* Muted semantic tones (warm, desaturated) */
-  --semantic-success: #6f8f78;
-  --semantic-success-bg: #eef3ef;
-  --semantic-success-fg: #3f5a46;
+  /*
+   * Olive scale — supporting color for meaning only
+   * (success / positive / present / growth). Never brand or primary actions.
+   * Tuned between Forest #123B2C and Antique Gold #B78B45; yellow-green earthy, not lime.
+   */
+  --olive-50: #f4f5ec;
+  --olive-100: #eef0e2;
+  --olive-300: #b5bb8e;
+  --olive-500: #707a45;
+  --olive-700: #4f5730;
+
+  /* Muted semantic tones (warm, desaturated) — success = olive */
+  --semantic-success: var(--olive-500);
+  --semantic-success-bg: var(--olive-100);
+  --semantic-success-fg: var(--olive-700);
+  --color-success: var(--olive-500);
+  --color-success-bg: var(--olive-100);
+  --color-success-text: var(--olive-700);
+  --color-positive: var(--olive-700);
   --semantic-warning: #b8924a;
   --semantic-warning-bg: #f7f0e2;
   --semantic-warning-fg: #7a6240;
@@ -93,8 +108,8 @@
   --avatar-3-fg: #6e675e;
   --avatar-4-bg: #f0ebe3;
   --avatar-4-fg: #7a6240;
-  --avatar-5-bg: #e6ebe8;
-  --avatar-5-fg: #3f5a46;
+  --avatar-5-bg: var(--olive-100);
+  --avatar-5-fg: var(--olive-700);
   --avatar-6-bg: #eceae7;
   --avatar-6-fg: #4a453f;
 
@@ -127,6 +142,8 @@
 
   --page-gutter: clamp(1.25rem, 2.5vw, 2.75rem);
   --page-top: 6.75rem;
+  /* Floating lux header: inset 0.85rem + bar ~4.5rem */
+  --lux-header-offset: calc(0.85rem + 4.5rem);
   --stack-gap: 1.75rem;
   --section-gap: 2.25rem;
   --grid-gutter: 1rem;
@@ -154,20 +171,38 @@
   --menu-bg: #ffffff;
   --text-color: #17232b;
 
-  /* Charts — theme palette (status-aware extras included) */
+  /*
+   * Charts — Forest/charcoal → Olive → Sand Gold → Antique Gold → tints
+   */
   --chart-1: #17232b;
-  --chart-2: #c6a15b;
-  --chart-3: #9a7b4f;
-  --chart-4: #d8bd86;
-  --chart-5: #8b8175;
-  --chart-6: #6e7a84;
-  --chart-7: #6f8f78;
+  --chart-2: var(--olive-500);
+  --chart-3: #d8bd86;
+  --chart-4: #c6a15b;
+  --chart-5: var(--olive-300);
+  --chart-6: #8b8175;
+  --chart-7: #9a7b4f;
   --chart-8: #a45a4a;
+  --chart-olive-1: var(--olive-500);
+  --chart-olive-2: var(--olive-300);
   --chart-grid: rgba(23, 35, 43, 0.06);
   --chart-label: #8b8175;
-  --chart-present: #6f8f78;
+  --chart-present: var(--olive-500);
   --chart-absent: #a45a4a;
   --chart-leave: #c6a15b;
   --chart-remote: #6e7a84;
   --chart-late: #b8924a;
+}
+
+/* Dark surfaces (optional): lighter olive for icons/text, softened chip fills */
+[data-theme="dark"] {
+  --semantic-success: var(--olive-300);
+  --semantic-success-bg: color-mix(in srgb, var(--olive-500) 28%, transparent);
+  --semantic-success-fg: var(--olive-300);
+  --color-success: var(--olive-300);
+  --color-success-bg: color-mix(in srgb, var(--olive-500) 28%, transparent);
+  --color-success-text: var(--olive-300);
+  --color-positive: var(--olive-300);
+  --chart-present: var(--olive-300);
+  --chart-olive-1: var(--olive-300);
+  --chart-olive-2: color-mix(in srgb, var(--olive-500) 55%, #fff);
 }

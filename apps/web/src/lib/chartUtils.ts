@@ -1,4 +1,4 @@
-/** Shared luxury Apex chart theme — charcoal · gold · warm neutrals. */
+/** Shared luxury Apex chart theme — charcoal · olive · gold. */
 
 export const CHART_COLORS = [
   "var(--chart-1)",
@@ -13,18 +13,18 @@ export const CHART_COLORS = [
 
 /** Resolved hex for libraries that cannot read CSS variables at paint time */
 export const CHART_COLORS_HEX = [
-  "#17232B",
-  "#C6A15B",
-  "#9A7B4F",
-  "#D8BD86",
-  "#8B8175",
-  "#6E7A84",
-  "#6F8F78",
-  "#A45A4A",
+  "#17232B", // charcoal / forest
+  "#707A45", // olive-500
+  "#D8BD86", // sand gold
+  "#C6A15B", // antique gold
+  "#B5BB8E", // olive-300
+  "#8B8175", // taupe
+  "#9A7B4F", // bronze
+  "#A45A4A", // brick
 ];
 
 export const CHART_STATUS = {
-  present: "#6F8F78",
+  present: "#707A45",
   absent: "#A45A4A",
   leave: "#C6A15B",
   remote: "#6E7A84",
@@ -55,7 +55,7 @@ export function baseChartOptions(accent = "#17232B"): ApexBase {
       background: "transparent",
       zoom: { enabled: false },
       fontFamily: "inherit",
-      foreColor: "#8B8175",
+      foreColor: "#4A453F",
       animations: {
         enabled: !reduce,
         easing: "easeinout",
@@ -65,10 +65,10 @@ export function baseChartOptions(accent = "#17232B"): ApexBase {
       },
       dropShadow: {
         enabled: true,
-        top: 6,
+        top: 4,
         left: 0,
-        blur: 10,
-        opacity: 0.08,
+        blur: 8,
+        opacity: 0.14,
         color: "#17232B",
       },
     },
@@ -76,33 +76,25 @@ export function baseChartOptions(accent = "#17232B"): ApexBase {
     dataLabels: { enabled: false },
     stroke: {
       curve: "smooth",
-      width: 2.5,
+      width: 3,
       lineCap: "round",
       colors: undefined,
     },
     grid: {
-      borderColor: "rgba(23,35,43,0.06)",
+      borderColor: "rgba(23,35,43,0.11)",
       strokeDashArray: 0,
       padding: { left: 8, right: 8, top: 8, bottom: 0 },
       xaxis: { lines: { show: false } },
       yaxis: { lines: { show: true } },
     },
     states: {
-      hover: { filter: { type: "lighten", value: 0.06 } },
+      hover: { filter: { type: "darken", value: 0.08 } },
       active: { filter: { type: "none" } },
     },
+    /* Solid fills by default — bars/donuts stay bold; area charts override via areaFill() */
     fill: {
-      type: "gradient",
-      gradient: {
-        shade: "light",
-        type: "vertical",
-        shadeIntensity: 0.35,
-        gradientToColors: undefined,
-        inverseColors: false,
-        opacityFrom: 0.95,
-        opacityTo: 0.72,
-        stops: [0, 55, 100],
-      },
+      type: "solid",
+      opacity: 1,
     },
     markers: {
       size: 0,
@@ -120,35 +112,35 @@ export function baseChartOptions(accent = "#17232B"): ApexBase {
       position: "top",
       horizontalAlign: "right",
       fontSize: "12px",
-      fontWeight: 500,
-      markers: { width: 8, height: 8, radius: 8 },
+      fontWeight: 600,
+      markers: { width: 9, height: 9, radius: 9 },
       itemMargin: { horizontal: 12, vertical: 0 },
-      labels: { colors: "#8B8175" },
+      labels: { colors: "#4A453F" },
     },
     xaxis: {
       labels: {
-        style: { colors: "#8B8175", fontSize: "11px", fontWeight: 500 },
+        style: { colors: "#4A453F", fontSize: "11px", fontWeight: 600 },
         offsetY: 2,
       },
       axisBorder: { show: false },
       axisTicks: { show: false },
       crosshairs: {
         show: true,
-        stroke: { color: "rgba(23,35,43,0.12)", width: 1, dashArray: 0 },
+        stroke: { color: "rgba(23,35,43,0.18)", width: 1, dashArray: 0 },
       },
       tooltip: { enabled: false },
     },
     yaxis: {
       labels: {
-        style: { colors: "#8B8175", fontSize: "11px", fontWeight: 500 },
+        style: { colors: "#4A453F", fontSize: "11px", fontWeight: 600 },
         offsetX: -4,
       },
     },
     plotOptions: {
       bar: {
-        borderRadius: 9,
+        borderRadius: 8,
         borderRadiusApplication: "end",
-        columnWidth: "46%",
+        columnWidth: "48%",
         dataLabels: { position: "top" },
       },
       pie: {
@@ -157,15 +149,15 @@ export function baseChartOptions(accent = "#17232B"): ApexBase {
         offsetY: 4,
         dataLabels: { offset: 0 },
         donut: {
-          size: "74%",
+          size: "72%",
           background: "transparent",
           labels: {
             show: true,
             name: {
               show: true,
               fontSize: "12px",
-              fontWeight: 500,
-              color: "#8B8175",
+              fontWeight: 600,
+              color: "#4A453F",
               offsetY: -2,
             },
             value: {
@@ -180,7 +172,7 @@ export function baseChartOptions(accent = "#17232B"): ApexBase {
               label: "Total",
               fontSize: "11px",
               fontWeight: 600,
-              color: "#8B8175",
+              color: "#4A453F",
             },
           },
         },
@@ -189,8 +181,8 @@ export function baseChartOptions(accent = "#17232B"): ApexBase {
   };
 }
 
-/** Soft area fill — champagne gold wash */
-export function areaFill(opacityFrom = 0.32, opacityTo = 0.02) {
+/** Soft area fill — champagne gold wash (area charts only) */
+export function areaFill(opacityFrom = 0.42, opacityTo = 0.06) {
   return {
     type: "gradient",
     gradient: {
@@ -219,15 +211,8 @@ export function donutOptions(overrides: ApexBase = {}): ApexBase {
       lineCap: "round",
     },
     fill: {
-      type: "gradient",
-      gradient: {
-        shade: "light",
-        type: "diagonal1",
-        shadeIntensity: 0.4,
-        opacityFrom: 1,
-        opacityTo: 0.78,
-        stops: [0, 50, 100],
-      },
+      type: "solid",
+      opacity: 1,
     },
     ...overrides,
   };
