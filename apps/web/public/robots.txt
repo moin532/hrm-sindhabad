@@ -1,0 +1,8 @@
+# MASTER KEY HR360 — private HRMS. Do not index authenticated application surfaces.
+User-agent: *
+Disallow: /
+
+# Public exceptions (thin surfaces only; still no confidential employee data)
+Allow: /login
+Allow: /learn/
+Allow: /documents/verify/

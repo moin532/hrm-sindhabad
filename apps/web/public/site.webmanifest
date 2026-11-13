@@ -1,0 +1,27 @@
+{
+  "name": "ELECTI HR",
+  "short_name": "ELECTI",
+  "name_ar": "إلكتي إتش آر",
+  "short_name_ar": "إلكتي",
+  "description": "AI-powered bilingual HRMS for Saudi Arabia",
+  "start_url": "/login",
+  "display": "standalone",
+  "background_color": "#faf9f6",
+  "theme_color": "#faf9f6",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

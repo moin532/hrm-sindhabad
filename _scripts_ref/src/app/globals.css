@@ -1,0 +1,5 @@
+@layer theme, base, components, utilities;
+
+/* Tailwind theme + utilities only: preflight would override the ported site styles. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);

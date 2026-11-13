@@ -1,0 +1,262 @@
+/* Luxury Find Parts theme (aligned with PDP) */
+.p-parts_hero {
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.18) 42%, rgba(0, 0, 0, 0.68) 100%),
+    var(--parts-hero-bg);
+  background-size: cover;
+  background-position: center top;
+  min-height: 100vh;
+  min-height: 100svh;
+  height: 100vh;
+  height: 100svh;
+  padding: 96px 24px 48px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+@media only screen and (max-width: 991px) {
+  .p-parts_hero {
+    background-image:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.18) 42%, rgba(0, 0, 0, 0.68) 100%),
+      var(--parts-hero-bg-mobile);
+    background-size: cover;
+    background-position: center top;
+    min-height: 100vh;
+    min-height: 100svh;
+    height: 100vh;
+    height: 100svh;
+    padding: 88px 16px 36px;
+  }
+}
+.p-parts_hero_wrapper {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+}
+.p-parts_hero_eyebrow {
+  margin: 0;
+  color: #f0c24b;
+  font-family: medium;
+  font-size: clamp(13px, 1.4vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  line-height: 1;
+  text-align: center;
+}
+.p-parts_hero_title,
+.p-parts_hero_rule {
+  display: none;
+}
+.p-parts_hero_search {
+  width: 100%;
+}
+.p-parts_results {
+  background: linear-gradient(180deg, #fafafa 0%, #fff 36%, #fff 100%);
+  margin-top: 0;
+  padding-top: 72px;
+  padding-bottom: 96px;
+}
+@media only screen and (max-width: 991px) {
+  .p-parts_results {
+    margin-top: 0;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .p-parts_results {
+    margin-top: 0;
+    padding-top: 48px;
+  }
+}
+.p-parts_search_card {
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  border-radius: 4px;
+  padding: 28px 28px 24px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.08);
+}
+@media only screen and (max-width: 767px) {
+  .p-parts_search_card {
+    border-radius: 4px;
+    padding: 20px 16px;
+  }
+}
+.p-parts_search_dual_label {
+  font-family: medium;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: #8a8a8a;
+}
+.p-parts_search_dual_label_active {
+  color: #111;
+}
+.p-parts_search_input {
+  background: #f5f5f5;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  border-radius: 2px;
+  font-size: 15px;
+}
+.p-parts_search_input:focus,
+.p-parts_search_input:active {
+  border-color: var(--HexL-main, #d12017);
+  background: #fff;
+}
+.p-parts_search_btn {
+  border: 1px solid #111;
+  border-radius: 2px;
+  background: #111;
+  color: #fff;
+  letter-spacing: 0.14em;
+  font-family: medium;
+  font-weight: 500;
+  font-size: 12px;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+.p-parts_search_btn:hover {
+  background: #fff;
+  color: #111;
+  border-color: #111;
+}
+.p-parts_search_btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+.p-parts_search_help {
+  color: var(--HexL-main, #d12017);
+}
+.p-parts_filters_title {
+  letter-spacing: 0.16em;
+  font-family: medium;
+  font-weight: 500;
+  font-size: 12px;
+  color: #8a8a8a;
+}
+.p-parts_filter_group_title {
+  letter-spacing: 0.14em;
+  font-family: medium;
+  font-weight: 500;
+  color: #8a8a8a;
+}
+.p-parts_filter_chip {
+  background: #111;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
+}
+.p-parts_filter_checkbox {
+  border-radius: 2px;
+}
+.p-parts_filter_checkbox:checked {
+  background-color: var(--HexL-main, #d12017);
+  border-color: var(--HexL-main, #d12017);
+}
+.p-parts_filters_mobile {
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  border-radius: 4px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
+}
+.p-parts_list_head {
+  border-bottom-color: rgba(17, 17, 17, 0.08);
+  margin-bottom: 8px;
+  padding-bottom: 20px;
+}
+.p-parts_list_title {
+  color: #111;
+  font-family: semibold;
+  font-size: clamp(22px, 2.4vw, 28px);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.p-parts_list_count {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: medium;
+  font-size: 11px;
+  color: #8a8a8a;
+}
+.p-parts_card {
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  border-radius: 4px;
+  margin-bottom: 12px;
+  padding: 22px 24px;
+  background: #fff;
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.p-parts_card:hover {
+  background: #fff;
+  border-color: rgba(17, 17, 17, 0.16);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+.p-parts_card_name {
+  color: #111;
+  font-family: medium;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.p-parts_card_tag {
+  border-radius: 2px;
+  background: #f5f5f5;
+  border-color: rgba(17, 17, 17, 0.08);
+  color: #5a5a5a;
+}
+.p-parts_card_status {
+  border-radius: 2px;
+  letter-spacing: 0.08em;
+  font-family: medium;
+  font-weight: 500;
+}
+.p-parts_card_link {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: medium;
+  font-size: 12px;
+  font-weight: 500;
+  color: #111;
+  gap: 10px;
+  transition:
+    color 0.25s ease,
+    gap 0.25s ease;
+}
+.p-parts_card_link:hover {
+  color: var(--HexL-main, #d12017);
+  gap: 14px;
+}
+.p-parts_view_more_btn {
+  border: 1px solid #111;
+  border-radius: 2px;
+  background: transparent;
+  color: #111;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-family: medium;
+  font-weight: 500;
+  font-size: 12px;
+  padding: 12px 28px;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.p-parts_view_more_btn:hover {
+  background: #111;
+  color: #fff;
+}
+.p-serial_help_drawer {
+  border-radius: 0;
+  box-shadow: -18px 0 48px rgba(0, 0, 0, 0.18);
+}
+.p-serial_help_header h3 {
+  font-family: semibold;
+  letter-spacing: -0.02em;
+}

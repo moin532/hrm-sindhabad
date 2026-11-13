@@ -1,0 +1,3500 @@
+{
+ "working-device-hydraulic-system": {
+  "diagramImage": "/images/parts/working-device-hydraulic-system_1.jpg",
+  "imageAlt": "Tilt Cylinder",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbf5be897bf90122ef0",
+    "sortOrder": 1,
+    "partNumber": "W053025650",
+    "partName": "Tilt Cylinder",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002965",
+    "image": "/images/parts/working-device-hydraulic-system_1.jpg",
+    "imageAlt": "Tilt Cylinder"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ef1",
+    "sortOrder": 2,
+    "partNumber": "Qlwzg077-002218",
+    "partName": "Right Angle Adjustable Joint",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002966",
+    "image": "/images/parts/working-device-hydraulic-system_2.jpg",
+    "imageAlt": "Right Angle Adjustable Joint"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e77",
+    "sortOrder": 3,
+    "partNumber": "Z065100120",
+    "partName": "Skip Cylinder Tubing",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002967",
+    "image": "/images/parts/working-device-hydraulic-system_3.jpg",
+    "imageAlt": "Skip Cylinder Tubing"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e78",
+    "sortOrder": 4,
+    "partNumber": "Z065100010",
+    "partName": "Lifting Cylinder Tubing",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002968",
+    "image": "/images/parts/working-device-hydraulic-system_4.jpg",
+    "imageAlt": "Lifting Cylinder Tubing"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e79",
+    "sortOrder": 5,
+    "partNumber": "Z064240240",
+    "partName": "Work Valve Into The Oil Pipe",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002969",
+    "image": "/images/parts/working-device-hydraulic-system_5.jpg",
+    "imageAlt": "Work Valve Into The Oil Pipe"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e7a",
+    "sortOrder": 6,
+    "partNumber": "Z062100570",
+    "partName": "Right Dump Cylinder Small Cavity Hard Tube",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002970",
+    "image": "/images/parts/working-device-hydraulic-system_6.jpg",
+    "imageAlt": "Right Dump Cylinder Small Cavity Hard Tube"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e7b",
+    "sortOrder": 7,
+    "partNumber": "W053025600",
+    "partName": "Lifting Cylinder",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002971",
+    "image": "/images/parts/working-device-hydraulic-system_7.jpg",
+    "imageAlt": "Lifting Cylinder"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e7c",
+    "sortOrder": 8,
+    "partNumber": "Z062100346",
+    "partName": "Lifting Cylinder Small Cavity Hard Tube",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002972",
+    "image": "/images/parts/working-device-hydraulic-system_8.jpg",
+    "imageAlt": "Lifting Cylinder Small Cavity Hard Tube"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e7d",
+    "sortOrder": 9,
+    "partNumber": "Z062100550",
+    "partName": "Big Cavity Hard Tube Of Dump Cylinder",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002973",
+    "image": "/images/parts/working-device-hydraulic-system_9.jpg",
+    "imageAlt": "Big Cavity Hard Tube Of Dump Cylinder"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e7e",
+    "sortOrder": 10,
+    "partNumber": "Z062100305",
+    "partName": "Lifting Cylinder Large Cavity Hard Tube",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002974",
+    "image": "/images/parts/working-device-hydraulic-system_10.jpg",
+    "imageAlt": "Lifting Cylinder Large Cavity Hard Tube"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e7f",
+    "sortOrder": 11,
+    "partNumber": "Z065100070",
+    "partName": "Right Bucket Small Cavity Into The Oil Pipe",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002975",
+    "image": "/images/parts/working-device-hydraulic-system_11.jpg",
+    "imageAlt": "Right Bucket Small Cavity Into The Oil Pipe"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e80",
+    "sortOrder": 12,
+    "partNumber": "Z065100090",
+    "partName": "Right Dump Cylinder Large Cavity Into The Oil Pipe",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002976",
+    "image": "/images/parts/working-device-hydraulic-system_12.jpg",
+    "imageAlt": "Right Dump Cylinder Large Cavity Into The Oil Pipe"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e82",
+    "sortOrder": 13,
+    "partNumber": "Z064100124",
+    "partName": "Right Lift Cylinder Small Cavity Into The Tubing",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002977",
+    "image": "/images/parts/working-device-hydraulic-system_13.jpg",
+    "imageAlt": "Right Lift Cylinder Small Cavity Into The Tubing"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e83",
+    "sortOrder": 14,
+    "partNumber": "Z064100144",
+    "partName": "Right Lift Cylinder Large Cavity Into The Oil Pipe",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002978",
+    "image": "/images/parts/working-device-hydraulic-system_14.jpg",
+    "imageAlt": "Right Lift Cylinder Large Cavity Into The Oil Pipe"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e84",
+    "sortOrder": 15,
+    "partNumber": "Qlwzg079-202222",
+    "partName": "Three-way Connector",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002979",
+    "image": "/images/parts/working-device-hydraulic-system_15.jpg",
+    "imageAlt": "Three-way Connector"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e85",
+    "sortOrder": 16,
+    "partNumber": "W070300090",
+    "partName": "Triple Loading Valve",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002980",
+    "image": "/images/parts/working-device-hydraulic-system_16.jpg",
+    "imageAlt": "Triple Loading Valve"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e86",
+    "sortOrder": 17,
+    "partNumber": "Z062240010",
+    "partName": "Working Valve Outlet Pipe 1",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002981",
+    "image": "/images/parts/working-device-hydraulic-system_17.jpg",
+    "imageAlt": "Working Valve Outlet Pipe 1"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e87",
+    "sortOrder": 18,
+    "partNumber": "Qlwzg074-003633",
+    "partName": "Direct Connection",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002982",
+    "image": "/images/parts/working-device-hydraulic-system_18.jpg",
+    "imageAlt": "Direct Connection"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e88",
+    "sortOrder": 19,
+    "partNumber": "Z020100200",
+    "partName": "Joint",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002983",
+    "image": "/images/parts/working-device-hydraulic-system_19.jpg",
+    "imageAlt": "Joint"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e89",
+    "sortOrder": 20,
+    "partNumber": "Z062240050",
+    "partName": "Working Valve Outlet Pipe 3",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002984",
+    "image": "/images/parts/working-device-hydraulic-system_20.jpg",
+    "imageAlt": "Working Valve Outlet Pipe 3"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e8a",
+    "sortOrder": 21,
+    "partNumber": "Z062240212",
+    "partName": "Working Valve Return pipe",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002985",
+    "image": "/images/parts/working-device-hydraulic-system_21.jpg",
+    "imageAlt": "Working Valve Return pipe"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e8b",
+    "sortOrder": 22,
+    "partNumber": "Z064100180",
+    "partName": "Working Valve Outlet pipe 2",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002986",
+    "image": "/images/parts/working-device-hydraulic-system_22.jpg",
+    "imageAlt": "Working Valve Outlet pipe 2"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e8d",
+    "sortOrder": 23,
+    "partNumber": "Z062100164",
+    "partName": "Left Lift Cylinder Large Cavity Into Hard Oil Tube",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002987",
+    "image": "/images/parts/working-device-hydraulic-system_23.jpg",
+    "imageAlt": "Left Lift Cylinder Large Cavity Into Hard Oil Tube"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e8e",
+    "sortOrder": 24,
+    "partNumber": "Z062100144",
+    "partName": "Left Lift Cylinder Small Cavity Into Hard Oil Tube",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002988",
+    "image": "/images/parts/working-device-hydraulic-system_24.jpg",
+    "imageAlt": "Left Lift Cylinder Small Cavity Into Hard Oil Tube"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e8f",
+    "sortOrder": 25,
+    "partNumber": "Z065100050",
+    "partName": "Left Dump Cylinder Large Cavity Into The Oil Pipe",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002989",
+    "image": "/images/parts/working-device-hydraulic-system_25.jpg",
+    "imageAlt": "Left Dump Cylinder Large Cavity Into The Oil Pipe"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e90",
+    "sortOrder": 26,
+    "partNumber": "Z064100162",
+    "partName": "Pressure Plate",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002990",
+    "image": "/images/parts/working-device-hydraulic-system_26.jpg",
+    "imageAlt": "Pressure Plate"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e91",
+    "sortOrder": 27,
+    "partNumber": "Z065100031",
+    "partName": "Left Dump Cylinder Small Cavity Into The Oil Pipe",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002991",
+    "image": "/images/parts/working-device-hydraulic-system_27.jpg",
+    "imageAlt": "Left Dump Cylinder Small Cavity Into The Oil Pipe"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e92",
+    "sortOrder": 28,
+    "partNumber": "Z062100600",
+    "partName": "Left Dump Cylinder Small Cavity Hard Tube",
+    "categoryName": "Working Device Hydraulic System",
+    "qty": 1,
+    "slug": "hexl002992",
+    "image": "/images/parts/working-device-hydraulic-system_28.jpg",
+    "imageAlt": "Left Dump Cylinder Small Cavity Hard Tube"
+   }
+  ]
+ },
+ "variable-plunger-pump": {
+  "diagramImage": "/images/parts/variable-plunger-pump_1.jpg",
+  "imageAlt": "Screw Plug Dccs10007-7/8-14 Unf&",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbf5be897bf90122ea5",
+    "sortOrder": 1,
+    "partNumber": "B00003",
+    "partName": "Screw Plug Dccs10007-7/8-14 Unf&",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002870",
+    "image": "/images/parts/variable-plunger-pump_1.jpg",
+    "imageAlt": "Screw Plug Dccs10007-7/8-14 Unf&"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eb0",
+    "sortOrder": 2,
+    "partNumber": "B000600048",
+    "partName": "Seal",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002871",
+    "image": "/images/parts/variable-plunger-pump_2.jpg",
+    "imageAlt": "Seal"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ebb",
+    "sortOrder": 3,
+    "partNumber": "1280000059",
+    "partName": "Control Valve Zvkdrsva10-280.-1/14&",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002872",
+    "image": "/images/parts/variable-plunger-pump_3.jpg",
+    "imageAlt": "Control Valve Zvkdrsva10-280.-1/14&"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ec6",
+    "sortOrder": 4,
+    "partNumber": "B040200007",
+    "partName": "Zyl.schr.m 6x 30 -10.9 Din 912 #15.5nm",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002873",
+    "image": "/images/parts/variable-plunger-pump_4.jpg",
+    "imageAlt": "Zyl.schr.m 6x 30 -10.9 Din 912 #15.5nm"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ed1",
+    "sortOrder": 5,
+    "partNumber": "Bo10100002",
+    "partName": "Seal Screw Rnm02132-7/16-20unf",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002874",
+    "image": "/images/parts/variable-plunger-pump_5.jpg",
+    "imageAlt": "Seal Screw Rnm02132-7/16-20unf"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122edc",
+    "sortOrder": 6,
+    "partNumber": "Bo20100007",
+    "partName": "Screw Plug Zn10007-7/16-20-fkm",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002875",
+    "image": "/images/parts/variable-plunger-pump_6.jpg",
+    "imageAlt": "Screw Plug Zn10007-7/16-20-fkm"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ee7",
+    "sortOrder": 7,
+    "partNumber": "1200100004",
+    "partName": "Compression Spring",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002876",
+    "image": "/images/parts/variable-plunger-pump_7.jpg",
+    "imageAlt": "Compression Spring"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e76",
+    "sortOrder": 8,
+    "partNumber": "L280000023",
+    "partName": "Control Valve La8ds",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002877",
+    "image": "/images/parts/variable-plunger-pump_8.jpg",
+    "imageAlt": "Control Valve La8ds"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e81",
+    "sortOrder": 9,
+    "partNumber": "B040100001",
+    "partName": "Screw Plug Zn10001-m10x1-f-st",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002878",
+    "image": "/images/parts/variable-plunger-pump_9.jpg",
+    "imageAlt": "Screw Plug Zn10001-m10x1-f-st"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e8c",
+    "sortOrder": 10,
+    "partNumber": "L200100006",
+    "partName": "Bearing Shell A10v 63/53l",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002879",
+    "image": "/images/parts/variable-plunger-pump_10.jpg",
+    "imageAlt": "Bearing Shell A10v 63/53l"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e93",
+    "sortOrder": 11,
+    "partNumber": "1200100329",
+    "partName": "Swash Plate Lx10v072/53l",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002880",
+    "image": "/images/parts/variable-plunger-pump_11.jpg",
+    "imageAlt": "Swash Plate Lx10v072/53l"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e94",
+    "sortOrder": 12,
+    "partNumber": "L200100007",
+    "partName": "Pressure Spring",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002881",
+    "image": "/images/parts/variable-plunger-pump_12.jpg",
+    "imageAlt": "Pressure Spring"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e95",
+    "sortOrder": 13,
+    "partNumber": "L200100008",
+    "partName": "Ball Stop",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002882",
+    "image": "/images/parts/variable-plunger-pump_13.jpg",
+    "imageAlt": "Ball Stop"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e96",
+    "sortOrder": 14,
+    "partNumber": "1200100246",
+    "partName": "Piston Pad Lx10vn085/53",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002883",
+    "image": "/images/parts/variable-plunger-pump_14.jpg",
+    "imageAlt": "Piston Pad Lx10vn085/53"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e97",
+    "sortOrder": 15,
+    "partNumber": "L200100018",
+    "partName": "Retaining Ball",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002884",
+    "image": "/images/parts/variable-plunger-pump_15.jpg",
+    "imageAlt": "Retaining Ball"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e98",
+    "sortOrder": 16,
+    "partNumber": "L200100242",
+    "partName": "Cylinder",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002885",
+    "image": "/images/parts/variable-plunger-pump_16.jpg",
+    "imageAlt": "Cylinder"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e99",
+    "sortOrder": 17,
+    "partNumber": "B050600002",
+    "partName": "Pressure Pin A10 71",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002886",
+    "image": null,
+    "imageAlt": "Pressure Pin A10 71"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e9b",
+    "sortOrder": 18,
+    "partNumber": "L200100016",
+    "partName": "Back-up Plate",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002887",
+    "image": "/images/parts/variable-plunger-pump_18.jpg",
+    "imageAlt": "Back-up Plate"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e9c",
+    "sortOrder": 19,
+    "partNumber": "L200100015",
+    "partName": "Compression Spring A10v63-tw-36.00 4.758",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002888",
+    "image": "/images/parts/variable-plunger-pump_19.jpg",
+    "imageAlt": "Compression Spring A10v63-tw-36.00 4.758"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e9d",
+    "sortOrder": 20,
+    "partNumber": "B060600001",
+    "partName": "Retaining Ring Jv42",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002889",
+    "image": "/images/parts/variable-plunger-pump_20.jpg",
+    "imageAlt": "Retaining Ring Jv42"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e9e",
+    "sortOrder": 21,
+    "partNumber": "B000000001",
+    "partName": "R-ring Dkar0011-7.65x1.68-v8",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002890",
+    "image": "/images/parts/variable-plunger-pump_21.jpg",
+    "imageAlt": "R-ring Dkar0011-7.65x1.68-v8"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e9f",
+    "sortOrder": 22,
+    "partNumber": "B040200009",
+    "partName": "Hexagon Screw Din933-m12x16-8.8",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002891",
+    "image": "/images/parts/variable-plunger-pump_22.jpg",
+    "imageAlt": "Hexagon Screw Din933-m12x16-8.8"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ea0",
+    "sortOrder": 23,
+    "partNumber": "B120300001",
+    "partName": "Flange Cover Sae 2-s A10 71 Wn18",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002892",
+    "image": "/images/parts/variable-plunger-pump_23.jpg",
+    "imageAlt": "Flange Cover Sae 2-s A10 71 Wn18"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ea1",
+    "sortOrder": 24,
+    "partNumber": "B000300001",
+    "partName": "Seal Saf 2-s A10 71 Wn1210",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002893",
+    "image": "/images/parts/variable-plunger-pump_24.jpg",
+    "imageAlt": "Seal Saf 2-s A10 71 Wn1210"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ea2",
+    "sortOrder": 25,
+    "partNumber": "L200100011",
+    "partName": "Connection Plate A10v060/52x12n",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002894",
+    "image": "/images/parts/variable-plunger-pump_25.jpg",
+    "imageAlt": "Connection Plate A10v060/52x12n"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ea3",
+    "sortOrder": 26,
+    "partNumber": "B040200004",
+    "partName": "Zyl.schr.m 14x 35-10.9 Din 912 #205nm",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002895",
+    "image": "/images/parts/variable-plunger-pump_26.jpg",
+    "imageAlt": "Zyl.schr.m 14x 35-10.9 Din 912 #205nm"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ea4",
+    "sortOrder": 27,
+    "partNumber": "B040200002",
+    "partName": "Hexagon Screw",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002896",
+    "image": "/images/parts/variable-plunger-pump_27.jpg",
+    "imageAlt": "Hexagon Screw"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ea6",
+    "sortOrder": 28,
+    "partNumber": "L200100023",
+    "partName": "Flange Cover",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002897",
+    "image": "/images/parts/variable-plunger-pump_28.jpg",
+    "imageAlt": "Flange Cover"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ea7",
+    "sortOrder": 29,
+    "partNumber": "B000600006",
+    "partName": "Flange Sealing Zn10003-1s-nbr",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002898",
+    "image": "/images/parts/variable-plunger-pump_29.jpg",
+    "imageAlt": "Flange Sealing Zn10003-1s-nbr"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ea8",
+    "sortOrder": 30,
+    "partNumber": "B000100001",
+    "partName": "O-Ring N 02.079-122.5X2.5-N8",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002899",
+    "image": "/images/parts/variable-plunger-pump_30.jpg",
+    "imageAlt": "O-Ring N 02.079-122.5X2.5-N8"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ea9",
+    "sortOrder": 31,
+    "partNumber": "B050600001",
+    "partName": "Straight Pin 6x18-a-st",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002900",
+    "image": "/images/parts/variable-plunger-pump_31.jpg",
+    "imageAlt": "Straight Pin 6x18-a-st"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eaa",
+    "sortOrder": 32,
+    "partNumber": "B100000001",
+    "partName": "Tap.roller Bear. 33205",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002901",
+    "image": "/images/parts/variable-plunger-pump_32.jpg",
+    "imageAlt": "Tap.roller Bear. 33205"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eab",
+    "sortOrder": 33,
+    "partNumber": "1200100012",
+    "partName": "Adjustment Shim A10v 45 Mf",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002902",
+    "image": "/images/parts/variable-plunger-pump_33.jpg",
+    "imageAlt": "Adjustment Shim A10v 45 Mf"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eac",
+    "sortOrder": 34,
+    "partNumber": "L200100332",
+    "partName": "Distributor Plate A10vno 85/53l",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002903",
+    "image": "/images/parts/variable-plunger-pump_34.jpg",
+    "imageAlt": "Distributor Plate A10vno 85/53l"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ead",
+    "sortOrder": 35,
+    "partNumber": "L200100243",
+    "partName": "Retaining Plate",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002904",
+    "image": "/images/parts/variable-plunger-pump_35.jpg",
+    "imageAlt": "Retaining Plate"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eae",
+    "sortOrder": 36,
+    "partNumber": "B040600003",
+    "partName": "Flat Head Screw",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002905",
+    "image": "/images/parts/variable-plunger-pump_36.jpg",
+    "imageAlt": "Flat Head Screw"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eaf",
+    "sortOrder": 37,
+    "partNumber": "L200100005",
+    "partName": "Bearing Shell A10v 63/53r",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002906",
+    "image": "/images/parts/variable-plunger-pump_37.jpg",
+    "imageAlt": "Bearing Shell A10v 63/53r"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eb1",
+    "sortOrder": 38,
+    "partNumber": "L200100113",
+    "partName": "Drive Shaft Lx10v072-s",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002907",
+    "image": "/images/parts/variable-plunger-pump_38.jpg",
+    "imageAlt": "Drive Shaft Lx10v072-s"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eb2",
+    "sortOrder": 39,
+    "partNumber": "B100000003",
+    "partName": "Tap.roller Bear. 25877/25821",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002908",
+    "image": "/images/parts/variable-plunger-pump_39.jpg",
+    "imageAlt": "Tap.roller Bear. 25877/25821"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eb3",
+    "sortOrder": 40,
+    "partNumber": "L200100003",
+    "partName": "Stop Ring",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002909",
+    "image": "/images/parts/variable-plunger-pump_40.jpg",
+    "imageAlt": "Stop Ring"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eb4",
+    "sortOrder": 41,
+    "partNumber": "B040600047",
+    "partName": "Stop Screw Lx10v072/53 8 M10x1",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002910",
+    "image": "/images/parts/variable-plunger-pump_41.jpg",
+    "imageAlt": "Stop Screw Lx10v072/53 8 M10x1"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eb5",
+    "sortOrder": 42,
+    "partNumber": "B000600004",
+    "partName": "0-ring Prp 013'10,82\u00d71.78' V70",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002911",
+    "image": "/images/parts/variable-plunger-pump_42.jpg",
+    "imageAlt": "0-ring Prp 013'10,82\u00d71.78' V70"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eb6",
+    "sortOrder": 43,
+    "partNumber": "Bo10100001",
+    "partName": "Seal Screw Rnm02132-7/8-14unf",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002912",
+    "image": "/images/parts/variable-plunger-pump_43.jpg",
+    "imageAlt": "Seal Screw Rnm02132-7/8-14unf"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eb7",
+    "sortOrder": 44,
+    "partNumber": "L200100101",
+    "partName": "Pump Housing Lx10v072/53 127-2'r",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002913",
+    "image": "/images/parts/variable-plunger-pump_44.jpg",
+    "imageAlt": "Pump Housing Lx10v072/53 127-2'r"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eb8",
+    "sortOrder": 45,
+    "partNumber": "L200100002",
+    "partName": "Rotary Shaft Lip Bafslsfx6 35x52x6/7.8",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002914",
+    "image": "/images/parts/variable-plunger-pump_45.jpg",
+    "imageAlt": "Rotary Shaft Lip Bafslsfx6 35x52x6/7.8"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eb9",
+    "sortOrder": 46,
+    "partNumber": "B060200003",
+    "partName": "Retaining Ring Din984-52x2.0",
+    "categoryName": "Variable Plunger Pump",
+    "qty": 1,
+    "slug": "hexl002915",
+    "image": "/images/parts/variable-plunger-pump_46.jpg",
+    "imageAlt": "Retaining Ring Din984-52x2.0"
+   }
+  ]
+ },
+ "turbocharger": {
+  "diagramImage": "/images/parts/turbocharger_1.jpg",
+  "imageAlt": "Turbocharger",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbf5be897bf90122e3c",
+    "sortOrder": 1,
+    "partNumber": "C3778823",
+    "partName": "Turbocharger",
+    "categoryName": "Turbocharger",
+    "qty": 1,
+    "slug": "hexl002866",
+    "image": "/images/parts/turbocharger_1.jpg",
+    "imageAlt": "Turbocharger"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e74",
+    "sortOrder": 2,
+    "partNumber": "C3818823",
+    "partName": "Stud,double End Plain",
+    "categoryName": "Turbocharger",
+    "qty": 1,
+    "slug": "hexl002867",
+    "image": "/images/parts/turbocharger_2.jpg",
+    "imageAlt": "Stud,double End Plain"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e75",
+    "sortOrder": 3,
+    "partNumber": "C3818824",
+    "partName": "Nut,hexagon Flange",
+    "categoryName": "Turbocharger",
+    "qty": 1,
+    "slug": "hexl002868",
+    "image": "/images/parts/turbocharger_3.jpg",
+    "imageAlt": "Nut,hexagon Flange"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e9a",
+    "sortOrder": 4,
+    "partNumber": "C3919369",
+    "partName": "Gasket,turbocharger",
+    "categoryName": "Turbocharger",
+    "qty": 1,
+    "slug": "hexl002869",
+    "image": "/images/parts/turbocharger_4.jpg",
+    "imageAlt": "Gasket,turbocharger"
+   }
+  ]
+ },
+ "water-inlet-connection": {
+  "diagramImage": "/images/parts/water-inlet-connection_1.jpg",
+  "imageAlt": "Plug,pipe",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbf5be897bf90122eba",
+    "sortOrder": 1,
+    "partNumber": "C3008469",
+    "partName": "Plug,pipe",
+    "categoryName": "Water Inlet Connection",
+    "qty": 1,
+    "slug": "hexl002916",
+    "image": "/images/parts/water-inlet-connection_1.jpg",
+    "imageAlt": "Plug,pipe"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ebf",
+    "sortOrder": 1,
+    "partNumber": "C3008468",
+    "partName": "Plug,pipe",
+    "categoryName": "Water Inlet Connection",
+    "qty": 1,
+    "slug": "hexl002920",
+    "image": "/images/parts/water-inlet-connection_6.jpg",
+    "imageAlt": "Plug,pipe"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ebc",
+    "sortOrder": 2,
+    "partNumber": "C3906697",
+    "partName": "Seal,rectangular Ring",
+    "categoryName": "Water Inlet Connection",
+    "qty": 1,
+    "slug": "hexl002917",
+    "image": "/images/parts/water-inlet-connection_2.jpg",
+    "imageAlt": "Seal,rectangular Ring"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ebd",
+    "sortOrder": 3,
+    "partNumber": "C3973197",
+    "partName": "Connection,water Inlet",
+    "categoryName": "Water Inlet Connection",
+    "qty": 1,
+    "slug": "hexl002918",
+    "image": "/images/parts/water-inlet-connection_3.jpg",
+    "imageAlt": "Connection,water Inlet"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ebe",
+    "sortOrder": 4,
+    "partNumber": "C4991495",
+    "partName": "Screw,hex Flange Head Cap",
+    "categoryName": "Water Inlet Connection",
+    "qty": 1,
+    "slug": "hexl002919",
+    "image": "/images/parts/water-inlet-connection_4.jpg",
+    "imageAlt": "Screw,hex Flange Head Cap"
+   }
+  ]
+ },
+ "water-pump": {
+  "diagramImage": "/images/parts/water-pump_1.jpg",
+  "imageAlt": "Screw,hexagon Head Cap",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbf5be897bf90122ec0",
+    "sortOrder": 1,
+    "partNumber": "C3900227",
+    "partName": "Screw,hexagon Head Cap",
+    "categoryName": "Water Pump",
+    "qty": 1,
+    "slug": "hexl002921",
+    "image": "/images/parts/water-pump_1.jpg",
+    "imageAlt": "Screw,hexagon Head Cap"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ec1",
+    "sortOrder": 2,
+    "partNumber": "C3906698",
+    "partName": "Seal,rectangular Ring",
+    "categoryName": "Water Pump",
+    "qty": 1,
+    "slug": "hexl002922",
+    "image": "/images/parts/water-pump_2.jpg",
+    "imageAlt": "Seal,rectangular Ring"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ec2",
+    "sortOrder": 3,
+    "partNumber": "C4935793",
+    "partName": "Pump,water",
+    "categoryName": "Water Pump",
+    "qty": 1,
+    "slug": "hexl002923",
+    "image": "/images/parts/water-pump_3.jpg",
+    "imageAlt": "Pump,water"
+   }
+  ]
+ },
+ "wheel-end-assembly": {
+  "diagramImage": "/images/parts/wheel-end-assembly_1.jpg",
+  "imageAlt": "Plug screw M20\u00d71.5",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbf5be897bf90122ec3",
+    "sortOrder": 1,
+    "partNumber": "ZL30.2-9",
+    "partName": "Plug screw M20\u00d71.5",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002924",
+    "image": "/images/parts/wheel-end-assembly_1.jpg",
+    "imageAlt": "Plug screw M20\u00d71.5"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ec4",
+    "sortOrder": 2,
+    "partNumber": "GB/T 3452.1-92",
+    "partName": "O-ring 17\u00d72.65",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002925",
+    "image": "/images/parts/wheel-end-assembly_2.jpg",
+    "imageAlt": "O-ring 17\u00d72.65"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ec5",
+    "sortOrder": 3,
+    "partNumber": "GB/T 5785-86",
+    "partName": "Bolt M12\u00d71.5\u00d725",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002926",
+    "image": "/images/parts/wheel-end-assembly_3.jpg",
+    "imageAlt": "Bolt M12\u00d71.5\u00d725"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ec7",
+    "sortOrder": 4,
+    "partNumber": "GB/T 93-87",
+    "partName": "Washer 12",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002927",
+    "image": "/images/parts/wheel-end-assembly_4.jpg",
+    "imageAlt": "Washer 12"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ec8",
+    "sortOrder": 5,
+    "partNumber": "ZL30.2.2-7D",
+    "partName": "Cover",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002928",
+    "image": "/images/parts/wheel-end-assembly_5.jpg",
+    "imageAlt": "Cover"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eca",
+    "sortOrder": 6,
+    "partNumber": "ZL30.2.2-12D",
+    "partName": "Retaining plate",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002930",
+    "image": "/images/parts/wheel-end-assembly_6.jpg",
+    "imageAlt": "Retaining plate"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ecb",
+    "sortOrder": 7,
+    "partNumber": "ZL30.2.2-19",
+    "partName": "Adjusting mainstay",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002931",
+    "image": "/images/parts/wheel-end-assembly_7.jpg",
+    "imageAlt": "Adjusting mainstay"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ecc",
+    "sortOrder": 8,
+    "partNumber": "ZL30.2-6",
+    "partName": "Plug screw M16\u00d71.5",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002932",
+    "image": "/images/parts/wheel-end-assembly_8.jpg",
+    "imageAlt": "Plug screw M16\u00d71.5"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ecd",
+    "sortOrder": 9,
+    "partNumber": "GB/T 3452.1-92",
+    "partName": "O-ring13.2\u00d72.65",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002933",
+    "image": "/images/parts/wheel-end-assembly_9.jpg",
+    "imageAlt": "O-ring13.2\u00d72.65"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ecf",
+    "sortOrder": 10,
+    "partNumber": "ZL30.2.2.4E",
+    "partName": "Planet carrier assembly",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002935",
+    "image": "/images/parts/wheel-end-assembly_10.jpg",
+    "imageAlt": "Planet carrier assembly"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ed2",
+    "sortOrder": 10.1,
+    "partNumber": "ZL30.2.2-4D",
+    "partName": "Planet carrier",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002937",
+    "image": "/images/parts/wheel-end-assembly_11.jpg",
+    "imageAlt": "Planet carrier"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ed5",
+    "sortOrder": 10.2,
+    "partNumber": "GB/T 308-2002",
+    "partName": "Steel ball D=6",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002940",
+    "image": "/images/parts/wheel-end-assembly_12.jpg",
+    "imageAlt": "Steel ball D=6"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ed6",
+    "sortOrder": 10.3,
+    "partNumber": "ZL30.2.2-8",
+    "partName": "Washer",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002941",
+    "image": "/images/parts/wheel-end-assembly_13.jpg",
+    "imageAlt": "Washer"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ed7",
+    "sortOrder": 10.4,
+    "partNumber": "GB/T 309-2000",
+    "partName": "Needle roller 4\u00d723.8",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002942",
+    "image": "/images/parts/wheel-end-assembly_14.jpg",
+    "imageAlt": "Needle roller 4\u00d723.8"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ed8",
+    "sortOrder": 10.5,
+    "partNumber": "ZL30.2.2-9",
+    "partName": "Spacer",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002943",
+    "image": "/images/parts/wheel-end-assembly_15.jpg",
+    "imageAlt": "Spacer"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ed9",
+    "sortOrder": 10.6,
+    "partNumber": "ZL30.2.2-10D",
+    "partName": "Planet pin",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002944",
+    "image": "/images/parts/wheel-end-assembly_16.jpg",
+    "imageAlt": "Planet pin"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eda",
+    "sortOrder": 10.7,
+    "partNumber": "ZL30.2.2-5",
+    "partName": "Planet gear",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002945",
+    "image": "/images/parts/wheel-end-assembly_17.jpg",
+    "imageAlt": "Planet gear"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122edb",
+    "sortOrder": 11,
+    "partNumber": "ZL30.2.2-1",
+    "partName": "O-ring",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002946",
+    "image": "/images/parts/wheel-end-assembly_18.jpg",
+    "imageAlt": "O-ring"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122edd",
+    "sortOrder": 12,
+    "partNumber": "ZL30.2.2-13",
+    "partName": "Sun gear",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002947",
+    "image": "/images/parts/wheel-end-assembly_19.jpg",
+    "imageAlt": "Sun gear"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ede",
+    "sortOrder": 13,
+    "partNumber": "GB/T 70.3-2000",
+    "partName": "Screw M8\u00d720",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002948",
+    "image": "/images/parts/wheel-end-assembly_20.jpg",
+    "imageAlt": "Screw M8\u00d720"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122edf",
+    "sortOrder": 14,
+    "partNumber": "ZL30.2.2-14",
+    "partName": "Locknut",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002949",
+    "image": "/images/parts/wheel-end-assembly_21.jpg",
+    "imageAlt": "Locknut"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ee0",
+    "sortOrder": 15,
+    "partNumber": "ZL30.2.2-3D",
+    "partName": "Ring gear",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002950",
+    "image": "/images/parts/wheel-end-assembly_22.jpg",
+    "imageAlt": "Ring gear"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ee1",
+    "sortOrder": 16,
+    "partNumber": "GB/T 297-94",
+    "partName": "Bearing 32221",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002951",
+    "image": "/images/parts/wheel-end-assembly_23.jpg",
+    "imageAlt": "Bearing 32221"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ee2",
+    "sortOrder": 17,
+    "partNumber": "ZL30.2.2-2D",
+    "partName": "Hub",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002952",
+    "image": "/images/parts/wheel-end-assembly_24.jpg",
+    "imageAlt": "Hub"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ee5",
+    "sortOrder": 18,
+    "partNumber": "GB/T 297-94",
+    "partName": "Bearing 32022",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002955",
+    "image": "/images/parts/wheel-end-assembly_25.jpg",
+    "imageAlt": "Bearing 32022"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ee6",
+    "sortOrder": 19,
+    "partNumber": "ZL30J.2.2-1",
+    "partName": "O-ring",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002956",
+    "image": "/images/parts/wheel-end-assembly_26.jpg",
+    "imageAlt": "O-ring"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ee8",
+    "sortOrder": 20,
+    "partNumber": "ZL30.2.2-16D",
+    "partName": "Braking disc",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002957",
+    "image": "/images/parts/wheel-end-assembly_27.jpg",
+    "imageAlt": "Braking disc"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122ee9",
+    "sortOrder": 21,
+    "partNumber": "GB/T 93-87",
+    "partName": "Washer 16",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002958",
+    "image": "/images/parts/wheel-end-assembly_28.jpg",
+    "imageAlt": "Washer 16"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eea",
+    "sortOrder": 22,
+    "partNumber": "GB/T 5782-1986",
+    "partName": "Bolt M16\u00d745",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002959",
+    "image": "/images/parts/wheel-end-assembly_29.jpg",
+    "imageAlt": "Bolt M16\u00d745"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eec",
+    "sortOrder": 23,
+    "partNumber": "GB9877.1-88",
+    "partName": "Oil seal FB 120\u00d7150\u00d714",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002961",
+    "image": "/images/parts/wheel-end-assembly_30.jpg",
+    "imageAlt": "Oil seal FB 120\u00d7150\u00d714"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eeb",
+    "sortOrder": 23,
+    "partNumber": "ZL30.2.2-20",
+    "partName": "Oil seal MFC 120\u00d7150\u00d716",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002960",
+    "image": "/images/parts/wheel-end-assembly_30.jpg",
+    "imageAlt": "Oil seal MFC 120\u00d7150\u00d716"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eed",
+    "sortOrder": 24,
+    "partNumber": "GB/T 894.1-86",
+    "partName": "Criclip 48",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002962",
+    "image": "/images/parts/wheel-end-assembly_31.jpg",
+    "imageAlt": "Criclip 48"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eee",
+    "sortOrder": 25,
+    "partNumber": "GB/T119.2-2000",
+    "partName": "Straight pin 12\u00d732",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002963",
+    "image": "/images/parts/wheel-end-assembly_32.jpg",
+    "imageAlt": "Straight pin 12\u00d732"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122eef",
+    "sortOrder": 26,
+    "partNumber": "GB/T5783-2000",
+    "partName": "Bolt M12\u00d740",
+    "categoryName": "Wheel-end Assembly",
+    "qty": 1,
+    "slug": "hexl002964",
+    "image": "/images/parts/wheel-end-assembly_33.jpg",
+    "imageAlt": "Bolt M12\u00d740"
+   }
+  ]
+ },
+ "reverse-clutch-assembly": {
+  "diagramImage": "/images/parts/reverse-clutch-assembly_1.jpg",
+  "imageAlt": "Spacer Ring",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbe5be897bf90122cf8",
+    "sortOrder": 1,
+    "partNumber": "W024200240",
+    "partName": "Spacer Ring",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002573",
+    "image": "/images/parts/reverse-clutch-assembly_1.jpg",
+    "imageAlt": "Spacer Ring"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122cf9",
+    "sortOrder": 2,
+    "partNumber": "03.04.3473",
+    "partName": "Stop Ring",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002574",
+    "image": "/images/parts/reverse-clutch-assembly_2.jpg",
+    "imageAlt": "Stop Ring"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122cfa",
+    "sortOrder": 3,
+    "partNumber": "Gb/t 2776-2013",
+    "partName": "Deep Groove Ball Bearing",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002575",
+    "image": "/images/parts/reverse-clutch-assembly_3.jpg",
+    "imageAlt": "Deep Groove Ball Bearing"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122cfb",
+    "sortOrder": 4,
+    "partNumber": "W024200250",
+    "partName": "Set 12",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002576",
+    "image": "/images/parts/reverse-clutch-assembly_4.jpg",
+    "imageAlt": "Set 12"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122cfd",
+    "sortOrder": 5,
+    "partNumber": "W024200260",
+    "partName": "Gear 35 Teeth",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002577",
+    "image": "/images/parts/reverse-clutch-assembly_5.jpg",
+    "imageAlt": "Gear 35 Teeth"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122cfe",
+    "sortOrder": 6,
+    "partNumber": "03.04.398",
+    "partName": "Resilient Retaining Rings For Holes, Type A",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002578",
+    "image": "/images/parts/reverse-clutch-assembly_6.jpg",
+    "imageAlt": "Resilient Retaining Rings For Holes, Type A"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122cff",
+    "sortOrder": 7,
+    "partNumber": "Gb/t 894. 11- 1986",
+    "partName": "Elastic Retaining Ring For Shaft Type A",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002579",
+    "image": "/images/parts/reverse-clutch-assembly_7.jpg",
+    "imageAlt": "Elastic Retaining Ring For Shaft Type A"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d00",
+    "sortOrder": 8,
+    "partNumber": "W024200270",
+    "partName": "Spring Seat",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002580",
+    "image": "/images/parts/reverse-clutch-assembly_8.jpg",
+    "imageAlt": "Spring Seat"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d01",
+    "sortOrder": 9,
+    "partNumber": "W024200280",
+    "partName": "Spring",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002581",
+    "image": "/images/parts/reverse-clutch-assembly_9.jpg",
+    "imageAlt": "Spring"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d02",
+    "sortOrder": 10,
+    "partNumber": "Zl 15.5.1.1-1d",
+    "partName": "Piston",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002582",
+    "image": "/images/parts/reverse-clutch-assembly_10.jpg",
+    "imageAlt": "Piston"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d03",
+    "sortOrder": 11,
+    "partNumber": "Zl 15.5.1.1-3d",
+    "partName": "Piston Outer Seal Ring",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002583",
+    "image": "/images/parts/reverse-clutch-assembly_11.jpg",
+    "imageAlt": "Piston Outer Seal Ring"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d04",
+    "sortOrder": 12,
+    "partNumber": "W024200290",
+    "partName": "Reverse Low Clutch Housing",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002584",
+    "image": "/images/parts/reverse-clutch-assembly_12.jpg",
+    "imageAlt": "Reverse Low Clutch Housing"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d05",
+    "sortOrder": 13,
+    "partNumber": "W024200300",
+    "partName": "Reverse Clutch Shaft",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002585",
+    "image": "/images/parts/reverse-clutch-assembly_13.jpg",
+    "imageAlt": "Reverse Clutch Shaft"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d06",
+    "sortOrder": 14,
+    "partNumber": "Zl15.65-36",
+    "partName": "Sealing Ring",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002586",
+    "image": "/images/parts/reverse-clutch-assembly_14.jpg",
+    "imageAlt": "Sealing Ring"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d08",
+    "sortOrder": 15,
+    "partNumber": "03.04.342",
+    "partName": "Rc1-8 Plug",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002587",
+    "image": "/images/parts/reverse-clutch-assembly_15.jpg",
+    "imageAlt": "Rc1-8 Plug"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d09",
+    "sortOrder": 16,
+    "partNumber": "W024200310",
+    "partName": "Ring Divider 18.5",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002588",
+    "image": "/images/parts/reverse-clutch-assembly_16.jpg",
+    "imageAlt": "Ring Divider 18.5"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d0a",
+    "sortOrder": 17,
+    "partNumber": "W024200320",
+    "partName": "Compartment 14",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002589",
+    "image": "/images/parts/reverse-clutch-assembly_17.jpg",
+    "imageAlt": "Compartment 14"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d0b",
+    "sortOrder": 18,
+    "partNumber": "Gb/t 893.2- 1986",
+    "partName": "B-type Elastic Retaining For Hole Ring",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002590",
+    "image": "/images/parts/reverse-clutch-assembly_18.jpg",
+    "imageAlt": "B-type Elastic Retaining For Hole Ring"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d0c",
+    "sortOrder": 19,
+    "partNumber": "Gb/t 283-2007",
+    "partName": "Cylindrical Roller Bearing",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002591",
+    "image": "/images/parts/reverse-clutch-assembly_19.jpg",
+    "imageAlt": "Cylindrical Roller Bearing"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d0d",
+    "sortOrder": 20,
+    "partNumber": "W024200330",
+    "partName": "Gear 41",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002592",
+    "image": "/images/parts/reverse-clutch-assembly_20.jpg",
+    "imageAlt": "Gear 41"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d0e",
+    "sortOrder": 21,
+    "partNumber": "W024200340",
+    "partName": "Gear 52",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002593",
+    "image": "/images/parts/reverse-clutch-assembly_21.jpg",
+    "imageAlt": "Gear 52"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d0f",
+    "sortOrder": 22,
+    "partNumber": "Gb/t93.1- 1987",
+    "partName": "Elastic Washer",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002594",
+    "image": "/images/parts/reverse-clutch-assembly_22.jpg",
+    "imageAlt": "Elastic Washer"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d10",
+    "sortOrder": 23,
+    "partNumber": "Gb/t57893-2000",
+    "partName": "Bolt M12x35",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002595",
+    "image": "/images/parts/reverse-clutch-assembly_23.jpg",
+    "imageAlt": "Bolt M12x35"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d11",
+    "sortOrder": 24,
+    "partNumber": "Zl15.5. 1-3",
+    "partName": "Piston Press Plate",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002596",
+    "image": "/images/parts/reverse-clutch-assembly_24.jpg",
+    "imageAlt": "Piston Press Plate"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d13",
+    "sortOrder": 25,
+    "partNumber": "Zl 15.5.1.3",
+    "partName": "Active",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002597",
+    "image": "/images/parts/reverse-clutch-assembly_25.jpg",
+    "imageAlt": "Active"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d14",
+    "sortOrder": 26,
+    "partNumber": "Zl15.5. 1-4",
+    "partName": "Passive",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002598",
+    "image": "/images/parts/reverse-clutch-assembly_26.jpg",
+    "imageAlt": "Passive"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d15",
+    "sortOrder": 27,
+    "partNumber": "03.04.2379",
+    "partName": "O-ring 53x5.3",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002599",
+    "image": "/images/parts/reverse-clutch-assembly_27.jpg",
+    "imageAlt": "O-ring 53x5.3"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d16",
+    "sortOrder": 28,
+    "partNumber": "Gb?t 283-2007",
+    "partName": "Cylindrical Roller Bearing",
+    "categoryName": "Reverse Clutch Assembly",
+    "qty": 1,
+    "slug": "hexl002600",
+    "image": "/images/parts/reverse-clutch-assembly_28.jpg",
+    "imageAlt": "Cylindrical Roller Bearing"
+   }
+  ]
+ },
+ "operating-mechanism-of-working-device": {
+  "diagramImage": "/images/parts/operating-mechanism-of-working-device_1.jpg",
+  "imageAlt": "Loading Control Bracket",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbe5be897bf90122cfc",
+    "sortOrder": 1,
+    "partNumber": "B4616-85a010001- 1",
+    "partName": "Loading Control Bracket",
+    "categoryName": "Operating Mechanism Of Working Device",
+    "qty": 1,
+    "slug": "hexl002388",
+    "image": "/images/parts/operating-mechanism-of-working-device_1.jpg",
+    "imageAlt": "Loading Control Bracket"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d07",
+    "sortOrder": 2,
+    "partNumber": "B4616-85a010001-2",
+    "partName": "Triple Joystick",
+    "categoryName": "Operating Mechanism Of Working Device",
+    "qty": 1,
+    "slug": "hexl002389",
+    "image": "/images/parts/operating-mechanism-of-working-device_2.jpg",
+    "imageAlt": "Triple Joystick"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d12",
+    "sortOrder": 3,
+    "partNumber": "B4616-85a010001-3",
+    "partName": "Load The Joystick",
+    "categoryName": "Operating Mechanism Of Working Device",
+    "qty": 1,
+    "slug": "hexl002390",
+    "image": "/images/parts/operating-mechanism-of-working-device_3.jpg",
+    "imageAlt": "Load The Joystick"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d1d",
+    "sortOrder": 4,
+    "partNumber": "B4616-85a010001-4",
+    "partName": "Universal Joint",
+    "categoryName": "Operating Mechanism Of Working Device",
+    "qty": 1,
+    "slug": "hexl002391",
+    "image": "/images/parts/operating-mechanism-of-working-device_4.jpg",
+    "imageAlt": "Universal Joint"
+   }
+  ]
+ },
+ "right-hand-handle-standard": {
+  "diagramImage": "/images/parts/right-hand-handle-(standard)_1.jpg",
+  "imageAlt": "Lower Valve Body",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbe5be897bf90122d17",
+    "sortOrder": 1,
+    "partNumber": "3060153",
+    "partName": "Lower Valve Body",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002601",
+    "image": "/images/parts/right-hand-handle-(standard)_1.jpg",
+    "imageAlt": "Lower Valve Body"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d18",
+    "sortOrder": 2,
+    "partNumber": "3030102",
+    "partName": "Inner Hexagonal Screw M8 * 31",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002602",
+    "image": "/images/parts/right-hand-handle-(standard)_2.jpg",
+    "imageAlt": "Inner Hexagonal Screw M8 * 31"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d19",
+    "sortOrder": 3,
+    "partNumber": "6110045",
+    "partName": "Disc Non-slip Insert (double-sided Point) M8",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002603",
+    "image": "/images/parts/right-hand-handle-(standard)_3.jpg",
+    "imageAlt": "Disc Non-slip Insert (double-sided Point) M8"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d1a",
+    "sortOrder": 4,
+    "partNumber": "3070539",
+    "partName": "Gasket 2",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002604",
+    "image": "/images/parts/right-hand-handle-(standard)_4.jpg",
+    "imageAlt": "Gasket 2"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d1b",
+    "sortOrder": 5,
+    "partNumber": "3070538",
+    "partName": "Gasket 1",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002605",
+    "image": "/images/parts/right-hand-handle-(standard)_5.jpg",
+    "imageAlt": "Gasket 1"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d1c",
+    "sortOrder": 6,
+    "partNumber": "3100211",
+    "partName": "Back-moving Spring",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002606",
+    "image": "/images/parts/right-hand-handle-(standard)_6.jpg",
+    "imageAlt": "Back-moving Spring"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d1e",
+    "sortOrder": 7,
+    "partNumber": "3040223",
+    "partName": "Spool",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002607",
+    "image": "/images/parts/right-hand-handle-(standard)_7.jpg",
+    "imageAlt": "Spool"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d1f",
+    "sortOrder": 8,
+    "partNumber": "3100222",
+    "partName": "Decompression Spring",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002608",
+    "image": "/images/parts/right-hand-handle-(standard)_8.jpg",
+    "imageAlt": "Decompression Spring"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d20",
+    "sortOrder": 9,
+    "partNumber": "3070893",
+    "partName": "Spring Fixed Seat",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002609",
+    "image": "/images/parts/right-hand-handle-(standard)_9.jpg",
+    "imageAlt": "Spring Fixed Seat"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d21",
+    "sortOrder": 10,
+    "partNumber": "3110373",
+    "partName": "O-ring 59.6x2.4",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002610",
+    "image": "/images/parts/right-hand-handle-(standard)_10.jpg",
+    "imageAlt": "O-ring 59.6x2.4"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d22",
+    "sortOrder": 11,
+    "partNumber": "3110374",
+    "partName": "O-ring-11x19",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002611",
+    "image": "/images/parts/right-hand-handle-(standard)_11.jpg",
+    "imageAlt": "O-ring-11x19"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d23",
+    "sortOrder": 12,
+    "partNumber": "3060180",
+    "partName": "Upper Valve Body",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002612",
+    "image": "/images/parts/right-hand-handle-(standard)_12.jpg",
+    "imageAlt": "Upper Valve Body"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d24",
+    "sortOrder": 13,
+    "partNumber": "3010093",
+    "partName": "Push Rod",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002613",
+    "image": "/images/parts/right-hand-handle-(standard)_13.jpg",
+    "imageAlt": "Push Rod"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d25",
+    "sortOrder": 14,
+    "partNumber": "3070536",
+    "partName": "Putter Sleeve",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002614",
+    "image": "/images/parts/right-hand-handle-(standard)_14.jpg",
+    "imageAlt": "Putter Sleeve"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d26",
+    "sortOrder": 15,
+    "partNumber": "3110372",
+    "partName": "O-ring  182x2",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002615",
+    "image": "/images/parts/right-hand-handle-(standard)_15.jpg",
+    "imageAlt": "O-ring  182x2"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d27",
+    "sortOrder": 16,
+    "partNumber": "3110443",
+    "partName": "Sealing U-ring \u03a6 10 * \u03a6 14 * 2.75",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002616",
+    "image": "/images/parts/right-hand-handle-(standard)_16.jpg",
+    "imageAlt": "Sealing U-ring \u03a6 10 * \u03a6 14 * 2.75"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d29",
+    "sortOrder": 17,
+    "partNumber": "3070206",
+    "partName": "Dead Plate",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002617",
+    "image": "/images/parts/right-hand-handle-(standard)_17.jpg",
+    "imageAlt": "Dead Plate"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d2a",
+    "sortOrder": 18,
+    "partNumber": "3150082",
+    "partName": "Cardan Joint",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002618",
+    "image": "/images/parts/right-hand-handle-(standard)_18.jpg",
+    "imageAlt": "Cardan Joint"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d2b",
+    "sortOrder": 19,
+    "partNumber": "3070829",
+    "partName": "Swing Seat",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002619",
+    "image": "/images/parts/right-hand-handle-(standard)_19.jpg",
+    "imageAlt": "Swing Seat"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d2c",
+    "sortOrder": 20,
+    "partNumber": "3070581",
+    "partName": "Adjusting Nut (new)",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002620",
+    "image": "/images/parts/right-hand-handle-(standard)_20.jpg",
+    "imageAlt": "Adjusting Nut (new)"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d2d",
+    "sortOrder": 21,
+    "partNumber": "6010001",
+    "partName": "Nut M14",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002621",
+    "image": "/images/parts/right-hand-handle-(standard)_21.jpg",
+    "imageAlt": "Nut M14"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d2e",
+    "sortOrder": 22,
+    "partNumber": "3010117",
+    "partName": "Controller",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002622",
+    "image": "/images/parts/right-hand-handle-(standard)_22.jpg",
+    "imageAlt": "Controller"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d2f",
+    "sortOrder": 23,
+    "partNumber": "3120135",
+    "partName": "Dirt-proof Boot",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002623",
+    "image": "/images/parts/right-hand-handle-(standard)_23.jpg",
+    "imageAlt": "Dirt-proof Boot"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d30",
+    "sortOrder": 24,
+    "partNumber": "6020063",
+    "partName": "Inner Hexagon Cylindrical Head Screw M4x30",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002624",
+    "image": "/images/parts/right-hand-handle-(standard)_24.jpg",
+    "imageAlt": "Inner Hexagon Cylindrical Head Screw M4x30"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d31",
+    "sortOrder": 25,
+    "partNumber": "6020174",
+    "partName": "Inner Hexagon Cylindrical Head Screw M4x25",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002625",
+    "image": "/images/parts/right-hand-handle-(standard)_25.jpg",
+    "imageAlt": "Inner Hexagon Cylindrical Head Screw M4x25"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d32",
+    "sortOrder": 26,
+    "partNumber": "3121041",
+    "partName": "Panel (757)",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002626",
+    "image": "/images/parts/right-hand-handle-(standard)_26.jpg",
+    "imageAlt": "Panel (757)"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d34",
+    "sortOrder": 27,
+    "partNumber": "6080123",
+    "partName": "Blue Button (self-reset)",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002627",
+    "image": "/images/parts/right-hand-handle-(standard)_27.jpg",
+    "imageAlt": "Blue Button (self-reset)"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d35",
+    "sortOrder": 28,
+    "partNumber": "6020144",
+    "partName": "Cross Head Tapping Screw 2.9x6",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002628",
+    "image": "/images/parts/right-hand-handle-(standard)_28.jpg",
+    "imageAlt": "Cross Head Tapping Screw 2.9x6"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d36",
+    "sortOrder": 29,
+    "partNumber": "11090159",
+    "partName": "Handle Head",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002629",
+    "image": "/images/parts/right-hand-handle-(standard)_29.jpg",
+    "imageAlt": "Handle Head"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d37",
+    "sortOrder": 30,
+    "partNumber": "6010025",
+    "partName": "Nylon Lock Nut M4",
+    "categoryName": "Right Hand Handle (standard)",
+    "qty": 1,
+    "slug": "hexl002630",
+    "image": "/images/parts/right-hand-handle-(standard)_30.jpg",
+    "imageAlt": "Nylon Lock Nut M4"
+   }
+  ]
+ },
+ "rear-light-line-diagram": {
+  "diagramImage": "/images/parts/rear-light-line-diagram_1.jpg",
+  "imageAlt": "Rear light line diagram",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbe5be897bf90122cf7",
+    "sortOrder": 1,
+    "partNumber": "DQ4000117",
+    "partName": "Rear light line diagram",
+    "categoryName": "Rear Light Line Diagram",
+    "qty": 1,
+    "slug": "hexl002572",
+    "image": "/images/parts/rear-light-line-diagram_1.jpg",
+    "imageAlt": "Rear light line diagram"
+   }
+  ]
+ },
+ "rear-engine-support": {
+  "diagramImage": "/images/parts/rear-engine-support_1.jpg",
+  "imageAlt": "Screw,hexagon Head Cap",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbe5be897bf90122cf4",
+    "sortOrder": 1,
+    "partNumber": "C3335006",
+    "partName": "Screw,hexagon Head Cap",
+    "categoryName": "Rear Engine Support",
+    "qty": 1,
+    "slug": "hexl002569",
+    "image": "/images/parts/rear-engine-support_1.jpg",
+    "imageAlt": "Screw,hexagon Head Cap"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122cf5",
+    "sortOrder": 2,
+    "partNumber": "C3967119",
+    "partName": "Washer,spring",
+    "categoryName": "Rear Engine Support",
+    "qty": 1,
+    "slug": "hexl002570",
+    "image": "/images/parts/rear-engine-support_2.jpg",
+    "imageAlt": "Washer,spring"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122cf6",
+    "sortOrder": 3,
+    "partNumber": "C5335322",
+    "partName": "Support,engine",
+    "categoryName": "Rear Engine Support",
+    "qty": 1,
+    "slug": "hexl002571",
+    "image": "/images/parts/rear-engine-support_3.jpg",
+    "imageAlt": "Support,engine"
+   }
+  ]
+ },
+ "seat-installation-assembly": {
+  "diagramImage": "/images/parts/seat-installation-assembly_1.jpg",
+  "imageAlt": "Seat Assembly",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbe5be897bf90122d41",
+    "sortOrder": 1,
+    "partNumber": "B4616-44a010000",
+    "partName": "Seat Assembly",
+    "categoryName": "Seat Installation Assembly",
+    "qty": 1,
+    "slug": "hexl002639",
+    "image": "/images/parts/seat-installation-assembly_1.jpg",
+    "imageAlt": "Seat Assembly"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d42",
+    "sortOrder": 2,
+    "partNumber": "Z065200012",
+    "partName": "Seat Support",
+    "categoryName": "Seat Installation Assembly",
+    "qty": 1,
+    "slug": "hexl002640",
+    "image": "/images/parts/seat-installation-assembly_2.jpg",
+    "imageAlt": "Seat Support"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d43",
+    "sortOrder": 3,
+    "partNumber": "B042520830",
+    "partName": "Bolt M8x30.",
+    "categoryName": "Seat Installation Assembly",
+    "qty": 1,
+    "slug": "hexl002641",
+    "image": "/images/parts/seat-installation-assembly_3.jpg",
+    "imageAlt": "Bolt M8x30."
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d44",
+    "sortOrder": 4,
+    "partNumber": "B052420808",
+    "partName": "Nut M8",
+    "categoryName": "Seat Installation Assembly",
+    "qty": 1,
+    "slug": "hexl002642",
+    "image": "/images/parts/seat-installation-assembly_4.jpg",
+    "imageAlt": "Nut M8"
+   }
+  ]
+ },
+ "orbit-roll-valve": {
+  "diagramImage": "/images/parts/orbit-roll-valve_1.jpg",
+  "imageAlt": "Hexagon Socket Head Screw",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbe5be897bf90122d28",
+    "sortOrder": 1,
+    "partNumber": "Gb70/m8x22",
+    "partName": "Hexagon Socket Head Screw",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002392",
+    "image": "/images/parts/orbit-roll-valve_1.jpg",
+    "imageAlt": "Hexagon Socket Head Screw"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d33",
+    "sortOrder": 2,
+    "partNumber": "B060310802",
+    "partName": "Washers 8",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002393",
+    "image": "/images/parts/orbit-roll-valve_2.jpg",
+    "imageAlt": "Washers 8"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d3e",
+    "sortOrder": 3,
+    "partNumber": "Cbgj2s/01-11",
+    "partName": "Connecting Block",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002394",
+    "image": "/images/parts/orbit-roll-valve_3.jpg",
+    "imageAlt": "Connecting Block"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d49",
+    "sortOrder": 4,
+    "partNumber": "Cbgj2s/02.4-02",
+    "partName": "Connecting Block",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002395",
+    "image": "/images/parts/orbit-roll-valve_4.jpg",
+    "imageAlt": "Connecting Block"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d54",
+    "sortOrder": 5,
+    "partNumber": "Gb/t 3452.1-43",
+    "partName": "O-ring 43.7x2.65",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002396",
+    "image": "/images/parts/orbit-roll-valve_5.jpg",
+    "imageAlt": "O-ring 43.7x2.65"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d60",
+    "sortOrder": 6,
+    "partNumber": "Gb/t 3452.1-26",
+    "partName": "O-ring 26x2.4",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002397",
+    "image": "/images/parts/orbit-roll-valve_6.jpg",
+    "imageAlt": "O-ring 26x2.4"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d6b",
+    "sortOrder": 7,
+    "partNumber": "Wzzd75.02.66",
+    "partName": "Type X Seal Ring",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002398",
+    "image": "/images/parts/orbit-roll-valve_7.jpg",
+    "imageAlt": "Type X Seal Ring"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d76",
+    "sortOrder": 8,
+    "partNumber": "Wzzd75.02.09",
+    "partName": "Retaining Ring",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002399",
+    "image": "/images/parts/orbit-roll-valve_8.jpg",
+    "imageAlt": "Retaining Ring"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d81",
+    "sortOrder": 9,
+    "partNumber": "Wzzd75.01.01",
+    "partName": "Slip Ring",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002400",
+    "image": "/images/parts/orbit-roll-valve_9.jpg",
+    "imageAlt": "Slip Ring"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d8c",
+    "sortOrder": 10,
+    "partNumber": "Z050260101",
+    "partName": "Valve Body",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002401",
+    "image": "/images/parts/orbit-roll-valve_10.jpg",
+    "imageAlt": "Valve Body"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d97",
+    "sortOrder": 11,
+    "partNumber": "Jhp02-48",
+    "partName": "Pull Out Pin",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002402",
+    "image": "/images/parts/orbit-roll-valve_11.jpg",
+    "imageAlt": "Pull Out Pin"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122da2",
+    "sortOrder": 12,
+    "partNumber": "Gb/t 3452.1-80",
+    "partName": "O-ring 80x2.65",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002403",
+    "image": "/images/parts/orbit-roll-valve_12.jpg",
+    "imageAlt": "O-ring 80x2.65"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122dad",
+    "sortOrder": 13,
+    "partNumber": "Wgl100.02.66",
+    "partName": "Septa",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002404",
+    "image": "/images/parts/orbit-roll-valve_13.jpg",
+    "imageAlt": "Septa"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122db8",
+    "sortOrder": 14,
+    "partNumber": "Z050263066",
+    "partName": "Valve Sleeve",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002405",
+    "image": "/images/parts/orbit-roll-valve_14.jpg",
+    "imageAlt": "Valve Sleeve"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122dc3",
+    "sortOrder": 15,
+    "partNumber": "Z050264800",
+    "partName": "Valve Core",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002406",
+    "image": "/images/parts/orbit-roll-valve_15.jpg",
+    "imageAlt": "Valve Core"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122dcf",
+    "sortOrder": 16,
+    "partNumber": "Wzzd75.02-48",
+    "partName": "Spring Leaf",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002407",
+    "image": "/images/parts/orbit-roll-valve_16.jpg",
+    "imageAlt": "Spring Leaf"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122dda",
+    "sortOrder": 17,
+    "partNumber": "Zl30.2.2-81",
+    "partName": "Cover",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002408",
+    "image": "/images/parts/orbit-roll-valve_17.jpg",
+    "imageAlt": "Cover"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122de5",
+    "sortOrder": 18,
+    "partNumber": "Gb/t 3452.1",
+    "partName": "O-ring",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002409",
+    "image": "/images/parts/orbit-roll-valve_18.jpg",
+    "imageAlt": "O-ring"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122df0",
+    "sortOrder": 19,
+    "partNumber": "Wgl100.02.84",
+    "partName": "Linkage Shaft",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002410",
+    "image": "/images/parts/orbit-roll-valve_19.jpg",
+    "imageAlt": "Linkage Shaft"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122dfb",
+    "sortOrder": 20,
+    "partNumber": "Wgl100.02.68",
+    "partName": "Stator",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002411",
+    "image": "/images/parts/orbit-roll-valve_20.jpg",
+    "imageAlt": "Stator"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e06",
+    "sortOrder": 21,
+    "partNumber": "Wgl100.02.10",
+    "partName": "Limit Block",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002412",
+    "image": "/images/parts/orbit-roll-valve_21.jpg",
+    "imageAlt": "Limit Block"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e11",
+    "sortOrder": 22,
+    "partNumber": "Zl30.2.2-6",
+    "partName": "Back Cover",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002413",
+    "image": "/images/parts/orbit-roll-valve_22.jpg",
+    "imageAlt": "Back Cover"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e1c",
+    "sortOrder": 23,
+    "partNumber": "Wzzd75.01.06",
+    "partName": "Copper Pad",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002414",
+    "image": "/images/parts/orbit-roll-valve_23.jpg",
+    "imageAlt": "Copper Pad"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e27",
+    "sortOrder": 24,
+    "partNumber": "B040810840",
+    "partName": "Bolt",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002415",
+    "image": "/images/parts/orbit-roll-valve_24.jpg",
+    "imageAlt": "Bolt"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e32",
+    "sortOrder": 25,
+    "partNumber": "Wgl100.02.08",
+    "partName": "Limit Post Cushion",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002416",
+    "image": "/images/parts/orbit-roll-valve_25.jpg",
+    "imageAlt": "Limit Post Cushion"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e3e",
+    "sortOrder": 26,
+    "partNumber": "Wgl100.02.86",
+    "partName": "Rotor",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002417",
+    "image": "/images/parts/orbit-roll-valve_26.jpg",
+    "imageAlt": "Rotor"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e3f",
+    "sortOrder": 27,
+    "partNumber": "Wzzd75.02.29",
+    "partName": "Retaining Ring",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002418",
+    "image": "/images/parts/orbit-roll-valve_27.jpg",
+    "imageAlt": "Retaining Ring"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e40",
+    "sortOrder": 28,
+    "partNumber": "Wzzd75.02-33",
+    "partName": "Spring Seat",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002419",
+    "image": "/images/parts/orbit-roll-valve_28.jpg",
+    "imageAlt": "Spring Seat"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e41",
+    "sortOrder": 29,
+    "partNumber": "Wzzd75.02-06",
+    "partName": "Spring",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002420",
+    "image": "/images/parts/orbit-roll-valve_29.jpg",
+    "imageAlt": "Spring"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e42",
+    "sortOrder": 30,
+    "partNumber": "Wgl100.02.06",
+    "partName": "Steel Ball",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002421",
+    "image": "/images/parts/orbit-roll-valve_30.jpg",
+    "imageAlt": "Steel Ball"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122e43",
+    "sortOrder": 31,
+    "partNumber": "Z050260110",
+    "partName": "One-way Body",
+    "categoryName": "Orbit Roll Valve",
+    "qty": 1,
+    "slug": "hexl002422",
+    "image": "/images/parts/orbit-roll-valve_31.jpg",
+    "imageAlt": "One-way Body"
+   }
+  ]
+ },
+ "rocker-lever": {
+  "diagramImage": "/images/parts/rocker-lever_1.jpg",
+  "imageAlt": "Rod,push",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbe5be897bf90122d3a",
+    "sortOrder": 1,
+    "partNumber": "C3284377",
+    "partName": "Rod,push",
+    "categoryName": "Rocker Lever",
+    "qty": 1,
+    "slug": "hexl002633",
+    "image": "/images/parts/rocker-lever_1.jpg",
+    "imageAlt": "Rod,push"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d3b",
+    "sortOrder": 2,
+    "partNumber": "C3901221",
+    "partName": "Screw,hexagon Head Cap",
+    "categoryName": "Rocker Lever",
+    "qty": 1,
+    "slug": "hexl002634",
+    "image": "/images/parts/rocker-lever_2.jpg",
+    "imageAlt": "Screw,hexagon Head Cap"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d3c",
+    "sortOrder": 3,
+    "partNumber": "C3920781",
+    "partName": "Screw,hex Flange Head Cap",
+    "categoryName": "Rocker Lever",
+    "qty": 1,
+    "slug": "hexl002635",
+    "image": "/images/parts/rocker-lever_3.jpg",
+    "imageAlt": "Screw,hex Flange Head Cap"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d3d",
+    "sortOrder": 4,
+    "partNumber": "C3934920",
+    "partName": "Support,rocker Lever",
+    "categoryName": "Rocker Lever",
+    "qty": 1,
+    "slug": "hexl002636",
+    "image": "/images/parts/rocker-lever_4.jpg",
+    "imageAlt": "Support,rocker Lever"
+   }
+  ]
+ },
+ "supercharger-layout": {
+  "diagramImage": "/images/parts/supercharger-layout_1.jpg",
+  "imageAlt": "Decal,information",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbe5be897bf90122d73",
+    "sortOrder": 1,
+    "partNumber": "C3415334",
+    "partName": "Decal,information",
+    "categoryName": "Supercharger Layout",
+    "qty": 1,
+    "slug": "hexl002684",
+    "image": "/images/parts/supercharger-layout_1.jpg",
+    "imageAlt": "Decal,information"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d74",
+    "sortOrder": 2,
+    "partNumber": "C3901635",
+    "partName": "Manifold,exhaust",
+    "categoryName": "Supercharger Layout",
+    "qty": 1,
+    "slug": "hexl002685",
+    "image": "/images/parts/supercharger-layout_2.jpg",
+    "imageAlt": "Manifold,exhaust"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d75",
+    "sortOrder": 3,
+    "partNumber": "C3909394",
+    "partName": "Draincock",
+    "categoryName": "Supercharger Layout",
+    "qty": 1,
+    "slug": "hexl002686",
+    "image": "/images/parts/supercharger-layout_3.jpg",
+    "imageAlt": "Draincock"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d77",
+    "sortOrder": 4,
+    "partNumber": "C3914856",
+    "partName": "Gasket,connection",
+    "categoryName": "Supercharger Layout",
+    "qty": 1,
+    "slug": "hexl002687",
+    "image": "/images/parts/supercharger-layout_4.jpg",
+    "imageAlt": "Gasket,connection"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d78",
+    "sortOrder": 5,
+    "partNumber": "C3918108",
+    "partName": "Screw,hex Flange Head Ca",
+    "categoryName": "Supercharger Layout",
+    "qty": 1,
+    "slug": "hexl002688",
+    "image": "/images/parts/supercharger-layout_5.jpg",
+    "imageAlt": "Screw,hex Flange Head Ca"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d79",
+    "sortOrder": 6,
+    "partNumber": "C3918109",
+    "partName": "Screw,hex Flange Head Cap",
+    "categoryName": "Supercharger Layout",
+    "qty": 1,
+    "slug": "hexl002689",
+    "image": "/images/parts/supercharger-layout_6.jpg",
+    "imageAlt": "Screw,hex Flange Head Cap"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d7a",
+    "sortOrder": 7,
+    "partNumber": "C3929881",
+    "partName": "Gasket,exhaust Manifold",
+    "categoryName": "Supercharger Layout",
+    "qty": 1,
+    "slug": "hexl002690",
+    "image": "/images/parts/supercharger-layout_7.jpg",
+    "imageAlt": "Gasket,exhaust Manifold"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d7b",
+    "sortOrder": 8,
+    "partNumber": "C3933337",
+    "partName": "Connection,air Crossover",
+    "categoryName": "Supercharger Layout",
+    "qty": 1,
+    "slug": "hexl002691",
+    "image": "/images/parts/supercharger-layout_8.jpg",
+    "imageAlt": "Connection,air Crossover"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d7c",
+    "sortOrder": 9,
+    "partNumber": "C3938153",
+    "partName": "Gasket,int Manifold Cover",
+    "categoryName": "Supercharger Layout",
+    "qty": 1,
+    "slug": "hexl002692",
+    "image": "/images/parts/supercharger-layout_9.jpg",
+    "imageAlt": "Gasket,int Manifold Cover"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d7d",
+    "sortOrder": 10,
+    "partNumber": "C3944593",
+    "partName": "Screw,hex Flange Head Cap",
+    "categoryName": "Supercharger Layout",
+    "qty": 1,
+    "slug": "hexl002693",
+    "image": "/images/parts/supercharger-layout_10.jpg",
+    "imageAlt": "Screw,hex Flange Head Cap"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d7e",
+    "sortOrder": 11,
+    "partNumber": "C3970408",
+    "partName": "Hose,plain",
+    "categoryName": "Supercharger Layout",
+    "qty": 1,
+    "slug": "hexl002694",
+    "image": "/images/parts/supercharger-layout_11.jpg",
+    "imageAlt": "Hose,plain"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d7f",
+    "sortOrder": 12,
+    "partNumber": "C4928973",
+    "partName": "Clamp,t Bolt",
+    "categoryName": "Supercharger Layout",
+    "qty": 1,
+    "slug": "hexl002695",
+    "image": "/images/parts/supercharger-layout_12.jpg",
+    "imageAlt": "Clamp,t Bolt"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d80",
+    "sortOrder": 13,
+    "partNumber": "C4938507",
+    "partName": "Aftercooler",
+    "categoryName": "Supercharger Layout",
+    "qty": 1,
+    "slug": "hexl002696",
+    "image": "/images/parts/supercharger-layout_13.jpg",
+    "imageAlt": "Aftercooler"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d82",
+    "sortOrder": 14,
+    "partNumber": "C4991510",
+    "partName": "Wash",
+    "categoryName": "Supercharger Layout",
+    "qty": 1,
+    "slug": "hexl002697",
+    "image": "/images/parts/supercharger-layout_14.jpg",
+    "imageAlt": "Wash"
+   }
+  ]
+ },
+ "swing-cylinder": {
+  "diagramImage": "/images/parts/swing-cylinder_1.jpg",
+  "imageAlt": "Cylinder Block Assembly",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbe5be897bf90122d88",
+    "sortOrder": 1,
+    "partNumber": "W053025175- 1",
+    "partName": "Cylinder Block Assembly",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002703",
+    "image": "/images/parts/swing-cylinder_1.jpg",
+    "imageAlt": "Cylinder Block Assembly"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d89",
+    "sortOrder": 2,
+    "partNumber": "W053025175-2",
+    "partName": "Lock Nut",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002704",
+    "image": "/images/parts/swing-cylinder_2.jpg",
+    "imageAlt": "Lock Nut"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d8a",
+    "sortOrder": 3,
+    "partNumber": "W053025175-3",
+    "partName": "Pin",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002705",
+    "image": "/images/parts/swing-cylinder_3.jpg",
+    "imageAlt": "Pin"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d8b",
+    "sortOrder": 4,
+    "partNumber": "W053025175-4",
+    "partName": "Guide Ring",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002706",
+    "image": "/images/parts/swing-cylinder_4.jpg",
+    "imageAlt": "Guide Ring"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d8d",
+    "sortOrder": 5,
+    "partNumber": "W053025176",
+    "partName": "Circle Of Grays",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002707",
+    "image": "/images/parts/swing-cylinder_5.jpg",
+    "imageAlt": "Circle Of Grays"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d8e",
+    "sortOrder": 6,
+    "partNumber": "W053025175-6",
+    "partName": "Piston",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002708",
+    "image": "/images/parts/swing-cylinder_6.jpg",
+    "imageAlt": "Piston"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d8f",
+    "sortOrder": 7,
+    "partNumber": "W053025176",
+    "partName": "O-ring 32x3.2",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002709",
+    "image": "/images/parts/swing-cylinder_7.jpg",
+    "imageAlt": "O-ring 32x3.2"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d90",
+    "sortOrder": 8,
+    "partNumber": "W053025175-8",
+    "partName": "Block Circle D32x27x1.5",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002710",
+    "image": "/images/parts/swing-cylinder_8.jpg",
+    "imageAlt": "Block Circle D32x27x1.5"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d91",
+    "sortOrder": 9,
+    "partNumber": "W053025175-9",
+    "partName": "Block Circle D80x75x1.5",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002711",
+    "image": "/images/parts/swing-cylinder_9.jpg",
+    "imageAlt": "Block Circle D80x75x1.5"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d92",
+    "sortOrder": 10,
+    "partNumber": "W053025176",
+    "partName": "O-ring 80x3. 1",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002712",
+    "image": "/images/parts/swing-cylinder_10.jpg",
+    "imageAlt": "O-ring 80x3. 1"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d93",
+    "sortOrder": 11,
+    "partNumber": "W053025175- 11",
+    "partName": "Guide Sleeve",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002713",
+    "image": "/images/parts/swing-cylinder_11.jpg",
+    "imageAlt": "Guide Sleeve"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d94",
+    "sortOrder": 12,
+    "partNumber": "W053025175- 12",
+    "partName": "Snap Key",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002714",
+    "image": "/images/parts/swing-cylinder_12.jpg",
+    "imageAlt": "Snap Key"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d95",
+    "sortOrder": 13,
+    "partNumber": "W053025175- 13",
+    "partName": "Block Sleeve",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002715",
+    "image": "/images/parts/swing-cylinder_13.jpg",
+    "imageAlt": "Block Sleeve"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d96",
+    "sortOrder": 14,
+    "partNumber": "W053025175- 14",
+    "partName": "Axle Collar",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002716",
+    "image": "/images/parts/swing-cylinder_14.jpg",
+    "imageAlt": "Axle Collar"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122d98",
+    "sortOrder": 15,
+    "partNumber": "W053025175- 15",
+    "partName": "Axle Collar",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002717",
+    "image": "/images/parts/swing-cylinder_15.jpg",
+    "imageAlt": "Axle Collar"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122d99",
+    "sortOrder": 16,
+    "partNumber": "W053025176",
+    "partName": "Steel Feng",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002718",
+    "image": "/images/parts/swing-cylinder_16.jpg",
+    "imageAlt": "Steel Feng"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122d9a",
+    "sortOrder": 17,
+    "partNumber": "W053025176",
+    "partName": "Y-ring",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002719",
+    "image": "/images/parts/swing-cylinder_17.jpg",
+    "imageAlt": "Y-ring"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122d9b",
+    "sortOrder": 18,
+    "partNumber": "W053025176",
+    "partName": "Dust Ring",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002720",
+    "image": "/images/parts/swing-cylinder_18.jpg",
+    "imageAlt": "Dust Ring"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122d9c",
+    "sortOrder": 19,
+    "partNumber": "W053025175- 19",
+    "partName": "Piston Rod",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002721",
+    "image": "/images/parts/swing-cylinder_19.jpg",
+    "imageAlt": "Piston Rod"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122d9d",
+    "sortOrder": 20,
+    "partNumber": "W053025175-20",
+    "partName": "Joint Bearing",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002722",
+    "image": "/images/parts/swing-cylinder_20.jpg",
+    "imageAlt": "Joint Bearing"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122d9e",
+    "sortOrder": 21,
+    "partNumber": "W053025175-21",
+    "partName": "Block Sleeve",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002723",
+    "image": "/images/parts/swing-cylinder_21.jpg",
+    "imageAlt": "Block Sleeve"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122d9f",
+    "sortOrder": 22,
+    "partNumber": "W053025175-22",
+    "partName": "Oil Cup",
+    "categoryName": "Swing Cylinder",
+    "qty": 1,
+    "slug": "hexl002724",
+    "image": "/images/parts/swing-cylinder_22.jpg",
+    "imageAlt": "Oil Cup"
+   }
+  ]
+ },
+ "steering-mechanism-module": {
+  "diagramImage": "/images/parts/steering-mechanism-module_1.jpg",
+  "imageAlt": "The Steering Wheel",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbe5be897bf90122d68",
+    "sortOrder": 1,
+    "partNumber": "W090120000",
+    "partName": "The Steering Wheel",
+    "categoryName": "Steering Mechanism Module",
+    "qty": 1,
+    "slug": "hexl002674",
+    "image": "/images/parts/steering-mechanism-module_1.jpg",
+    "imageAlt": "The Steering Wheel"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d69",
+    "sortOrder": 2,
+    "partNumber": "Gb6173-2000",
+    "partName": "Nut",
+    "categoryName": "Steering Mechanism Module",
+    "qty": 1,
+    "slug": "hexl002675",
+    "image": "/images/parts/steering-mechanism-module_2.jpg",
+    "imageAlt": "Nut"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d6a",
+    "sortOrder": 3,
+    "partNumber": "Z110050100",
+    "partName": "Spring",
+    "categoryName": "Steering Mechanism Module",
+    "qty": 1,
+    "slug": "hexl002676",
+    "image": "/images/parts/steering-mechanism-module_3.jpg",
+    "imageAlt": "Spring"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d6c",
+    "sortOrder": 4,
+    "partNumber": "W110001650",
+    "partName": "Bearing",
+    "categoryName": "Steering Mechanism Module",
+    "qty": 1,
+    "slug": "hexl002677",
+    "image": "/images/parts/steering-mechanism-module_4.jpg",
+    "imageAlt": "Bearing"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d6d",
+    "sortOrder": 5,
+    "partNumber": "W110002570",
+    "partName": "Horn Relay Ring",
+    "categoryName": "Steering Mechanism Module",
+    "qty": 1,
+    "slug": "hexl002678",
+    "image": "/images/parts/steering-mechanism-module_5.jpg",
+    "imageAlt": "Horn Relay Ring"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d6e",
+    "sortOrder": 6,
+    "partNumber": "Z110050110",
+    "partName": "Nesting",
+    "categoryName": "Steering Mechanism Module",
+    "qty": 1,
+    "slug": "hexl002679",
+    "image": "/images/parts/steering-mechanism-module_6.jpg",
+    "imageAlt": "Nesting"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d6f",
+    "sortOrder": 7,
+    "partNumber": "Z110050010",
+    "partName": "Steering Shaft",
+    "categoryName": "Steering Mechanism Module",
+    "qty": 1,
+    "slug": "hexl002680",
+    "image": "/images/parts/steering-mechanism-module_7.jpg",
+    "imageAlt": "Steering Shaft"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d70",
+    "sortOrder": 8,
+    "partNumber": "Z110050060",
+    "partName": "Steering String",
+    "categoryName": "Steering Mechanism Module",
+    "qty": 1,
+    "slug": "hexl002681",
+    "image": "/images/parts/steering-mechanism-module_8.jpg",
+    "imageAlt": "Steering String"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d71",
+    "sortOrder": 9,
+    "partNumber": "B150101000",
+    "partName": "Butter Nozzle",
+    "categoryName": "Steering Mechanism Module",
+    "qty": 1,
+    "slug": "hexl002682",
+    "image": "/images/parts/steering-mechanism-module_9.jpg",
+    "imageAlt": "Butter Nozzle"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d72",
+    "sortOrder": 10,
+    "partNumber": "Z110050120",
+    "partName": "Axle Sleeve",
+    "categoryName": "Steering Mechanism Module",
+    "qty": 1,
+    "slug": "hexl002683",
+    "image": "/images/parts/steering-mechanism-module_10.jpg",
+    "imageAlt": "Axle Sleeve"
+   }
+  ]
+ },
+ "starting-motor": {
+  "diagramImage": "/images/parts/starting-motor_1.jpg",
+  "imageAlt": "Motor,starting",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbe5be897bf90122d65",
+    "sortOrder": 1,
+    "partNumber": "C4948058",
+    "partName": "Motor,starting",
+    "categoryName": "Starting Motor",
+    "qty": 1,
+    "slug": "hexl002671",
+    "image": "/images/parts/starting-motor_1.jpg",
+    "imageAlt": "Motor,starting"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d66",
+    "sortOrder": 2,
+    "partNumber": "C5266525",
+    "partName": "Motor,starting",
+    "categoryName": "Starting Motor",
+    "qty": 1,
+    "slug": "hexl002672",
+    "image": "/images/parts/starting-motor_2.jpg",
+    "imageAlt": "Motor,starting"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d67",
+    "sortOrder": 3,
+    "partNumber": "C5266538",
+    "partName": "Relay",
+    "categoryName": "Starting Motor",
+    "qty": 1,
+    "slug": "hexl002673",
+    "image": "/images/parts/starting-motor_3.jpg",
+    "imageAlt": "Relay"
+   }
+  ]
+ },
+ "the-end-of-the-union": {
+  "diagramImage": "/images/parts/the-end-of-the-union_1.jpg",
+  "imageAlt": "Lx12-070001-b_xy",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbf5be897bf90122da6",
+    "sortOrder": 1,
+    "partNumber": "L220200130",
+    "partName": "Lx12-070001-b_xy",
+    "categoryName": "The End Of The Union",
+    "qty": 1,
+    "slug": "hexl002730",
+    "image": "/images/parts/the-end-of-the-union_1.jpg",
+    "imageAlt": "Lx12-070001-b_xy"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122da7",
+    "sortOrder": 2,
+    "partNumber": "L250000147",
+    "partName": "Lx28-029000",
+    "categoryName": "The End Of The Union",
+    "qty": 1,
+    "slug": "hexl002731",
+    "image": "/images/parts/the-end-of-the-union_2.jpg",
+    "imageAlt": "Lx28-029000"
+   },
+   {
+    "id": "6a9fdbbf5be897bf90122da8",
+    "sortOrder": 3,
+    "partNumber": "B010400001",
+    "partName": "G3-4",
+    "categoryName": "The End Of The Union",
+    "qty": 1,
+    "slug": "hexl002732",
+    "image": "/images/parts/the-end-of-the-union_3.jpg",
+    "imageAlt": "G3-4"
+   }
+  ]
+ },
+ "speed-control-system": {
+  "diagramImage": "/images/parts/speed-control-system_1.jpg",
+  "imageAlt": "High And Low Speed Ball Handle",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbe5be897bf90122d56",
+    "sortOrder": 1,
+    "partNumber": "W013900130",
+    "partName": "High And Low Speed Ball Handle",
+    "categoryName": "Speed Control System",
+    "qty": 1,
+    "slug": "hexl002658",
+    "image": "/images/parts/speed-control-system_1.jpg",
+    "imageAlt": "High And Low Speed Ball Handle"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d57",
+    "sortOrder": 2,
+    "partNumber": "B051911008",
+    "partName": "Nut M10",
+    "categoryName": "Speed Control System",
+    "qty": 1,
+    "slug": "hexl002659",
+    "image": "/images/parts/speed-control-system_2.jpg",
+    "imageAlt": "Nut M10"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d58",
+    "sortOrder": 3,
+    "partNumber": "Z065360020",
+    "partName": "High And Low Speed Stick",
+    "categoryName": "Speed Control System",
+    "qty": 1,
+    "slug": "hexl002660",
+    "image": "/images/parts/speed-control-system_3.jpg",
+    "imageAlt": "High And Low Speed Stick"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d59",
+    "sortOrder": 4,
+    "partNumber": "Z063360010",
+    "partName": "Base",
+    "categoryName": "Speed Control System",
+    "qty": 1,
+    "slug": "hexl002661",
+    "image": "/images/parts/speed-control-system_4.jpg",
+    "imageAlt": "Base"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d5a",
+    "sortOrder": 5,
+    "partNumber": "Z065360140",
+    "partName": "Gear Flexible Shaft",
+    "categoryName": "Speed Control System",
+    "qty": 1,
+    "slug": "hexl002662",
+    "image": "/images/parts/speed-control-system_5.jpg",
+    "imageAlt": "Gear Flexible Shaft"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d5b",
+    "sortOrder": 6,
+    "partNumber": "Z260060010",
+    "partName": "Flexible Shaft Bracket",
+    "categoryName": "Speed Control System",
+    "qty": 1,
+    "slug": "hexl002663",
+    "image": "/images/parts/speed-control-system_6.jpg",
+    "imageAlt": "Flexible Shaft Bracket"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d5c",
+    "sortOrder": 7,
+    "partNumber": "Z065360150",
+    "partName": "High And Low Speed Soft Shaft",
+    "categoryName": "Speed Control System",
+    "qty": 1,
+    "slug": "hexl002664",
+    "image": "/images/parts/speed-control-system_7.jpg",
+    "imageAlt": "High And Low Speed Soft Shaft"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d5d",
+    "sortOrder": 8,
+    "partNumber": "Z065360160",
+    "partName": "Pressure Plate",
+    "categoryName": "Speed Control System",
+    "qty": 1,
+    "slug": "hexl002665",
+    "image": "/images/parts/speed-control-system_8.jpg",
+    "imageAlt": "Pressure Plate"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d5e",
+    "sortOrder": 9,
+    "partNumber": "B040711020",
+    "partName": "Bolt M10x20",
+    "categoryName": "Speed Control System",
+    "qty": 1,
+    "slug": "hexl002666",
+    "image": "/images/parts/speed-control-system_9.jpg",
+    "imageAlt": "Bolt M10x20"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d61",
+    "sortOrder": 10,
+    "partNumber": "W013900180",
+    "partName": "Dust Jacket",
+    "categoryName": "Speed Control System",
+    "qty": 1,
+    "slug": "hexl002667",
+    "image": "/images/parts/speed-control-system_10.jpg",
+    "imageAlt": "Dust Jacket"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d62",
+    "sortOrder": 11,
+    "partNumber": "Z065360040",
+    "partName": "Shift Lever",
+    "categoryName": "Speed Control System",
+    "qty": 1,
+    "slug": "hexl002668",
+    "image": "/images/parts/speed-control-system_11.jpg",
+    "imageAlt": "Shift Lever"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d63",
+    "sortOrder": 12,
+    "partNumber": "W013900140",
+    "partName": "A Ball With A Gearshift Handle",
+    "categoryName": "Speed Control System",
+    "qty": 1,
+    "slug": "hexl002669",
+    "image": "/images/parts/speed-control-system_12.jpg",
+    "imageAlt": "A Ball With A Gearshift Handle"
+   }
+  ]
+ },
+ "stabilizer-cylinder": {
+  "diagramImage": "/images/parts/stabilizer-cylinder_1.jpg",
+  "imageAlt": "Hydraulic Lock",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbe5be897bf90122d64",
+    "sortOrder": 1,
+    "partNumber": "W053025999-1",
+    "partName": "Hydraulic Lock",
+    "categoryName": "Stabilizer Cylinder",
+    "qty": 1,
+    "slug": "hexl002670",
+    "image": "/images/parts/stabilizer-cylinder_1.jpg",
+    "imageAlt": "Hydraulic Lock"
+   }
+  ]
+ },
+ "slewing-frame-assembly": {
+  "diagramImage": "/images/parts/slewing-frame-assembly_1.jpg",
+  "imageAlt": "Nuts M48x2",
+  "status": "All Parts Available",
+  "partsList": [
+   {
+    "id": "6a9fdbbe5be897bf90122d46",
+    "sortOrder": 1,
+    "partNumber": "Wz3008/m48\u00d72",
+    "partName": "Nuts M48x2",
+    "categoryName": "Slewing Frame Assembly",
+    "qty": 1,
+    "slug": "hexl002644",
+    "image": "/images/parts/slewing-frame-assembly_1.jpg",
+    "imageAlt": "Nuts M48x2"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d47",
+    "sortOrder": 2,
+    "partNumber": "Zl30.2.2-28",
+    "partName": "Pin Shaft With Upper Hinge",
+    "categoryName": "Slewing Frame Assembly",
+    "qty": 1,
+    "slug": "hexl002645",
+    "image": "/images/parts/slewing-frame-assembly_2.jpg",
+    "imageAlt": "Pin Shaft With Upper Hinge"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d48",
+    "sortOrder": 3,
+    "partNumber": "Z050260020",
+    "partName": "Slewing Frame",
+    "categoryName": "Slewing Frame Assembly",
+    "qty": 1,
+    "slug": "hexl002646",
+    "image": "/images/parts/slewing-frame-assembly_3.jpg",
+    "imageAlt": "Slewing Frame"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d4a",
+    "sortOrder": 4,
+    "partNumber": "Zl30.2.2-21",
+    "partName": "Upper Arm Cylinder Lower Pin Assembly",
+    "categoryName": "Slewing Frame Assembly",
+    "qty": 1,
+    "slug": "hexl002647",
+    "image": "/images/parts/slewing-frame-assembly_4.jpg",
+    "imageAlt": "Upper Arm Cylinder Lower Pin Assembly"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d4b",
+    "sortOrder": 5,
+    "partNumber": "B0408108401635",
+    "partName": "Bolt M16x35",
+    "categoryName": "Slewing Frame Assembly",
+    "qty": 1,
+    "slug": "hexl002648",
+    "image": "/images/parts/slewing-frame-assembly_5.jpg",
+    "imageAlt": "Bolt M16x35"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d4c",
+    "sortOrder": 6,
+    "partNumber": "Zl30.2.2-25",
+    "partName": "Rotary Cylinder Front Pin Shaft",
+    "categoryName": "Slewing Frame Assembly",
+    "qty": 1,
+    "slug": "hexl002649",
+    "image": "/images/parts/slewing-frame-assembly_6.jpg",
+    "imageAlt": "Rotary Cylinder Front Pin Shaft"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d4d",
+    "sortOrder": 7,
+    "partNumber": "Zl30.2.2-12",
+    "partName": "Fixed Shaft Plate",
+    "categoryName": "Slewing Frame Assembly",
+    "qty": 1,
+    "slug": "hexl002650",
+    "image": "/images/parts/slewing-frame-assembly_7.jpg",
+    "imageAlt": "Fixed Shaft Plate"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d4e",
+    "sortOrder": 8,
+    "partNumber": "Zl30.2.2-29",
+    "partName": "Pin Shaft With Lower Hinge",
+    "categoryName": "Slewing Frame Assembly",
+    "qty": 1,
+    "slug": "hexl002651",
+    "image": "/images/parts/slewing-frame-assembly_8.jpg",
+    "imageAlt": "Pin Shaft With Lower Hinge"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d4f",
+    "sortOrder": 9,
+    "partNumber": "Zl30.2.2-31",
+    "partName": "On The Mat",
+    "categoryName": "Slewing Frame Assembly",
+    "qty": 1,
+    "slug": "hexl002652",
+    "image": "/images/parts/slewing-frame-assembly_9.jpg",
+    "imageAlt": "On The Mat"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d50",
+    "sortOrder": 10,
+    "partNumber": "Zl30.2.2-02",
+    "partName": "A Condom",
+    "categoryName": "Slewing Frame Assembly",
+    "qty": 1,
+    "slug": "hexl002653",
+    "image": "/images/parts/slewing-frame-assembly_10.jpg",
+    "imageAlt": "A Condom"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d51",
+    "sortOrder": 11,
+    "partNumber": "Zl30.2.2-05",
+    "partName": "Slewing Frame Bushing",
+    "categoryName": "Slewing Frame Assembly",
+    "qty": 1,
+    "slug": "hexl002654",
+    "image": "/images/parts/slewing-frame-assembly_11.jpg",
+    "imageAlt": "Slewing Frame Bushing"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d52",
+    "sortOrder": 12,
+    "partNumber": "Zl30.2.2-34",
+    "partName": "Lock Pin Shaft",
+    "categoryName": "Slewing Frame Assembly",
+    "qty": 1,
+    "slug": "hexl002655",
+    "image": "/images/parts/slewing-frame-assembly_12.jpg",
+    "imageAlt": "Lock Pin Shaft"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d53",
+    "sortOrder": 13,
+    "partNumber": "Zl30.2.2-35",
+    "partName": "Lower Support Sleeve",
+    "categoryName": "Slewing Frame Assembly",
+    "qty": 1,
+    "slug": "hexl002656",
+    "image": "/images/parts/slewing-frame-assembly_13.jpg",
+    "imageAlt": "Lower Support Sleeve"
+   },
+   {
+    "id": "6a9fdbbe5be897bf90122d55",
+    "sortOrder": 14,
+    "partNumber": "Zl30.2.2-36",
+    "partName": "Upper Support Sleeve",
+    "categoryName": "Slewing Frame Assembly",
+    "qty": 1,
+    "slug": "hexl002657",
+    "image": "/images/parts/slewing-frame-assembly_14.jpg",
+    "imageAlt": "Upper Support Sleeve"
+   }
+  ]
+ }
+}

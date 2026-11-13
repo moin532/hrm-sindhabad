@@ -1,0 +1,382 @@
+/* —— ELECTI splash: "The Gate Opens" —— */
+
+html.electi-splash-skip #electi-splash {
+  display: none !important;
+}
+
+html.electi-splash-show {
+  overflow: hidden;
+}
+
+#electi-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #faf9f6;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  color: #17232b;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+#electi-splash.is-exiting {
+  opacity: 0;
+}
+
+#electi-splash .electi-splash__pattern {
+  position: absolute;
+  inset: 8%;
+  opacity: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23c6a15b' stroke-width='1'%3E%3Cpath d='M28 4l6 10 12 2-8 8 2 12-12-6-12 6 2-12-8-8 12-2z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 72%);
+}
+
+html.electi-splash-show #electi-splash .electi-splash__pattern {
+  animation: electi-splash-pattern 0.55s ease-out 0.05s both;
+}
+
+.electi-splash__stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+  padding: 1.5rem;
+  max-width: 100%;
+}
+
+.electi-splash__mark-wrap {
+  width: min(148px, 42vw);
+  will-change: transform, opacity;
+}
+
+.electi-splash__mark-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.electi-splash__wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.electi-splash__name {
+  margin: 0;
+  font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  color: #17232b;
+  text-transform: uppercase;
+}
+
+.electi-splash__tag {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #8b8175;
+}
+
+.electi-splash__progress {
+  width: 4.5rem;
+  height: 1px;
+  margin-top: 0.15rem;
+  border-radius: 1px;
+  background: rgba(198, 161, 91, 0.2);
+  overflow: hidden;
+  opacity: 0;
+}
+
+.electi-splash__progress > span {
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: #c6a15b;
+  transform: translateX(-120%);
+}
+
+#electi-splash.is-waiting .electi-splash__progress {
+  opacity: 1;
+}
+
+#electi-splash.is-waiting .electi-splash__progress > span {
+  animation: electi-splash-progress 1.4s ease-in-out infinite;
+}
+
+/* —— Brand mark motion —— */
+.brand-mark__bar--top,
+.brand-mark__bar--bottom {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.brand-mark__bar--2l,
+.brand-mark__bar--2r,
+.brand-mark__bar--3l,
+.brand-mark__bar--3r {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.brand-mark--animated .brand-mark__bar--top {
+  transform: scaleX(0);
+  animation: electi-bar-draw 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.brand-mark--animated .brand-mark__bar--bottom {
+  transform: scaleX(0);
+  animation: electi-bar-draw 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.23s both;
+}
+
+.brand-mark--animated .brand-mark__bar--2l {
+  opacity: 0;
+  transform: translateX(45.1px);
+  animation:
+    electi-gate-appear 0.4s ease-out 0.5s both,
+    electi-gate-open-l 0.5s cubic-bezier(0.45, 0.05, 0.25, 1) 0.9s forwards;
+}
+
+.brand-mark--animated .brand-mark__bar--2r {
+  opacity: 0;
+  transform: translateX(-45.1px);
+  animation:
+    electi-gate-appear 0.4s ease-out 0.5s both,
+    electi-gate-open-r 0.5s cubic-bezier(0.45, 0.05, 0.25, 1) 0.9s forwards;
+}
+
+.brand-mark--animated .brand-mark__bar--3l {
+  opacity: 0;
+  transform: translateX(45.1px);
+  animation:
+    electi-gate-appear 0.4s ease-out 0.56s both,
+    electi-gate-open-l 0.5s cubic-bezier(0.45, 0.05, 0.25, 1) 0.96s forwards;
+}
+
+.brand-mark--animated .brand-mark__bar--3r {
+  opacity: 0;
+  transform: translateX(-45.1px);
+  animation:
+    electi-gate-appear 0.4s ease-out 0.56s both,
+    electi-gate-open-r 0.5s cubic-bezier(0.45, 0.05, 0.25, 1) 0.96s forwards;
+}
+
+.brand-mark--animated .brand-mark__gate-glow {
+  animation: electi-gate-glow 0.7s ease-out 1.2s both;
+}
+
+.brand-mark__sheen-sweep {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.brand-mark--animated .brand-mark__sheen-sweep {
+  animation: electi-sheen-sweep 0.55s linear 1.3s both;
+}
+
+html[dir="rtl"] .brand-mark--animated .brand-mark__sheen-sweep {
+  animation-name: electi-sheen-sweep-rtl;
+}
+
+#electi-splash.is-playing .electi-splash__wordmark {
+  animation: electi-wordmark-in 0.45s ease-out 1.4s both;
+}
+
+#electi-splash.is-playing .electi-splash__tag {
+  animation: electi-wordmark-in 0.45s ease-out 1.48s both;
+}
+
+/* Waiting: gentle breath */
+#electi-splash.is-waiting .brand-mark__bar--2l,
+#electi-splash.is-waiting .brand-mark__bar--3l {
+  animation: electi-breathe-l 1.6s ease-in-out infinite;
+}
+
+#electi-splash.is-waiting .brand-mark__bar--2r,
+#electi-splash.is-waiting .brand-mark__bar--3r {
+  animation: electi-breathe-r 1.6s ease-in-out infinite;
+}
+
+#electi-splash.is-waiting .brand-mark__bar--3l,
+#electi-splash.is-waiting .brand-mark__bar--3r {
+  animation-delay: 0.08s;
+}
+
+@keyframes electi-splash-pattern {
+  from { opacity: 0; }
+  to { opacity: 0.028; }
+}
+
+@keyframes electi-bar-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes electi-gate-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes electi-gate-open-l {
+  from { transform: translateX(45.1px); }
+  to { transform: translateX(0); }
+}
+
+@keyframes electi-gate-open-r {
+  from { transform: translateX(-45.1px); }
+  to { transform: translateX(0); }
+}
+
+@keyframes electi-gate-glow {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  100% { opacity: 0.08; }
+}
+
+@keyframes electi-sheen-sweep {
+  0% { opacity: 0; transform: translateX(0); }
+  12% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(520px); }
+}
+
+@keyframes electi-sheen-sweep-rtl {
+  0% { opacity: 0; transform: translateX(520px); }
+  12% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(0); }
+}
+
+@keyframes electi-wordmark-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes electi-breathe-l {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(10px); }
+}
+
+@keyframes electi-breathe-r {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-10px); }
+}
+
+/* —— Brand mark: breathe / reveal (login choreography) —— */
+.brand-mark--breathe .brand-mark__bar--top,
+.brand-mark--breathe .brand-mark__bar--bottom,
+.brand-mark--reveal .brand-mark__bar--top,
+.brand-mark--reveal .brand-mark__bar--bottom {
+  transform: scaleX(1);
+}
+
+.brand-mark--breathe .brand-mark__bar--2l,
+.brand-mark--breathe .brand-mark__bar--3l {
+  animation: electi-breathe-l 1.6s ease-in-out infinite;
+}
+
+.brand-mark--breathe .brand-mark__bar--2r,
+.brand-mark--breathe .brand-mark__bar--3r {
+  animation: electi-breathe-r 1.6s ease-in-out infinite;
+}
+
+.brand-mark--breathe .brand-mark__bar--3l,
+.brand-mark--breathe .brand-mark__bar--3r {
+  animation-delay: 0.08s;
+}
+
+.brand-mark--breathe .brand-mark__gate-glow {
+  opacity: 0.22;
+  animation: electi-breathe-glow 1.6s ease-in-out infinite;
+}
+
+@keyframes electi-breathe-glow {
+  0%, 100% { opacity: 0.12; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(1.08); }
+}
+
+.brand-mark--reveal .brand-mark__bar--2l,
+.brand-mark--reveal .brand-mark__bar--3l {
+  transform: translateX(-22px);
+  transition: transform 0.75s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+
+.brand-mark--reveal .brand-mark__bar--2r,
+.brand-mark--reveal .brand-mark__bar--3r {
+  transform: translateX(22px);
+  transition: transform 0.75s cubic-bezier(0.45, 0.05, 0.25, 1);
+  transition-delay: 0.04s;
+}
+
+.brand-mark--reveal .brand-mark__gate-glow {
+  opacity: 0.9;
+  transform: scale(3.2);
+  transform-origin: center;
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark--breathe .brand-mark__bar--2l,
+  .brand-mark--breathe .brand-mark__bar--2r,
+  .brand-mark--breathe .brand-mark__bar--3l,
+  .brand-mark--breathe .brand-mark__bar--3r,
+  .brand-mark--breathe .brand-mark__gate-glow {
+    animation: none !important;
+    transform: none !important;
+    opacity: 0.15 !important;
+  }
+
+  .brand-mark--reveal .brand-mark__bar--2l,
+  .brand-mark--reveal .brand-mark__bar--2r,
+  .brand-mark--reveal .brand-mark__bar--3l,
+  .brand-mark--reveal .brand-mark__bar--3r,
+  .brand-mark--reveal .brand-mark__gate-glow {
+    transition: none !important;
+  }
+}
+
+@keyframes electi-splash-progress {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(280%); }
+}
+
+@media (max-width: 480px) {
+  .electi-splash__mark-wrap {
+    width: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark--animated .brand-mark__bar--top,
+  .brand-mark--animated .brand-mark__bar--bottom,
+  .brand-mark--animated .brand-mark__bar--2l,
+  .brand-mark--animated .brand-mark__bar--2r,
+  .brand-mark--animated .brand-mark__bar--3l,
+  .brand-mark--animated .brand-mark__bar--3r,
+  .brand-mark--animated .brand-mark__gate-glow,
+  .brand-mark--animated .brand-mark__sheen-sweep,
+  #electi-splash.is-playing .electi-splash__wordmark,
+  #electi-splash.is-playing .electi-splash__tag,
+  html.electi-splash-show #electi-splash .electi-splash__pattern {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  #electi-splash {
+    transition: opacity 0.2s ease;
+  }
+}

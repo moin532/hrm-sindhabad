@@ -1,0 +1,173 @@
+:root {
+  /* —— Luxury white · charcoal · champagne gold —— */
+  --background: #faf9f6;
+  --foreground: #17232b;
+  --surface-primary: #ffffff;
+  --surface-secondary: #faf9f6;
+  --surface-elevated: #ffffff;
+  --surface-mist: #f5f2eb;
+  --surface-ivory: #f5f2eb;
+  --surface-tint: #f7f5f0;
+  --surface-sidebar: #faf9f6;
+  --surface-hover: rgba(23, 35, 43, 0.035);
+
+  --border-subtle: #eae7e0;
+  --border-strong: rgba(23, 35, 43, 0.12);
+  --border-hairline: rgba(23, 35, 43, 0.08);
+
+  /* Warm neutrals (cream → sand → taupe → stone) */
+  --cream-50: #fdfcfa;
+  --cream-100: #faf9f6;
+  --cream-200: #f5f2eb;
+  --sand-300: #ebe4d8;
+  --sand-400: #d9d0c2;
+  --taupe-500: #9a9084;
+  --taupe-600: #8b8175;
+  --stone-700: #6e675e;
+  --stone-800: #4a453f;
+
+  --text-primary: #17232b;
+  --text-secondary: #8b8175;
+  --text-muted: #9a9084;
+  --text-taupe: #8b8175;
+
+  /* Charcoal scale */
+  --charcoal-50: #f3f4f5;
+  --charcoal-100: #e4e7e9;
+  --charcoal-200: #c5cbcf;
+  --charcoal-300: #8a949b;
+  --charcoal-400: #5c6870;
+  --charcoal-500: #3a4650;
+  --charcoal-600: #2a353d;
+  --charcoal-700: #17232b;
+  --charcoal-800: #121b21;
+  --charcoal-900: #101719;
+  --charcoal: #17232b;
+  --charcoal-deep: #101719;
+
+  /* Gold / champagne / bronze scale */
+  --gold-50: #fbf7ef;
+  --gold-100: #f5edd9;
+  --gold-200: #e8dcc2;
+  --gold-300: #d8bd86;
+  --gold-400: #c6a15b;
+  --gold-500: #b8924a;
+  --gold-600: #9a7b4f;
+  --gold-700: #7a6240;
+  --gold-800: #5c4a32;
+  --gold-900: #3f3424;
+  --gold: #c6a15b;
+  --gold-soft: #d8bd86;
+  --gold-muted: #e8dcc2;
+  --gold-bronze: #9a7b4f;
+  --champagne-glow: rgba(198, 161, 91, 0.14);
+
+  /* Muted semantic tones (warm, desaturated) */
+  --semantic-success: #6f8f78;
+  --semantic-success-bg: #eef3ef;
+  --semantic-success-fg: #3f5a46;
+  --semantic-warning: #b8924a;
+  --semantic-warning-bg: #f7f0e2;
+  --semantic-warning-fg: #7a6240;
+  --semantic-danger: #a45a4a;
+  --semantic-danger-bg: #f5ebe8;
+  --semantic-danger-fg: #7a3f35;
+  --semantic-info: #6e7a84;
+  --semantic-info-bg: #eef0f2;
+  --semantic-info-fg: #3a4650;
+  --semantic-neutral: #8b8175;
+  --semantic-neutral-bg: #f3eee6;
+  --semantic-neutral-fg: #5c544c;
+
+  --accent-primary: #17232b;
+  --accent-secondary: #c6a15b;
+  --accent-primary-hover: #101719;
+  --accent-teal: #8b8175;
+
+  /* Avatar warm tones */
+  --avatar-1-bg: #f5edd9;
+  --avatar-1-fg: #9a7b4f;
+  --avatar-2-bg: #e8e4df;
+  --avatar-2-fg: #3a4650;
+  --avatar-3-bg: #ebe4d8;
+  --avatar-3-fg: #6e675e;
+  --avatar-4-bg: #f0ebe3;
+  --avatar-4-fg: #7a6240;
+  --avatar-5-bg: #e6ebe8;
+  --avatar-5-fg: #3f5a46;
+  --avatar-6-bg: #eceae7;
+  --avatar-6-fg: #4a453f;
+
+  /* Premium radii */
+  --radius-shell: 24px;
+  --radius-card: 18px;
+  --radius-chart: 22px;
+  --radius-button: 999px;
+  --radius-control: 14px;
+  --radius-input: 14px;
+  --radius-panel: 24px;
+  --radius-chip: 999px;
+
+  /* Soft luxury shadows */
+  --shadow-none: none;
+  --shadow-card: 0 1px 2px rgba(23, 35, 43, 0.03);
+  --shadow-elevated: 0 10px 32px rgba(23, 35, 43, 0.06);
+  --shadow-float: 0 18px 48px rgba(23, 35, 43, 0.08);
+  --shadow-rail: 0 8px 28px rgba(23, 35, 43, 0.07);
+
+  --motion-fast: 0.18s ease;
+  --motion-standard: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-slow: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Icon rail + expandable panel */
+  --sidebar-rail: 5.25rem;
+  --sidebar-panel: 17rem;
+  --sidebar-width: calc(var(--sidebar-rail) + var(--sidebar-panel));
+  --sidebar-width-collapsed: var(--sidebar-rail);
+
+  --page-gutter: clamp(1.25rem, 2.5vw, 2.75rem);
+  --page-top: 6.75rem;
+  --stack-gap: 1.75rem;
+  --section-gap: 2.25rem;
+  --grid-gutter: 1rem;
+
+  --font-latin: var(--font-quicksand);
+  --font-display: var(--font-quicksand);
+  --font-arabic-family: var(--font-arabic);
+  --text-page-title: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+  --text-section: 1rem;
+  --text-body: 0.875rem;
+  --text-caption: 0.75rem;
+  --text-micro: 0.6875rem;
+  --leading-tight: 1.25;
+  --leading-body: 1.7;
+
+  /* Legacy aliases → luxury map */
+  --night: #17232b;
+  --ink: #17232b;
+  --ink-soft: #8b8175;
+  --muted: #9a9084;
+  --grey: #faf9f6;
+  --mist: #f5f2eb;
+  --card-bg: #ffffff;
+  --input-bg: #f5f2eb;
+  --menu-bg: #ffffff;
+  --text-color: #17232b;
+
+  /* Charts — theme palette (status-aware extras included) */
+  --chart-1: #17232b;
+  --chart-2: #c6a15b;
+  --chart-3: #9a7b4f;
+  --chart-4: #d8bd86;
+  --chart-5: #8b8175;
+  --chart-6: #6e7a84;
+  --chart-7: #6f8f78;
+  --chart-8: #a45a4a;
+  --chart-grid: rgba(23, 35, 43, 0.06);
+  --chart-label: #8b8175;
+  --chart-present: #6f8f78;
+  --chart-absent: #a45a4a;
+  --chart-leave: #c6a15b;
+  --chart-remote: #6e7a84;
+  --chart-late: #b8924a;
+}

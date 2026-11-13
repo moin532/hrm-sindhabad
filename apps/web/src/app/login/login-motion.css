@@ -1,0 +1,283 @@
+/* —— Login page motion: submit states + typewriter handoff —— */
+
+.auth-stage {
+  background: var(--cream-50, #faf9f6);
+}
+
+.auth-glass {
+  background: #ffffff !important;
+}
+
+.auth-glow {
+  display: none !important;
+}
+
+.auth-lang-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.auth-title-rule {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Form dim while submitting */
+.auth-lux-stack.is-locked {
+  opacity: 0.62;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.auth-lux-stack.is-danger {
+  border-color: color-mix(in srgb, var(--semantic-danger-fg, #b42318) 45%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--semantic-danger-fg, #b42318) 22%, transparent);
+}
+
+.auth-error-live {
+  min-height: 1.1rem;
+  width: 100%;
+  font-size: 12px;
+  color: var(--semantic-danger-fg, #b42318);
+}
+
+.auth-glass.is-shake {
+  animation: auth-shake 0.3s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+
+@keyframes auth-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(1px); }
+}
+
+html[dir="rtl"] .auth-glass.is-shake {
+  animation-name: auth-shake-rtl;
+}
+
+@keyframes auth-shake-rtl {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(3px); }
+  40% { transform: translateX(-3px); }
+  60% { transform: translateX(2px); }
+  80% { transform: translateX(-1px); }
+}
+
+.auth-lux-btn {
+  position: relative;
+  min-height: 2.85rem;
+}
+
+.auth-lux-btn.is-loading {
+  pointer-events: none;
+}
+
+.auth-lux-btn__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+
+.auth-lux-btn.is-loading .auth-lux-btn__label {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+html[dir="rtl"] .auth-lux-btn.is-loading .auth-lux-btn__label {
+  transform: translateX(-8px);
+}
+
+.auth-lux-btn__arrow {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.auth-lux-btn.is-loading .auth-lux-btn__arrow {
+  opacity: 0;
+  transform: translateX(14px);
+}
+
+html[dir="rtl"] .auth-lux-btn.is-loading .auth-lux-btn__arrow {
+  transform: translateX(-14px);
+}
+
+.auth-lux-btn__busy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #fff 88%, var(--gold-soft, #d8bd86));
+}
+
+.auth-lux-btn.is-loading .auth-lux-btn__busy {
+  opacity: 1;
+}
+
+.auth-lux-btn__progress {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 1px;
+  overflow: hidden;
+  opacity: 0;
+  background: color-mix(in srgb, var(--gold, #c6a15b) 18%, transparent);
+}
+
+.auth-lux-btn.is-loading .auth-lux-btn__progress {
+  opacity: 1;
+}
+
+.auth-lux-btn__progress > span {
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: var(--gold, #c6a15b);
+  transform: translateX(-120%);
+  animation: auth-btn-progress 1.15s ease-in-out infinite;
+}
+
+html[dir="rtl"] .auth-lux-btn__progress > span {
+  animation-name: auth-btn-progress-rtl;
+}
+
+@keyframes auth-btn-progress {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(280%); }
+}
+
+@keyframes auth-btn-progress-rtl {
+  0% { transform: translateX(280%); }
+  100% { transform: translateX(-120%); }
+}
+
+/* —— Typewriter handoff (no logo, dotted paper) —— */
+.login-handoff {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f4f2;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.48s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+
+.login-handoff__dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    color-mix(in srgb, #111 16%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(
+    min(78vw, 720px) circle at center,
+    #000 35%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    min(78vw, 720px) circle at center,
+    #000 35%,
+    transparent 78%
+  );
+}
+
+.login-handoff__type {
+  position: relative;
+  z-index: 1;
+  max-width: min(92vw, 52rem);
+  padding: 0 1.25rem;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-quicksand), "Quicksand", system-ui, sans-serif;
+  font-size: clamp(0.72rem, 1.55vw, 0.95rem);
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  white-space: pre-wrap;
+}
+
+html[dir="rtl"] .login-handoff__type {
+  font-family: var(--font-arabic), "IBM Plex Sans Arabic", sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  font-weight: 400;
+}
+
+.login-handoff__cursor {
+  display: inline-block;
+  width: 1.5px;
+  height: 1.05em;
+  margin-inline-start: 2px;
+  vertical-align: -0.12em;
+  background: #2a2a2a;
+  animation: login-caret 0.9s steps(1) infinite;
+}
+
+.login-handoff__cursor.is-done {
+  animation: login-caret 0.9s steps(1) infinite;
+  opacity: 0.85;
+}
+
+@keyframes login-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.login-handoff.is-exiting {
+  opacity: 0;
+}
+
+html.electi-login-handoff .lux-aside,
+html.electi-login-handoff .dash-header,
+html.electi-login-handoff main {
+  opacity: 0;
+}
+
+html.electi-login-handoff.is-shell-in .lux-aside {
+  opacity: 1;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.electi-login-handoff.is-shell-in .dash-header {
+  opacity: 1;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+}
+
+html.electi-login-handoff.is-shell-in main {
+  opacity: 1;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-glass.is-shake,
+  .auth-lux-btn__progress > span,
+  .login-handoff__cursor {
+    animation: none !important;
+  }
+
+  .login-handoff {
+    transition: opacity 0.2s ease;
+  }
+
+  .login-handoff__cursor {
+    opacity: 0;
+  }
+}

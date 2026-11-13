@@ -1,0 +1,65 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: #000;
+  overflow: hidden;
+}
+
+html.splash-open,
+html.splash-open body {
+  overflow: hidden;
+}
+
+.splash__logo {
+  width: 120px;
+  height: auto;
+  animation: splash-logo 1.5s linear both;
+}
+
+.splash--exit {
+  animation: splash-leave 0.35s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes splash-logo {
+  0% {
+    opacity: 0;
+  }
+  14%,
+  30% {
+    opacity: 1;
+  }
+  46%,
+  58% {
+    opacity: 0;
+  }
+  76%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes splash-leave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 767px) {
+  .splash__logo {
+    width: 104px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash {
+    display: none;
+  }
+}
