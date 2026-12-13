@@ -29,7 +29,7 @@ export default function StyleGuidePage() {
     <div className="space-y-[var(--stack-gap)] pb-10">
       <PageHero
         title={ar ? "دليل الأسلوب — الزيتوني" : "Style guide — Olive"}
-        description={
+        subtitle={
           ar
             ? "لون داعم للنجاح والحضور والنمو فقط — ليس للعلامة أو الأزرار الأساسية."
             : "Supporting color for success, presence, and growth only — never brand or primary actions."

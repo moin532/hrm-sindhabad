@@ -22,6 +22,8 @@ type Props<T> = {
   actions?: React.ReactNode;
   /** Click anywhere on the row (except interactive controls) to open view / navigate */
   onRowClick?: (row: T) => void;
+  /** Optional footer (e.g. PaginationBar) rendered under the table */
+  footer?: React.ReactNode;
 };
 
 function isInteractiveTarget(target: EventTarget | null) {
@@ -43,6 +45,7 @@ export function EntityDataTable<T>({
   title,
   actions,
   onRowClick,
+  footer,
 }: Props<T>) {
   if (loading) {
     return (
@@ -134,6 +137,7 @@ export function EntityDataTable<T>({
           )}
         </tbody>
       </table>
+      {footer}
     </div>
   );
 }

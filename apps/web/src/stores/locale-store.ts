@@ -9,6 +9,13 @@ type LocaleState = {
   toggle: () => void;
 };
 
+/** Reflect the language on <html> (lang + dir) without touching the stored value. */
+export function applyLocaleToDocument(locale: "en" | "ar") {
+  if (typeof document === "undefined") return;
+  document.documentElement.lang = locale;
+  document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+}
+
 export const useLocaleStore = create<LocaleState>()(
   persist(
     (set, get) => ({
@@ -25,6 +32,11 @@ export const useLocaleStore = create<LocaleState>()(
         get().setLocale(next);
       },
     }),
-    { name: "electi.locale" },
+    {
+      name: "electi.locale",
+      onRehydrateStorage: () => (state) => {
+        if (state) applyLocaleToDocument(state.locale);
+      },
+    },
   ),
 );

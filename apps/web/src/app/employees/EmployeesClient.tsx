@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { WorkforceBadge } from "@/components/ui/WorkforceBadge";
 import { RowActions } from "@/components/ui/RowActions";
 import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
+import { PaginationBar } from "@/components/ui/PaginationBar";
 import { apiGet } from "@/lib/api";
 import { useAuthStore } from "@/stores/auth-store";
 import { useLocaleStore } from "@/stores/locale-store";
@@ -27,8 +28,17 @@ type EmployeeRow = {
   department?: { nameEn: string; nameAr: string } | null;
 };
 
+type EmployeesPage = {
+  items: EmployeeRow[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+};
+
 export function EmployeesClient() {
   const locale = useLocaleStore((s) => s.locale);
+  const ar = locale === "ar";
   const router = useRouter();
   const { accessToken, activeCompany, can } = useAuthStore();
   const canCreate = can("employees.create");
@@ -37,31 +47,62 @@ export function EmployeesClient() {
   const status = params.get("status") ?? undefined;
   const workforceParam = params.get("workforceType") ?? undefined;
   const [rows, setRows] = useState<EmployeeRow[]>([]);
+  const [total, setTotal] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [workforceType, setWorkforceType] = useState(workforceParam ?? "");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
 
   function openEmployee(id: string, edit = false) {
     router.push(edit ? `/employees/${id}?edit=1` : `/employees/${id}`);
   }
 
+  // Debounce search so we don't hit the API on every keystroke
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setSearch(searchInput.trim());
+      setPage(1);
+    }, 300);
+    return () => clearTimeout(t);
+  }, [searchInput]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [status, workforceType]);
+
   useEffect(() => {
     if (!accessToken || !activeCompany) return;
     const qs = new URLSearchParams();
+    qs.set("page", String(page));
+    qs.set("pageSize", String(pageSize));
     if (status) qs.set("status", status);
     if (workforceType) qs.set("workforceType", workforceType);
-    if (search.trim()) qs.set("search", search.trim());
-    apiGet<EmployeeRow[]>(
+    if (search) qs.set("search", search);
+    setLoading(true);
+    setError(null);
+    apiGet<EmployeesPage | EmployeeRow[]>(
       `/employees?${qs.toString()}`,
       accessToken,
       activeCompany.id,
     )
-      .then(setRows)
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed"));
-  }, [accessToken, activeCompany, status, search, workforceType]);
+      .then((res) => {
+        if (Array.isArray(res)) {
+          setRows(res);
+          setTotal(res.length);
+        } else {
+          setRows(res.items ?? []);
+          setTotal(res.total ?? 0);
+        }
+      })
+      .catch((err) => setError(err instanceof Error ? err.message : "Failed"))
+      .finally(() => setLoading(false));
+  }, [accessToken, activeCompany, status, search, workforceType, page, pageSize]);
 
   function displayName(row: EmployeeRow) {
-    return locale === "ar"
+    return ar
       ? `${row.firstNameAr ?? row.firstNameEn} ${row.lastNameAr ?? row.lastNameEn}`
       : `${row.firstNameEn} ${row.lastNameEn}`;
   }
@@ -69,16 +110,16 @@ export function EmployeesClient() {
   return (
     <div className="page-stack">
       <PageHeader
-        title={locale === "ar" ? "الموظفون" : "Employees"}
+        title={ar ? "الموظفون" : "Employees"}
         description={
-          locale === "ar"
+          ar
             ? "دليل الموظفين للشركة المحددة حالياً فقط."
             : "Employee directory scoped to the active company."
         }
         primaryAction={
           canCreate
             ? {
-                label: locale === "ar" ? "إضافة موظف" : "Add Employee",
+                label: ar ? "إضافة موظف" : "Add Employee",
                 href: "/employees/new",
               }
             : undefined
@@ -87,9 +128,9 @@ export function EmployeesClient() {
 
       <div className="admin-toolbar sm:flex-row sm:items-center">
         <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder={locale === "ar" ? "بحث..." : "Search employees..."}
+          value={searchInput}
+          onChange={(e) => setSearchInput(e.target.value)}
+          placeholder={ar ? "بحث..." : "Search employees..."}
           className="ios-field h-11 w-full flex-1"
         />
         <select
@@ -97,9 +138,9 @@ export function EmployeesClient() {
           onChange={(e) => setWorkforceType(e.target.value)}
           className="ios-select h-11 sm:w-44"
         >
-          <option value="">{locale === "ar" ? "الكل" : "All workforce"}</option>
-          <option value="SAUDI">{locale === "ar" ? "سعودي" : "Saudi"}</option>
-          <option value="EXPAT">{locale === "ar" ? "وافد" : "Expat"}</option>
+          <option value="">{ar ? "الكل" : "All workforce"}</option>
+          <option value="SAUDI">{ar ? "سعودي" : "Saudi"}</option>
+          <option value="EXPAT">{ar ? "وافد" : "Expat"}</option>
         </select>
       </div>
 
@@ -112,12 +153,12 @@ export function EmployeesClient() {
           <thead>
             <tr>
               <th>ID</th>
-              <th>{locale === "ar" ? "الاسم" : "Name"}</th>
-              <th>{locale === "ar" ? "المسمى" : "Title"}</th>
-              <th>{locale === "ar" ? "القسم" : "Department"}</th>
-              <th>{locale === "ar" ? "القوى العاملة" : "Workforce"}</th>
-              <th>{locale === "ar" ? "الحالة" : "Status"}</th>
-              <th>{locale === "ar" ? "إجراءات" : "Actions"}</th>
+              <th>{ar ? "الاسم" : "Name"}</th>
+              <th>{ar ? "المسمى" : "Title"}</th>
+              <th>{ar ? "القسم" : "Department"}</th>
+              <th>{ar ? "القوى العاملة" : "Workforce"}</th>
+              <th>{ar ? "الحالة" : "Status"}</th>
+              <th>{ar ? "إجراءات" : "Actions"}</th>
             </tr>
           </thead>
           <tbody>
@@ -158,12 +199,12 @@ export function EmployeesClient() {
                   </div>
                 </td>
                 <td className="text-[var(--text-taupe)]">
-                  {locale === "ar"
+                  {ar
                     ? row.jobTitleAr ?? row.jobTitleEn ?? "—"
                     : row.jobTitleEn ?? "—"}
                 </td>
                 <td className="text-[var(--text-taupe)]">
-                  {locale === "ar"
+                  {ar
                     ? row.department?.nameAr ?? "—"
                     : row.department?.nameEn ?? "—"}
                 </td>
@@ -188,12 +229,29 @@ export function EmployeesClient() {
             {!rows.length ? (
               <tr>
                 <td colSpan={7} className="!py-12 text-center text-[var(--text-muted)]">
-                  {locale === "ar" ? "لا يوجد موظفون" : "No employees found"}
+                  {loading
+                    ? ar
+                      ? "جاري التحميل…"
+                      : "Loading…"
+                    : ar
+                      ? "لا يوجد موظفون"
+                      : "No employees found"}
                 </td>
               </tr>
             ) : null}
           </tbody>
         </table>
+        <PaginationBar
+          page={page}
+          pageSize={pageSize}
+          total={total}
+          locale={locale}
+          onPageChange={setPage}
+          onPageSizeChange={(n) => {
+            setPageSize(n);
+            setPage(1);
+          }}
+        />
       </div>
     </div>
   );

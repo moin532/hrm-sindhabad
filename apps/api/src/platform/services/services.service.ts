@@ -252,18 +252,27 @@ export class ServicesService {
         where: { companyId, code: def.code },
       });
       if (existingDef) {
+        // Definitions edited by an administrator (Settings → Request forms) keep their
+        // customised names, descriptions, SLA, visibility and form fields.
+        const customized = Boolean(
+          (existingDef.formSchema as { customized?: boolean } | null)?.customized,
+        );
         await this.prisma.serviceDefinition.update({
           where: { id: existingDef.id },
           data: {
-            nameEn: def.nameEn,
-            nameAr: def.nameAr,
-            descriptionEn: def.descriptionEn,
-            descriptionAr: def.descriptionAr,
-            formSchema: def.formSchema as unknown as Prisma.InputJsonValue,
+            ...(customized
+              ? {}
+              : {
+                  nameEn: def.nameEn,
+                  nameAr: def.nameAr,
+                  descriptionEn: def.descriptionEn,
+                  descriptionAr: def.descriptionAr,
+                  formSchema: def.formSchema as unknown as Prisma.InputJsonValue,
+                  defaultSlaHours: def.sla,
+                  isActive: !def.retired,
+                }),
             workflowCode: def.workflowCode,
-            defaultSlaHours: def.sla,
             initialFulfillmentStatus: def.fulfillment,
-            isActive: !def.retired,
             categoryId: category.id,
             updatedAt: now,
           },
@@ -385,6 +394,265 @@ export class ServicesService {
         }
       }
     }
+  }
+
+  // ——— Admin: customise existing request types / form fields ———
+
+  private assertCatalogAdmin(user: AuthUser) {
+    if (
+      !user.permissions.includes('services.catalog.write') &&
+      !user.permissions.includes('settings.write')
+    ) {
+      throw new ForbiddenException('Missing permission: services.catalog.write');
+    }
+  }
+
+  private static readonly CUSTOM_FIELD_TYPES = ['text', 'textarea', 'number', 'date', 'select'];
+
+  private cleanText(value: unknown, max: number): string | undefined {
+    if (typeof value !== 'string') return undefined;
+    const v = value.trim().slice(0, max);
+    return v || undefined;
+  }
+
+  private cleanOptions(value: unknown): string[] | undefined {
+    if (!Array.isArray(value)) return undefined;
+    const out = value
+      .map((o) => String(o ?? '').trim().slice(0, 80))
+      .filter(Boolean);
+    return Array.from(new Set(out)).slice(0, 60);
+  }
+
+  /** Merge admin edits into a stored form schema without ever changing built-in keys / types. */
+  private mergeFormFields(
+    current: Array<Record<string, unknown>>,
+    incoming: Array<Record<string, unknown>>,
+  ) {
+    const byKey = new Map(current.map((f) => [String(f.key), f]));
+    const result: Array<Record<string, unknown>> = [];
+    const seen = new Set<string>();
+
+    for (const raw of incoming) {
+      const key = String(raw?.key ?? '').trim();
+      if (!key || seen.has(key)) continue;
+      const base = byKey.get(key);
+      if (base) {
+        const next: Record<string, unknown> = { ...base };
+        if (typeof raw.required === 'boolean') next.required = raw.required;
+        if (typeof raw.hidden === 'boolean') next.hidden = raw.hidden;
+        const labelEn = this.cleanText(raw.labelEn, 120);
+        const labelAr = this.cleanText(raw.labelAr, 120);
+        if (raw.labelEn !== undefined) {
+          if (labelEn) next.labelEn = labelEn;
+          else delete next.labelEn;
+        }
+        if (raw.labelAr !== undefined) {
+          if (labelAr) next.labelAr = labelAr;
+          else delete next.labelAr;
+        }
+        const opts = this.cleanOptions(raw.options);
+        if (
+          opts &&
+          !base.optionsSource &&
+          ['select', 'radio'].includes(String(base.type)) &&
+          opts.length > 0
+        ) {
+          next.options = opts;
+        }
+        if (next.hidden === true) next.required = false;
+        result.push(next);
+        seen.add(key);
+        continue;
+      }
+      // New custom field
+      if (raw.custom !== true) continue;
+      if (!/^[a-z][a-zA-Z0-9_]{1,40}$/.test(key)) {
+        throw new BadRequestException(
+          `Invalid field key "${key}". Use letters, digits and underscores, starting with a lowercase letter.`,
+        );
+      }
+      const type = String(raw.type ?? 'text');
+      if (!ServicesService.CUSTOM_FIELD_TYPES.includes(type)) {
+        throw new BadRequestException(`Unsupported field type "${type}"`);
+      }
+      const labelEn = this.cleanText(raw.labelEn, 120);
+      if (!labelEn) throw new BadRequestException(`Label (EN) is required for new field "${key}"`);
+      const field: Record<string, unknown> = {
+        key,
+        type,
+        custom: true,
+        required: raw.hidden === true ? false : raw.required === true,
+        labelEn,
+      };
+      const labelAr = this.cleanText(raw.labelAr, 120);
+      if (labelAr) field.labelAr = labelAr;
+      if (raw.hidden === true) field.hidden = true;
+      if (type === 'select') {
+        const opts = this.cleanOptions(raw.options) ?? [];
+        if (!opts.length) throw new BadRequestException(`Add at least one option for "${labelEn}"`);
+        field.options = opts;
+      }
+      result.push(field);
+      seen.add(key);
+    }
+
+    // Built-in fields can only be hidden, never removed.
+    for (const f of current) {
+      const key = String(f.key);
+      if (!seen.has(key) && f.custom !== true) result.push(f);
+    }
+    if (result.length > 60) throw new BadRequestException('A request type can have at most 60 fields');
+    return result;
+  }
+
+  private mapAdminDefinition(d: {
+    id: string;
+    code: string;
+    nameEn: string;
+    nameAr: string;
+    descriptionEn: string | null;
+    descriptionAr: string | null;
+    defaultSlaHours: number;
+    isActive: boolean;
+    formSchema: unknown;
+  }) {
+    const schema = (d.formSchema ?? {}) as { fields?: unknown; customized?: boolean };
+    return {
+      id: d.id,
+      code: d.code,
+      nameEn: d.nameEn,
+      nameAr: d.nameAr,
+      descriptionEn: d.descriptionEn,
+      descriptionAr: d.descriptionAr,
+      defaultSlaHours: d.defaultSlaHours,
+      isActive: d.isActive,
+      customized: Boolean(schema.customized),
+      fields: Array.isArray(schema.fields) ? schema.fields : [],
+    };
+  }
+
+  async adminDefinitions(user: AuthUser) {
+    this.assertCatalogAdmin(user);
+    const companyId = requireCompanyId(user);
+    await this.ensureDefaultCatalog(companyId);
+    const cats = await this.prisma.serviceCategory.findMany({
+      where: { companyId },
+      orderBy: { sortOrder: 'asc' },
+      include: { ServiceDefinition: { orderBy: { nameEn: 'asc' } } },
+    });
+    return cats
+      .map((c) => ({
+        id: c.id,
+        code: c.code,
+        nameEn: c.nameEn,
+        nameAr: c.nameAr,
+        definitions: c.ServiceDefinition.map((d) => this.mapAdminDefinition(d)),
+      }))
+      .filter((c) => c.definitions.length > 0);
+  }
+
+  async updateDefinition(
+    user: AuthUser,
+    id: string,
+    body: {
+      nameEn?: string;
+      nameAr?: string;
+      descriptionEn?: string | null;
+      descriptionAr?: string | null;
+      defaultSlaHours?: number;
+      isActive?: boolean;
+      fields?: Array<Record<string, unknown>>;
+    },
+  ) {
+    this.assertCatalogAdmin(user);
+    const companyId = requireCompanyId(user);
+    const existing = await this.prisma.serviceDefinition.findFirst({ where: { id, companyId } });
+    if (!existing) throw new NotFoundException('Request type not found');
+
+    const schema = (existing.formSchema ?? {}) as { fields?: Array<Record<string, unknown>> };
+    const currentFields = Array.isArray(schema.fields) ? schema.fields : [];
+    const fields = Array.isArray(body.fields)
+      ? this.mergeFormFields(currentFields, body.fields)
+      : currentFields;
+
+    const nameEn = this.cleanText(body.nameEn, 160);
+    const nameAr = this.cleanText(body.nameAr, 160);
+    if (body.nameEn !== undefined && !nameEn) throw new BadRequestException('English name is required');
+    if (body.nameAr !== undefined && !nameAr) throw new BadRequestException('Arabic name is required');
+    let sla: number | undefined;
+    if (body.defaultSlaHours !== undefined) {
+      sla = Math.round(Number(body.defaultSlaHours));
+      if (!Number.isFinite(sla) || sla < 1 || sla > 24 * 90) {
+        throw new BadRequestException('SLA must be between 1 and 2160 hours');
+      }
+    }
+
+    const updated = await this.prisma.serviceDefinition.update({
+      where: { id },
+      data: {
+        ...(nameEn ? { nameEn } : {}),
+        ...(nameAr ? { nameAr } : {}),
+        ...(body.descriptionEn !== undefined
+          ? { descriptionEn: this.cleanText(body.descriptionEn, 600) ?? null }
+          : {}),
+        ...(body.descriptionAr !== undefined
+          ? { descriptionAr: this.cleanText(body.descriptionAr, 600) ?? null }
+          : {}),
+        ...(sla !== undefined ? { defaultSlaHours: sla } : {}),
+        ...(typeof body.isActive === 'boolean' ? { isActive: body.isActive } : {}),
+        formSchema: {
+          ...(existing.formSchema as object),
+          fields,
+          customized: true,
+        } as unknown as Prisma.InputJsonValue,
+        updatedAt: new Date(),
+      },
+    });
+
+    await this.prisma.auditEvent.create({
+      data: {
+        userId: user.userId,
+        companyId,
+        action: AuditAction.UPDATE,
+        entityType: 'ServiceDefinition',
+        entityId: id,
+        summary: `Request type "${updated.code}" customised from Settings`,
+      },
+    });
+    return this.mapAdminDefinition(updated);
+  }
+
+  async resetDefinition(user: AuthUser, id: string) {
+    this.assertCatalogAdmin(user);
+    const companyId = requireCompanyId(user);
+    const existing = await this.prisma.serviceDefinition.findFirst({ where: { id, companyId } });
+    if (!existing) throw new NotFoundException('Request type not found');
+    const def = DEFAULT_SERVICE_DEFINITIONS.find((d) => d.code === existing.code);
+    if (!def) throw new BadRequestException('This request type has no built-in defaults to restore');
+    const updated = await this.prisma.serviceDefinition.update({
+      where: { id },
+      data: {
+        nameEn: def.nameEn,
+        nameAr: def.nameAr,
+        descriptionEn: def.descriptionEn,
+        descriptionAr: def.descriptionAr,
+        formSchema: def.formSchema as unknown as Prisma.InputJsonValue,
+        defaultSlaHours: def.sla,
+        isActive: !def.retired,
+        updatedAt: new Date(),
+      },
+    });
+    await this.prisma.auditEvent.create({
+      data: {
+        userId: user.userId,
+        companyId,
+        action: AuditAction.UPDATE,
+        entityType: 'ServiceDefinition',
+        entityId: id,
+        summary: `Request type "${updated.code}" restored to defaults`,
+      },
+    });
+    return this.mapAdminDefinition(updated);
   }
 
   async catalog(user: AuthUser) {
@@ -1496,18 +1764,59 @@ export class ServicesService {
       EMERGENCY_LEAVE: 'EMERGENCY',
       UNPAID_LEAVE: 'UNPAID',
       LEAVE_REQUEST: 'ANNUAL',
+      ANNUAL: 'ANNUAL',
+      SICK: 'SICK',
+      ADMINISTRATIVE: 'ADMINISTRATIVE',
+      UNPAID: 'UNPAID',
+      EID_FITR: 'EID_FITR',
+      EID_ADHA: 'EID_ADHA',
+      EMERGENCY: 'EMERGENCY',
     };
-    const typeCode = codeMap[serviceCode] ?? 'ANNUAL';
-    let leaveType = await this.prisma.leaveType.findFirst({
-      where: { companyId, code: typeCode, isActive: true },
-    });
+    const rawLeaveType = String(
+      payload.leaveType ?? payload.leaveTypeCode ?? payload.leave_type ?? '',
+    ).trim();
+    const typeCode =
+      codeMap[rawLeaveType] ??
+      (rawLeaveType
+        ? rawLeaveType.toUpperCase().replace(/\s+/g, '_')
+        : codeMap[serviceCode] ?? 'ANNUAL');
+
+    let leaveType = rawLeaveType
+      ? await this.prisma.leaveType.findFirst({
+          where: {
+            companyId,
+            isActive: true,
+            OR: [{ id: rawLeaveType }, { code: typeCode }],
+          },
+        })
+      : null;
     if (!leaveType) {
       leaveType = await this.prisma.leaveType.findFirst({
-        where: { companyId, isActive: true },
-        orderBy: { nameEn: 'asc' },
+        where: { companyId, code: typeCode, isActive: true },
       });
     }
-    if (!leaveType) return;
+    if (!leaveType && rawLeaveType) {
+      leaveType = await this.prisma.leaveType.findFirst({
+        where: {
+          companyId,
+          isActive: true,
+          OR: [
+            { nameEn: { equals: rawLeaveType, mode: 'insensitive' } },
+            { nameAr: rawLeaveType },
+          ],
+        },
+      });
+    }
+    // Do not fall back to a random leave type when the employee picked one —
+    // that would debit the wrong balance.
+    if (!leaveType) {
+      if (rawLeaveType) {
+        throw new BadRequestException(
+          `Leave type "${rawLeaveType}" was not found or is inactive`,
+        );
+      }
+      return;
+    }
 
     const days =
       Number(payload.days) ||

@@ -190,12 +190,6 @@ export function Sidebar({ forceExpanded, onNavigate }: Props) {
     return required.some((a) => audiences.includes(a));
   }
 
-  function allowed(item: NavItem) {
-    if (!audienceOk(item.audience)) return false;
-    if (!item.anyOf?.length) return true;
-    return can(item.anyOf);
-  }
-
   const groupsByTitle = useMemo(() => {
     const map = new Map<string, NavItem[]>();
     for (const g of navGroups) {

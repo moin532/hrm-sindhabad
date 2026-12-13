@@ -82,24 +82,13 @@ export class LeaveService {
     },
   ];
 
+  /** Seed missing defaults only — never overwrite admin edits. */
   private async ensureDefaultLeaveTypes(companyId: string) {
     for (const def of LeaveService.DEFAULT_LEAVE_TYPES) {
       const existing = await this.prisma.leaveType.findFirst({
         where: { companyId, code: def.code },
       });
-      if (existing) {
-        await this.prisma.leaveType.update({
-          where: { id: existing.id },
-          data: {
-            nameEn: def.nameEn,
-            nameAr: def.nameAr,
-            paid: def.paid,
-            annualQuota: def.annualQuota,
-            isActive: true,
-          },
-        });
-        continue;
-      }
+      if (existing) continue;
       await this.prisma.leaveType.create({
         data: {
           companyId,
@@ -114,14 +103,148 @@ export class LeaveService {
     }
   }
 
-  async types(user: AuthUser) {
-    assertAnyPermission(user, ['leave.read', 'leave.create', 'self_service.read']);
+  async types(user: AuthUser, opts?: { includeInactive?: boolean }) {
+    assertAnyPermission(user, [
+      'leave.read',
+      'leave.create',
+      'self_service.read',
+      'settings.read',
+      'settings.write',
+      'services.request.create',
+    ]);
     const companyId = requireCompanyId(user);
     await this.ensureDefaultLeaveTypes(companyId);
     return this.prisma.leaveType.findMany({
-      where: { companyId, isActive: true },
+      where: {
+        companyId,
+        ...(opts?.includeInactive ? {} : { isActive: true }),
+      },
       orderBy: { nameEn: 'asc' },
     });
+  }
+
+  async createType(
+    user: AuthUser,
+    data: {
+      code: string;
+      nameEn: string;
+      nameAr?: string;
+      paid?: boolean;
+      annualQuota?: number | null;
+    },
+  ) {
+    assertAnyPermission(user, ['settings.write', 'leave.create']);
+    const companyId = requireCompanyId(user);
+    const code = data.code.trim().toUpperCase().replace(/\s+/g, '_');
+    if (!code || !data.nameEn?.trim()) {
+      throw new BadRequestException('code and nameEn are required');
+    }
+    const existing = await this.prisma.leaveType.findFirst({
+      where: { companyId, code },
+    });
+    if (existing) {
+      if (!existing.isActive) {
+        return this.prisma.leaveType.update({
+          where: { id: existing.id },
+          data: {
+            nameEn: data.nameEn.trim(),
+            nameAr: (data.nameAr ?? data.nameEn).trim(),
+            paid: data.paid ?? existing.paid,
+            annualQuota:
+              data.annualQuota === undefined
+                ? existing.annualQuota
+                : data.annualQuota,
+            isActive: true,
+          },
+        });
+      }
+      throw new BadRequestException(`Leave type code "${code}" already exists`);
+    }
+    return this.prisma.leaveType.create({
+      data: {
+        companyId,
+        code,
+        nameEn: data.nameEn.trim(),
+        nameAr: (data.nameAr ?? data.nameEn).trim(),
+        paid: data.paid ?? true,
+        annualQuota: data.annualQuota ?? null,
+        isActive: true,
+      },
+    });
+  }
+
+  async updateType(
+    user: AuthUser,
+    id: string,
+    data: {
+      nameEn?: string;
+      nameAr?: string;
+      paid?: boolean;
+      annualQuota?: number | null;
+      isActive?: boolean;
+      code?: string;
+    },
+  ) {
+    assertAnyPermission(user, ['settings.write', 'leave.create']);
+    const companyId = requireCompanyId(user);
+    const row = await this.prisma.leaveType.findFirst({
+      where: { id, companyId },
+    });
+    if (!row) throw new BadRequestException('Leave type not found');
+
+    let nextCode = row.code;
+    if (data.code !== undefined) {
+      nextCode = data.code.trim().toUpperCase().replace(/\s+/g, '_');
+      if (!nextCode) throw new BadRequestException('code is required');
+      if (nextCode !== row.code) {
+        const clash = await this.prisma.leaveType.findFirst({
+          where: { companyId, code: nextCode, NOT: { id } },
+        });
+        if (clash) {
+          throw new BadRequestException(
+            `Leave type code "${nextCode}" already exists`,
+          );
+        }
+      }
+    }
+
+    return this.prisma.leaveType.update({
+      where: { id },
+      data: {
+        code: nextCode,
+        ...(data.nameEn !== undefined ? { nameEn: data.nameEn.trim() } : {}),
+        ...(data.nameAr !== undefined
+          ? { nameAr: data.nameAr.trim() || row.nameAr }
+          : {}),
+        ...(data.paid !== undefined ? { paid: data.paid } : {}),
+        ...(data.annualQuota !== undefined
+          ? { annualQuota: data.annualQuota }
+          : {}),
+        ...(data.isActive !== undefined ? { isActive: data.isActive } : {}),
+      },
+    });
+  }
+
+  async deleteType(user: AuthUser, id: string) {
+    assertAnyPermission(user, ['settings.write', 'leave.create']);
+    const companyId = requireCompanyId(user);
+    const row = await this.prisma.leaveType.findFirst({
+      where: { id, companyId },
+    });
+    if (!row) throw new BadRequestException('Leave type not found');
+
+    const inUse = await this.prisma.leaveRequest.count({
+      where: { companyId, leaveTypeId: id },
+    });
+    if (inUse > 0) {
+      // Soft-remove so historical requests keep their type
+      return this.prisma.leaveType.update({
+        where: { id },
+        data: { isActive: false },
+      });
+    }
+    await this.prisma.leaveType.delete({ where: { id } });
+    return { ok: true, id };
   }
 
   async requests(user: AuthUser, status?: string) {

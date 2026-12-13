@@ -5,6 +5,8 @@ import "./splash.css";
 import { AppShell } from "@/components/layout/AppShell";
 import { QueryProvider } from "@/components/providers/QueryProvider";
 import { ToastHost } from "@/components/ui/ToastHost";
+import { ThemeSync } from "@/components/providers/ThemeSync";
+import { THEME_BOOTSTRAP } from "@/lib/theme";
 import { SplashScreen } from "@/components/brand/SplashScreen";
 import { LoginHandoffHost } from "@/components/auth/LoginHandoffHost";
 import { SPLASH_BOOTSTRAP, SPLASH_MARKUP } from "@/components/brand/splash-markup";
@@ -26,7 +28,7 @@ const arabic = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hr.x-360.ai"),
+  metadataBase: new URL("https://hr.electi.sa"),
   title: {
     default: BRAND.title,
     template: BRAND.titleTemplate,
@@ -42,7 +44,7 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
-    url: "https://hr.x-360.ai",
+    url: "https://hr.electi.sa",
     siteName: BRAND.name,
     title: BRAND.title,
     description: BRAND.descriptionEn,
@@ -74,6 +76,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
         <script dangerouslySetInnerHTML={{ __html: SPLASH_BOOTSTRAP }} />
       </head>
       <body
@@ -84,6 +87,7 @@ export default function RootLayout({
         <LoginHandoffHost />
         <QueryProvider>
           <AppShell>{children}</AppShell>
+          <ThemeSync />
           <ToastHost />
         </QueryProvider>
       </body>

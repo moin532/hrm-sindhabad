@@ -7,6 +7,7 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { AdvancedFilterPanel, FilterField, fieldClass } from "@/components/ui/AdvancedFilterPanel";
 import { ViewDetailsModal } from "@/components/ui/ViewDetailsModal";
 import { RowActions } from "@/components/ui/RowActions";
+import { PaginationBar, paginateSlice } from "@/components/ui/PaginationBar";
 import { useCompanyApi } from "@/hooks/useCompanyApi";
 import { apiPost, apiGet } from "@/lib/api";
 import { useLocaleStore } from "@/stores/locale-store";
@@ -82,6 +83,22 @@ export default function LeavePage() {
     reason: "",
   });
   const [busy, setBusy] = useState(false);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const [calPage, setCalPage] = useState(1);
+
+  useEffect(() => {
+    setPage(1);
+  }, [status]);
+
+  const pagedRequests = useMemo(
+    () => paginateSlice(data ?? [], page, pageSize),
+    [data, page, pageSize],
+  );
+  const pagedCalendar = useMemo(
+    () => paginateSlice(calendar?.items ?? [], calPage, pageSize),
+    [calendar?.items, calPage, pageSize],
+  );
 
   async function openForm() {
     if (!accessToken || !companyId) return;
@@ -183,9 +200,23 @@ export default function LeavePage() {
           </select>
         </div>
         <EntityDataTable
-          rows={calendar?.items ?? []}
+          rows={pagedCalendar.items}
           rowKey={(r) => r.id}
           emptyTitle="No approved leave in range"
+          footer={
+            <PaginationBar
+              page={pagedCalendar.page}
+              pageSize={pageSize}
+              total={calendar?.items?.length ?? 0}
+              locale={locale}
+              onPageChange={setCalPage}
+              onPageSizeChange={(n) => {
+                setPageSize(n);
+                setCalPage(1);
+                setPage(1);
+              }}
+            />
+          }
           columns={[
             {
               key: "employee",
@@ -210,10 +241,24 @@ export default function LeavePage() {
 
       <EntityDataTable
         loading={loading}
-        rows={data ?? []}
+        rows={pagedRequests.items}
         rowKey={(r) => r.id}
         emptyTitle="No leave requests"
         onRowClick={(r) => setViewing(r)}
+        footer={
+          <PaginationBar
+            page={pagedRequests.page}
+            pageSize={pageSize}
+            total={data?.length ?? 0}
+            locale={locale}
+            onPageChange={setPage}
+            onPageSizeChange={(n) => {
+              setPageSize(n);
+              setPage(1);
+              setCalPage(1);
+            }}
+          />
+        }
         columns={[
           {
             key: "employee",

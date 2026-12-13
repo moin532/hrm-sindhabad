@@ -12,7 +12,7 @@ npm install
 
 # 2) Point web at production API
 cp apps/web/.env.example apps/web/.env.local
-# NEXT_PUBLIC_API_URL=https://hr.x-360.ai/api
+# NEXT_PUBLIC_API_URL=https://hr.electi.sa/api
 
 # 3) Run frontend only
 cd apps/web
@@ -20,7 +20,7 @@ npm run dev
 # open http://localhost:3034  (or the port Next prints)
 ```
 
-Login with your production credentials. Data comes from `https://hr.x-360.ai/api`.
+Login with your production credentials. Data comes from `https://hr.electi.sa/api`.
 
 ## Full local stack (frontend + backend)
 
@@ -46,8 +46,8 @@ npm run dev
 
 | Service | URL |
 |---------|-----|
-| Web | https://hr.x-360.ai |
-| API | https://hr.x-360.ai/api |
+| Web | https://hr.electi.sa |
+| API | https://hr.electi.sa/api |
 
 ## Notes
 

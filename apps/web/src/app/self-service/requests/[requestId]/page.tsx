@@ -169,6 +169,10 @@ export default function MyRequestDetailPage() {
           </div>
         ) : null}
         <RequestPayloadView
+          schemaFields={
+            (data.definition as { formSchema?: { fields?: Array<{ key: string; labelEn?: string; labelAr?: string }> } } | null | undefined)
+              ?.formSchema?.fields
+          }
           payload={data.payload}
           attachments={data.attachments}
           requestId={data.id}

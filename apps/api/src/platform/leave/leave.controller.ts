@@ -1,4 +1,14 @@
-import { Body, Controller, Get, Param, Post, Query, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import {
   IsBoolean,
   IsNumber,
@@ -50,6 +60,16 @@ class BalanceAdjustDto {
   @IsString() reason!: string;
 }
 
+class LeaveTypeDto {
+  @IsOptional() @IsString() code?: string;
+  @IsOptional() @IsString() nameEn?: string;
+  @IsOptional() @IsString() nameAr?: string;
+  @IsOptional() @IsBoolean() paid?: boolean;
+  @IsOptional()
+  annualQuota?: number | null;
+  @IsOptional() @IsBoolean() isActive?: boolean;
+}
+
 @Controller('leave')
 @UseGuards(JwtAuthGuard, PermissionsGuard)
 export class LeaveController {
@@ -59,8 +79,39 @@ export class LeaveController {
   ) {}
 
   @Get('types')
-  types(@CurrentUser() user: AuthUser) {
-    return this.leave.types(user);
+  types(
+    @CurrentUser() user: AuthUser,
+    @Query('includeInactive') includeInactive?: string,
+  ) {
+    return this.leave.types(user, {
+      includeInactive:
+        includeInactive === '1' || includeInactive === 'true',
+    });
+  }
+
+  @Post('types')
+  createType(@CurrentUser() user: AuthUser, @Body() dto: LeaveTypeDto) {
+    return this.leave.createType(user, {
+      code: dto.code ?? '',
+      nameEn: dto.nameEn ?? '',
+      nameAr: dto.nameAr,
+      paid: dto.paid,
+      annualQuota: dto.annualQuota,
+    });
+  }
+
+  @Patch('types/:id')
+  updateType(
+    @CurrentUser() user: AuthUser,
+    @Param('id') id: string,
+    @Body() dto: LeaveTypeDto,
+  ) {
+    return this.leave.updateType(user, id, dto);
+  }
+
+  @Delete('types/:id')
+  deleteType(@CurrentUser() user: AuthUser, @Param('id') id: string) {
+    return this.leave.deleteType(user, id);
   }
 
   @Get('requests')

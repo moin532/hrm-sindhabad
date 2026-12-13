@@ -23,7 +23,7 @@ module.exports = {
       env: {
         NODE_ENV: "production",
         PORT: "3034",
-        NEXT_PUBLIC_API_URL: "https://hr.x-360.ai/api",
+        NEXT_PUBLIC_API_URL: "https://hr.electi.sa/api",
       },
     },
   ],

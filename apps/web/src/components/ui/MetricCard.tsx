@@ -24,7 +24,7 @@ export function MetricCard({
     <div
       id="cardColor"
       onClick={onClick}
-      className={`group flex w-full items-center justify-between rounded-[1.1rem] border border-[var(--border-subtle)] bg-white px-5 py-4 shadow-[var(--shadow-card)] transition-all duration-200 hover:border-[rgba(198,161,91,0.35)] hover:shadow-[var(--shadow-elevated)] ${
+      className={`group flex w-full items-center justify-between rounded-[1.1rem] border border-[var(--border-subtle)] bg-white px-5 py-4 shadow-[var(--shadow-card)] transition-all duration-200 hover:border-[rgb(var(--gold-rgb)/0.35)] hover:shadow-[var(--shadow-elevated)] ${
         onClick ? "cursor-pointer" : ""
       }`}
     >
@@ -39,7 +39,7 @@ export function MetricCard({
           {change ? (
             <span
               className={`text-[10px] ${
-                changeType === "down" ? "text-[#C6A15B]" : "text-[#84909A]"
+                changeType === "down" ? "text-[var(--gold)]" : "text-[#84909A]"
               }`}
             >
               {change}

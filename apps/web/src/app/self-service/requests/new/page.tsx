@@ -7,6 +7,7 @@ import { useCompanyApi } from "@/hooks/useCompanyApi";
 import { apiGet, apiPost, apiUpload } from "@/lib/api";
 import { useLocaleStore } from "@/stores/locale-store";
 import { useAuthStore } from "@/stores/auth-store";
+import { serviceFieldLabel, serviceOptionLabel } from "@/lib/service-field-labels";
 
 type SchemaField = {
   key: string;
@@ -14,6 +15,10 @@ type SchemaField = {
   required?: boolean;
   options?: string[];
   optionsSource?: string;
+  labelEn?: string;
+  labelAr?: string;
+  hidden?: boolean;
+  custom?: boolean;
 };
 
 type Def = {
@@ -35,6 +40,14 @@ type EmployeeOpt = {
 };
 
 type AssetOpt = { id: string; assetTag: string; name: string; status: string };
+
+type LeaveTypeOpt = {
+  id: string;
+  code: string;
+  nameEn: string;
+  nameAr: string;
+  isActive?: boolean;
+};
 
 type Category = {
   id: string;
@@ -63,89 +76,10 @@ type Eligibility = {
   policyVersion?: { id: string; version: number; nameEn: string } | null;
 };
 
-const FIELD_LABELS: Record<string, { en: string; ar: string }> = {
-  travelPurpose: { en: "Travel purpose", ar: "غرض السفر" },
-  benefitCategory: { en: "Benefit category", ar: "فئة الاستحقاق" },
-  originCity: { en: "Origin city", ar: "مدينة المغادرة" },
-  destinationCity: { en: "Destination city", ar: "مدينة الوصول" },
-  departureDate: { en: "Start / departure date", ar: "تاريخ البداية / المغادرة" },
-  returnDate: { en: "End / return date", ar: "تاريخ النهاية / العودة" },
-  tripType: { en: "Trip type", ar: "نوع الرحلة" },
-  travelClass: { en: "Travel class", ar: "درجة السفر" },
-  estimatedBudget: { en: "Estimated budget (SAR)", ar: "الميزانية التقديرية (ر.س)" },
-  letterType: { en: "Letter type", ar: "نوع الخطاب" },
-  language: { en: "Language", ar: "اللغة" },
-  recipient: { en: "Recipient", ar: "الجهة المستلمة" },
-  purpose: { en: "Purpose", ar: "الغرض" },
-  salaryDisclosure: { en: "Salary disclosure", ar: "إفصاح الراتب" },
-  permissionType: { en: "Permission type", ar: "نوع الاستئذان" },
-  requestDate: { en: "Requested date", ar: "تاريخ الطلب" },
-  startTime: { en: "Start time", ar: "وقت البداية" },
-  endTime: { en: "End time", ar: "وقت النهاية" },
-  reason: { en: "Reason", ar: "السبب" },
-  amount: { en: "Amount", ar: "المبلغ" },
-  currency: { en: "Currency", ar: "العملة" },
-  installments: { en: "Installments", ar: "عدد الأقساط" },
-  paymentCategory: { en: "Payment category", ar: "فئة الصرف" },
-  expenseDate: { en: "Expense date", ar: "تاريخ المصروف" },
-  description: { en: "Description", ar: "الوصف" },
-  invoiceNumber: { en: "Invoice number", ar: "رقم الفاتورة" },
-  leaveType: { en: "Leave type", ar: "نوع الإجازة" },
-  assetId: { en: "Asset", ar: "الأصل / العهدة" },
-  custodyAction: { en: "Custody action", ar: "إجراء العهدة" },
-  visaType: { en: "Visa Type", ar: "نوع التأشيرة" },
-  days: { en: "Days", ar: "عدد الأيام" },
-  attachment: { en: "Attachment (Optional)", ar: "مرفق (اختياري)" },
-  image: { en: "Image (Optional)", ar: "صورة (اختياري)" },
-  destinationCountry: { en: "Destination country", ar: "بلد الوجهة" },
-  travelDate: { en: "Travel date", ar: "تاريخ السفر" },
-  subject: { en: "Subject", ar: "الموضوع" },
-  noticeType: { en: "Notice / warning type", ar: "نوع الإشعار / الإنذار" },
-  incidentDate: { en: "Incident / effective date", ar: "تاريخ الواقعة / السريان" },
-  bankName: { en: "Bank name", ar: "اسم البنك" },
-  iban: { en: "IBAN", ar: "الآيبان" },
-  accountHolderName: { en: "Account holder name", ar: "اسم صاحب الحساب" },
-};
-
-const OPTION_LABELS: Record<string, { en: string; ar: string }> = {
-  ANNUAL: { en: "Annual Leave", ar: "إجازة سنوية" },
-  SICK: { en: "Sick Leave", ar: "إجازة مرضية" },
-  ADMINISTRATIVE: { en: "Administrative Leave", ar: "إجازة إدارية" },
-  UNPAID: { en: "Unpaid Leave", ar: "إجازة بدون راتب" },
-  EID_FITR: { en: "Eid Al-Fitr", ar: "عيد الفطر" },
-  EID_ADHA: { en: "Eid Al-Adha", ar: "عيد الأضحى" },
-  ASSIGN: { en: "Assign", ar: "تسليم" },
-  RETURN: { en: "Return", ar: "إرجاع" },
-  TRANSFER: { en: "Transfer", ar: "نقل" },
-  SINGLE: { en: "Single", ar: "مفردة" },
-  MULTIPLE: { en: "Multiple", ar: "متعددة" },
-  EXIT_REENTRY: { en: "Exit / Re-entry", ar: "خروج وعودة" },
-  VISIT: { en: "Visit", ar: "زيارة" },
-  WORK: { en: "Work", ar: "عمل" },
-  FAMILY: { en: "Family", ar: "عائلية" },
-  OTHER: { en: "Other", ar: "أخرى" },
-  NOTICE: { en: "Notice", ar: "إشعار" },
-  WARNING: { en: "Warning", ar: "إنذار" },
-  LATE_ARRIVAL: { en: "Late arrival", ar: "تأخر صباحي" },
-  EARLY_DEPARTURE: { en: "Early departure", ar: "انصراف مبكر" },
-  SHORT_ABSENCE: { en: "Short absence", ar: "غياب قصير" },
-  SAR: { en: "SAR", ar: "ر.س" },
-  USD: { en: "USD", ar: "دولار" },
-  EUR: { en: "EUR", ar: "يورو" },
-};
-
 const VISA_MAX_BYTES = 4000 * 1024;
 
 function optionLabel(value: string, ar: boolean) {
-  const hit = OPTION_LABELS[value];
-  if (!hit) return value;
-  return ar ? hit.ar : hit.en;
-}
-
-function fieldLabel(key: string, ar: boolean) {
-  const hit = FIELD_LABELS[key];
-  if (!hit) return key;
-  return ar ? hit.ar : hit.en;
+  return serviceOptionLabel(value, ar);
 }
 
 function NewServiceRequestForm() {
@@ -190,6 +124,7 @@ function NewServiceRequestForm() {
   const [eligibility, setEligibility] = useState<Eligibility | null>(null);
   const [busy, setBusy] = useState(false);
   const [assets, setAssets] = useState<AssetOpt[]>([]);
+  const [leaveTypes, setLeaveTypes] = useState<LeaveTypeOpt[]>([]);
   const [files, setFiles] = useState<Record<string, File | null>>({});
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [policyAck, setPolicyAck] = useState(false);
@@ -199,8 +134,14 @@ function NewServiceRequestForm() {
     categories.find((c) => c.definitions.some((d) => d.code === code));
   const typeOptions = selectedCategory?.definitions ?? [];
   const selected = definitions.find((d) => d.code === code);
-  const schemaFields = selected?.formSchema?.fields ?? [];
+  const schemaFields = (selected?.formSchema?.fields ?? []).filter((f) => !f.hidden);
   const needsAssets = schemaFields.some((f) => f.optionsSource === "assets");
+  const needsLeaveTypes = schemaFields.some(
+    (f) =>
+      f.key === "leaveType" ||
+      f.optionsSource === "leaveTypes" ||
+      f.optionsSource === "leave",
+  );
   const isVisa = selected?.code === "VISA_REQUEST";
 
   useEffect(() => {
@@ -253,6 +194,26 @@ function NewServiceRequestForm() {
       cancelled = true;
     };
   }, [needsAssets, accessToken, companyId]);
+
+  useEffect(() => {
+    if (!needsLeaveTypes || !accessToken || !companyId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const rows = await apiGet<LeaveTypeOpt[]>(
+          "/leave/types",
+          accessToken,
+          companyId,
+        );
+        if (!cancelled) setLeaveTypes(rows ?? []);
+      } catch {
+        if (!cancelled) setLeaveTypes([]);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [needsLeaveTypes, accessToken, companyId]);
 
   useEffect(() => {
     setPolicyAck(false);
@@ -682,7 +643,7 @@ function NewServiceRequestForm() {
             ) : null}
 
             {schemaFields.map((field) => {
-              const label = fieldLabel(field.key, ar);
+              const label = serviceFieldLabel(field, ar);
               const isWide =
                 field.type === "textarea" ||
                 field.type === "file" ||
@@ -800,7 +761,28 @@ function NewServiceRequestForm() {
                             </option>
                           ))
                         : null}
-                      {field.options?.length
+                      {field.key === "leaveType" ||
+                      field.optionsSource === "leaveTypes" ||
+                      field.optionsSource === "leave"
+                        ? leaveTypes.map((t) => (
+                            <option key={t.id} value={t.code}>
+                              {ar ? t.nameAr || t.nameEn : t.nameEn}
+                            </option>
+                          ))
+                        : null}
+                      {field.key !== "leaveType" &&
+                      field.optionsSource !== "leaveTypes" &&
+                      field.optionsSource !== "leave" &&
+                      field.options?.length
+                        ? field.options.map((opt) => (
+                            <option key={opt} value={opt}>
+                              {optionLabel(opt, ar)}
+                            </option>
+                          ))
+                        : null}
+                      {field.key === "leaveType" &&
+                      !leaveTypes.length &&
+                      field.options?.length
                         ? field.options.map((opt) => (
                             <option key={opt} value={opt}>
                               {optionLabel(opt, ar)}

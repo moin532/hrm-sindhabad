@@ -17,7 +17,7 @@ import { apiGet } from "@/lib/api";
 import { useAuthStore } from "@/stores/auth-store";
 import { useLocaleStore } from "@/stores/locale-store";
 import { audiencesForRole } from "@/config/nav";
-import { areaFill, baseChartOptions, formatSAR } from "@/lib/chartUtils";
+import { areaFill, baseChartOptions, formatSAR, themeVar } from "@/lib/chartUtils";
 
 type Overview = {
   metrics: {
@@ -108,7 +108,7 @@ export default function DashboardPage() {
   }, [accessToken, activeCompany, isEmployeeHome]);
 
   const m = data?.metrics;
-  const accent = "#17232B";
+  const accent = themeVar("--chart-1", "#17232B");
   const months = series?.monthLabels ?? [];
   const displayName =
     (locale === "ar" ? user?.fullNameAr : user?.fullNameEn) ||
@@ -124,19 +124,19 @@ export default function DashboardPage() {
   const costOptions = useMemo(
     () => ({
       ...base,
-      chart: { ...base.chart, type: "area" as const },
+      chart: { ...(base.chart as object), type: "area" as const },
       stroke: { curve: "smooth" as const, width: 2.75 },
       fill: areaFill(0.22, 0.02),
-      colors: ["#17232B", "#C6A15B"],
+      colors: [themeVar("--chart-1", "#17232B"), themeVar("--gold-400", "#C6A15B")],
       legend: {
         position: "top" as const,
         horizontalAlign: "right" as const,
         fontSize: "12px",
         labels: { colors: "#84909A" },
       },
-      xaxis: { ...base.xaxis, categories: months },
+      xaxis: { ...(base.xaxis as object), categories: months },
       yaxis: {
-        ...base.yaxis,
+        ...(base.yaxis as object),
         labels: {
           ...(base.yaxis as { labels?: object }).labels,
           formatter: (v: number) => `${Math.round(v / 1000)}k`,
@@ -153,7 +153,7 @@ export default function DashboardPage() {
   const headcountOptions = useMemo(
     () => ({
       ...base,
-      chart: { ...base.chart, type: "bar" as const },
+      chart: { ...(base.chart as object), type: "bar" as const },
       plotOptions: {
         bar: {
           columnWidth: "44%",
@@ -161,9 +161,9 @@ export default function DashboardPage() {
           borderRadiusApplication: "end" as const,
         },
       },
-      colors: ["#17232B"],
+      colors: [themeVar("--chart-1", "#17232B")],
       fill: { type: "solid", opacity: 1 },
-      xaxis: { ...base.xaxis, categories: months },
+      xaxis: { ...(base.xaxis as object), categories: months },
       legend: { show: false },
     }),
     [base, months],

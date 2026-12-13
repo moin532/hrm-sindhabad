@@ -41,7 +41,7 @@ export class MailService {
     return (
       this.cfg('WEB_APP_URL') ||
       this.cfg('APP_URL') ||
-      'https://hr.x-360.ai'
+      'https://hr.electi.sa'
     ).replace(/\/$/, '');
   }
 
@@ -241,6 +241,29 @@ export class MailService {
         details: buildSummaryDetails(input.summary),
         note: 'You will receive another email when a decision is made.',
         cta: { label: 'View your request', href: link },
+        tone: 'info',
+      }),
+    });
+  }
+
+  async sendEmailVerification(input: {
+    to: string;
+    fullName: string;
+    companyName: string;
+    verifyUrl: string;
+  }) {
+    return this.send({
+      to: input.to,
+      subject: `Confirm your email for ${input.companyName}`,
+      raw: true,
+      text: `Dear ${input.fullName}, confirm your email to activate ${input.companyName} on Electi HR: ${input.verifyUrl}`,
+      html: renderEmail({
+        eyebrow: 'Welcome',
+        headline: 'Confirm your email',
+        greeting: `Dear ${input.fullName},`,
+        intro: `Thank you for creating ${input.companyName} on Electi HR. Confirm your email address to activate your account and sign in.`,
+        note: 'This link expires in 24 hours. If you did not create this account, you can ignore this email.',
+        cta: { label: 'Confirm email', href: input.verifyUrl },
         tone: 'info',
       }),
     });

@@ -9,8 +9,12 @@ import {
   Query,
   Res,
   StreamableFile,
+  UploadedFiles,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
+import { FilesInterceptor } from '@nestjs/platform-express';
+import { memoryStorage } from 'multer';
 // Patch already imported — self-service profile uses Patch
 import type { Response } from 'express';
 import { createReadStream } from 'fs';
@@ -332,6 +336,47 @@ export class CatalogController {
       type: 'application/pdf',
       disposition: `inline; filename="${fileName}"`,
     });
+  }
+
+  @Post('knowledge/:id/attachments')
+  @UseInterceptors(
+    FilesInterceptor('files', 20, {
+      storage: memoryStorage(),
+      limits: { fileSize: 15 * 1024 * 1024, files: 20 },
+    }),
+  )
+  addKnowledgeAttachments(
+    @CurrentUser() user: AuthUser,
+    @Param('id') id: string,
+    @UploadedFiles() files: Express.Multer.File[],
+  ) {
+    return this.catalog.addKnowledgeAttachments(user, id, files);
+  }
+
+  @Get('knowledge/:id/attachments/:attachmentId/file')
+  async knowledgeAttachmentFile(
+    @CurrentUser() user: AuthUser,
+    @Param('id') id: string,
+    @Param('attachmentId') attachmentId: string,
+    @Query('download') download?: string,
+  ): Promise<StreamableFile> {
+    const att = await this.catalog.resolveKnowledgeAttachment(user, id, attachmentId);
+    const inlineOk = att.mimeType === 'application/pdf' || att.mimeType.startsWith('image/');
+    const disposition = inlineOk && !download ? 'inline' : 'attachment';
+    return new StreamableFile(createReadStream(att.path), {
+      type: att.mimeType,
+      length: att.byteSize,
+      disposition: `${disposition}; filename*=UTF-8''${encodeURIComponent(att.fileName)}`,
+    });
+  }
+
+  @Delete('knowledge/:id/attachments/:attachmentId')
+  removeKnowledgeAttachment(
+    @CurrentUser() user: AuthUser,
+    @Param('id') id: string,
+    @Param('attachmentId') attachmentId: string,
+  ) {
+    return this.catalog.removeKnowledgeAttachment(user, id, attachmentId);
   }
 
   @Post('knowledge')
@@ -814,5 +859,20 @@ export class CatalogController {
     @Param('id') id: string,
   ) {
     return this.catalog.deleteFieldCustomization(user, id);
+  }
+
+  @Get('settings/theme')
+  getTheme(@CurrentUser() user: AuthUser) {
+    return this.catalog.getTheme(user);
+  }
+
+  @Post('settings/theme')
+  saveTheme(@CurrentUser() user: AuthUser, @Body() body: any) {
+    return this.catalog.saveTheme(user, body);
+  }
+
+  @Delete('settings/theme')
+  resetTheme(@CurrentUser() user: AuthUser) {
+    return this.catalog.resetTheme(user);
   }
 }

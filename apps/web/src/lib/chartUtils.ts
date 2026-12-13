@@ -11,26 +11,37 @@ export const CHART_COLORS = [
   "var(--chart-8)",
 ];
 
-/** Resolved hex for libraries that cannot read CSS variables at paint time */
-export const CHART_COLORS_HEX = [
-  "#17232B", // charcoal / forest
-  "#707A45", // olive-500
-  "#D8BD86", // sand gold
-  "#C6A15B", // antique gold
-  "#B5BB8E", // olive-300
-  "#8B8175", // taupe
-  "#9A7B4F", // bronze
-  "#A45A4A", // brick
-];
+/** Read a theme CSS variable as a resolved color (falls back during SSR). */
+export function themeVar(name: string, fallback: string): string {
+  if (typeof window === "undefined") return fallback;
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return v || fallback;
+}
 
-export const CHART_STATUS = {
-  present: "#707A45",
-  absent: "#A45A4A",
-  leave: "#C6A15B",
-  remote: "#6E7A84",
-  late: "#B8924A",
-  neutral: "#8B8175",
-} as const;
+/** Resolved hex for libraries that cannot read CSS variables at paint time (follows admin theme) */
+export function chartColorsHex(): string[] {
+  return [
+    themeVar("--chart-1", "#17232B"), // charcoal / forest
+    themeVar("--chart-2", "#707A45"), // olive-500
+    themeVar("--chart-3", "#D8BD86"), // sand accent
+    themeVar("--chart-4", "#C6A15B"), // accent
+    themeVar("--chart-5", "#B5BB8E"), // olive-300
+    themeVar("--chart-6", "#8B8175"), // taupe
+    themeVar("--chart-7", "#9A7B4F"), // bronze / deep accent
+    themeVar("--chart-8", "#A45A4A"), // brick
+  ];
+}
+
+export function chartStatus() {
+  return {
+    present: themeVar("--semantic-success", "#707A45"),
+    absent: themeVar("--semantic-danger", "#A45A4A"),
+    leave: themeVar("--chart-leave", "#C6A15B"),
+    remote: "#6E7A84",
+    late: themeVar("--chart-late", "#B8924A"),
+    neutral: "#8B8175",
+  };
+}
 
 export function formatSAR(value: number) {
   return new Intl.NumberFormat("en-SA", {
@@ -47,7 +58,7 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export function baseChartOptions(accent = "#17232B"): ApexBase {
+export function baseChartOptions(accent: string = themeVar("--chart-1", "#17232B")): ApexBase {
   const reduce = prefersReducedMotion();
   return {
     chart: {
@@ -69,10 +80,10 @@ export function baseChartOptions(accent = "#17232B"): ApexBase {
         left: 0,
         blur: 8,
         opacity: 0.14,
-        color: "#17232B",
+        color: themeVar("--chart-1", "#17232B"),
       },
     },
-    colors: [accent, ...CHART_COLORS_HEX.filter((c) => c !== accent)],
+    colors: [accent, ...chartColorsHex().filter((c) => c !== accent)],
     dataLabels: { enabled: false },
     stroke: {
       curve: "smooth",
@@ -164,7 +175,7 @@ export function baseChartOptions(accent = "#17232B"): ApexBase {
               show: true,
               fontSize: "22px",
               fontWeight: 600,
-              color: "#17232B",
+              color: themeVar("--chart-1", "#17232B"),
               offsetY: 4,
             },
             total: {
@@ -188,7 +199,7 @@ export function areaFill(opacityFrom = 0.42, opacityTo = 0.06) {
     gradient: {
       shadeIntensity: 0.85,
       type: "vertical",
-      gradientToColors: ["#F5EDD9"],
+      gradientToColors: [themeVar("--gold-100", "#F5EDD9")],
       opacityFrom,
       opacityTo,
       stops: [0, 88, 100],

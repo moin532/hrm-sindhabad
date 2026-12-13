@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 /** Public pages only — never list authenticated HR routes. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://hr.x-360.ai";
+  const base = "https://hr.electi.sa";
   const lastModified = new Date();
   return [
     {

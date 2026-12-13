@@ -99,16 +99,21 @@ export class CompaniesService {
       });
 
       if (brandAssets) {
-        const keepIds = brandAssets.filter((a) => a.id).map((a) => a.id!) ;
+        // System-managed rows (theme, field customizations) share this table but are
+        // never replaced by a company-profile save, so they cannot be wiped by it.
+        const SYSTEM_KINDS = ['THEME_CONFIG', 'FIELD_CUSTOMIZATION'];
+        const keepIds = brandAssets.filter((a) => a.id).map((a) => a.id!);
         await tx.companyBrandAsset.deleteMany({
           where: {
             companyId,
+            kind: { notIn: SYSTEM_KINDS },
             ...(keepIds.length ? { id: { notIn: keepIds } } : {}),
           },
         });
 
         for (const asset of brandAssets) {
           if (!asset.kind || !asset.fileUrl) continue;
+          if (SYSTEM_KINDS.includes(asset.kind)) continue;
           if (asset.id) {
             await tx.companyBrandAsset.updateMany({
               where: { id: asset.id, companyId },

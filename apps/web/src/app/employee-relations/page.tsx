@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { EntityDataTable } from "@/components/ui/EntityDataTable";
@@ -10,9 +10,11 @@ import { ViewDetailsModal } from "@/components/ui/ViewDetailsModal";
 import { EntityModal } from "@/components/ui/EntityModal";
 import { RowActions } from "@/components/ui/RowActions";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { PaginationBar, paginateSlice } from "@/components/ui/PaginationBar";
 import { useCompanyApi } from "@/hooks/useCompanyApi";
 import { apiDelete, apiGet, apiPatch, apiPost } from "@/lib/api";
 import { useLocaleStore } from "@/stores/locale-store";
+import { tr, trCode } from "@/i18n/tr";
 
 type Case = {
   id: string;
@@ -28,6 +30,12 @@ export default function EmployeeRelationsPage() {
   const locale = useLocaleStore((s) => s.locale);
   const { data, loading, error, reload, companyId, accessToken } = useCompanyApi<Case[]>(
     "/employee-relations",
+  );
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const paged = useMemo(
+    () => paginateSlice(data ?? [], page, pageSize),
+    [data, page, pageSize],
   );
   const [employees, setEmployees] = useState<
     Array<{ id: string; employeeNumber: string; firstNameEn: string; lastNameEn: string }>
@@ -107,7 +115,7 @@ export default function EmployeeRelationsPage() {
       setEditing(null);
       reload();
     } catch (err) {
-      alert(err instanceof Error ? err.message : "Save failed");
+      alert(err instanceof Error ? err.message : tr("Save failed", "فشل الحفظ"));
     } finally {
       setBusy(false);
     }
@@ -122,7 +130,7 @@ export default function EmployeeRelationsPage() {
       setEditing(null);
       reload();
     } catch (err) {
-      alert(err instanceof Error ? err.message : "Delete failed");
+      alert(err instanceof Error ? err.message : tr("Delete failed", "فشل الحذف"));
     } finally {
       setBusy(false);
     }
@@ -199,8 +207,8 @@ export default function EmployeeRelationsPage() {
         title={locale === "ar" ? "علاقات الموظفين" : "Employee Relations"}
         description={
           locale === "ar"
-            ? "إدارة حالات الشكاوى والنزاعات والعلاقات السرية من جانب الموارد البشرية. ليست مثل الإشعارات/الإنذارات (تنبيه للموظف) ولا مثل القرارات الإدارية (نتيجة معتمدة)."
-            : "HR-managed grievances, disputes, and confidential ER cases. Different from Notices/Warnings (alerts issued to an employee) and from Administrative Decisions (approved outcomes)."
+            ? "إدارة حالات الشكاوى والمخالفات لأنظمة الشركة والنزاعات والعلاقات السرية من جانب الموارد البشرية. تظهر المخالفات للموظف في «مخالفات أنظمة الشركة». ليست مثل الإشعارات/الإنذارات (تنبيه للموظف) ولا مثل القرارات الإدارية (نتيجة معتمدة)."
+            : "HR-managed grievances, company-rule violations, disputes, and confidential ER cases. Violations appear to the employee under “Violation of Company Rules”. Different from Notices/Warnings (alerts issued to an employee) and from Administrative Decisions (approved outcomes)."
         }
         actions={
           <div className="flex flex-wrap gap-2">
@@ -215,7 +223,7 @@ export default function EmployeeRelationsPage() {
               onClick={openCreate}
               className="dash-primary-btn h-10 rounded-[0.9rem] px-4 text-[11px] font-semibold uppercase tracking-[0.16em]"
             >
-              Open case
+              {tr("Open case", "فتح حالة")}
             </button>
           </div>
         }
@@ -228,23 +236,36 @@ export default function EmployeeRelationsPage() {
       {error ? <div className="hr-card mb-4 p-4 text-[13px] text-[var(--semantic-danger-fg)]">{error}</div> : null}
       <EntityDataTable
         loading={loading}
-        rows={data ?? []}
+        rows={paged.items}
         rowKey={(r) => r.id}
-        emptyTitle="No cases"
+        emptyTitle={tr("No cases", "لا توجد حالات")}
         onRowClick={(r) => setViewing(r)}
+        footer={
+          <PaginationBar
+            page={paged.page}
+            pageSize={pageSize}
+            total={data?.length ?? 0}
+            locale={locale}
+            onPageChange={setPage}
+            onPageSizeChange={(n) => {
+              setPageSize(n);
+              setPage(1);
+            }}
+          />
+        }
         columns={[
           {
             key: "emp",
-            header: "Employee",
+            header: tr("Employee", "الموظف"),
             render: (r) => `${r.employee.employeeNumber} · ${r.employee.firstNameEn}`,
           },
-          { key: "type", header: "Type", render: (r) => r.caseType },
-          { key: "title", header: "Title", render: (r) => r.title },
-          { key: "sev", header: "Severity", render: (r) => r.severity },
-          { key: "status", header: "Status", render: (r) => <StatusBadge status={r.status} /> },
+          { key: "type", header: tr("Type", "النوع"), render: (r) => trCode(r.caseType) },
+          { key: "title", header: tr("Title", "العنوان"), render: (r) => r.title },
+          { key: "sev", header: tr("Severity", "الأهمية"), render: (r) => trCode(r.severity) },
+          { key: "status", header: tr("Status", "الحالة"), render: (r) => <StatusBadge status={r.status} /> },
           {
             key: "actions",
-            header: "Actions",
+            header: tr("Actions", "الإجراءات"),
             render: (r) => (
               <RowActions onView={() => setViewing(r)} onEdit={() => openEdit(r)} />
             ),
@@ -261,10 +282,10 @@ export default function EmployeeRelationsPage() {
             : undefined
         }
         fields={[
-          { label: "Type", value: viewing?.caseType },
-          { label: "Severity", value: viewing?.severity },
-          { label: "Status", value: viewing ? <StatusBadge status={viewing.status} /> : "—" },
-          { label: "Notes", value: viewing?.notes || "—" },
+          { label: tr("Type", "النوع"), value: trCode(viewing?.caseType) },
+          { label: tr("Severity", "الأهمية"), value: trCode(viewing?.severity) },
+          { label: tr("Status", "الحالة"), value: viewing ? <StatusBadge status={viewing.status} /> : "—" },
+          { label: tr("Notes", "ملاحظات"), value: viewing?.notes || "—" },
         ]}
         onClose={() => setViewing(null)}
         onEdit={() => viewing && openEdit(viewing)}
@@ -273,7 +294,7 @@ export default function EmployeeRelationsPage() {
       <EntityModal
         open={creating || Boolean(editing)}
         mode={editing ? "edit" : "create"}
-        title={editing ? editing.title : "New ER case"}
+        title={editing ? editing.title : tr("New ER case", "حالة علاقات موظفين جديدة")}
         onClose={() => {
           setCreating(false);
           setEditing(null);
@@ -297,7 +318,7 @@ export default function EmployeeRelationsPage() {
         ) : null}
         <input
           className={fieldClass}
-          placeholder="Title"
+          placeholder={tr("Title", "العنوان")}
           value={form.title}
           onChange={(e) => setForm({ ...form, title: e.target.value })}
         />
@@ -306,25 +327,26 @@ export default function EmployeeRelationsPage() {
           value={form.caseType}
           onChange={(e) => setForm({ ...form, caseType: e.target.value })}
         >
-          <option value="GRIEVANCE">Grievance</option>
-          <option value="DISCIPLINARY">Disciplinary</option>
-          <option value="NOTICE">Notice</option>
-          <option value="WARNING">Warning</option>
-          <option value="MEMO">Memo</option>
-          <option value="OTHER">Other</option>
+          <option value="GRIEVANCE">{tr("Grievance", "شكوى")}</option>
+          <option value="VIOLATION">{tr("Violation of company rules", "مخالفة لأنظمة الشركة")}</option>
+          <option value="DISCIPLINARY">{tr("Disciplinary", "إجراء تأديبي")}</option>
+          <option value="NOTICE">{tr("Notice", "إشعار")}</option>
+          <option value="WARNING">{tr("Warning", "إنذار")}</option>
+          <option value="MEMO">{tr("Memo", "مذكرة")}</option>
+          <option value="OTHER">{tr("Other", "أخرى")}</option>
         </select>
         <select
           className={fieldClass}
           value={form.severity}
           onChange={(e) => setForm({ ...form, severity: e.target.value })}
         >
-          <option value="LOW">Low</option>
-          <option value="MEDIUM">Medium</option>
-          <option value="HIGH">High</option>
+          <option value="LOW">{tr("Low", "منخفضة")}</option>
+          <option value="MEDIUM">{tr("Medium", "متوسطة")}</option>
+          <option value="HIGH">{tr("High", "عالية")}</option>
         </select>
         <textarea
           className={`${fieldClass} h-20 py-2`}
-          placeholder="Notes"
+          placeholder={tr("Notes", "ملاحظات")}
           value={form.notes}
           onChange={(e) => setForm({ ...form, notes: e.target.value })}
         />
@@ -334,9 +356,9 @@ export default function EmployeeRelationsPage() {
             value={form.status}
             onChange={(e) => setForm({ ...form, status: e.target.value })}
           >
-            <option value="OPEN">Open</option>
-            <option value="IN_PROGRESS">In progress</option>
-            <option value="CLOSED">Closed</option>
+            <option value="OPEN">{tr("Open", "مفتوحة")}</option>
+            <option value="IN_PROGRESS">{tr("In progress", "قيد المعالجة")}</option>
+            <option value="CLOSED">{tr("Closed", "مغلقة")}</option>
           </select>
         ) : null}
       </EntityModal>
@@ -387,9 +409,9 @@ export default function EmployeeRelationsPage() {
       <ConfirmDialog
         open={confirmDelete}
         danger
-        title="Delete case?"
-        message="This ER case will be permanently removed."
-        confirmLabel="Delete"
+        title={tr("Delete case?", "حذف الحالة؟")}
+        message={tr("This ER case will be permanently removed.", "سيتم حذف هذه الحالة نهائياً.")}
+        confirmLabel={tr("Delete", "حذف")}
         onCancel={() => setConfirmDelete(false)}
         onConfirm={remove}
       />

@@ -1,6 +1,7 @@
 "use client";
 
 import { apiOpenAuthenticatedFile } from "@/lib/api";
+import { FIELD_LABELS, serviceFieldLabel } from "@/lib/service-field-labels";
 
 const LABELS: Record<string, { en: string; ar: string }> = {
   visaType: { en: "Visa Type", ar: "نوع التأشيرة" },
@@ -41,7 +42,15 @@ type Attachment = {
   createdAt?: string;
 };
 
+export type PayloadSchemaField = {
+  key: string;
+  labelEn?: string;
+  labelAr?: string;
+};
+
 type Props = {
+  /** Form fields of the request type (carries admin label overrides). */
+  schemaFields?: PayloadSchemaField[];
   payload?: Record<string, unknown> | null;
   attachments?: Attachment[];
   requestId: string;
@@ -50,9 +59,11 @@ type Props = {
   ar?: boolean;
 };
 
-function labelFor(key: string, ar: boolean) {
-  const hit = LABELS[key];
-  if (!hit) return key;
+function labelFor(key: string, ar: boolean, schemaFields?: PayloadSchemaField[]) {
+  const field = schemaFields?.find((f) => f.key === key);
+  if (field && (field.labelEn || field.labelAr)) return serviceFieldLabel(field, ar);
+  const hit = LABELS[key] ?? FIELD_LABELS[key];
+  if (!hit) return field?.labelEn || key;
   return ar ? hit.ar : hit.en;
 }
 
@@ -75,6 +86,7 @@ function displayName(fileName: string) {
 }
 
 export function RequestPayloadView({
+  schemaFields,
   payload,
   attachments = [],
   requestId,
@@ -110,7 +122,7 @@ export function RequestPayloadView({
           {entries.map(([key, value]) => (
             <div key={key} className="rounded-[0.75rem] border border-[#071D27]/08 bg-[#f8f8fa] p-3">
               <dt className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
-                {labelFor(key, ar)}
+                {labelFor(key, ar, schemaFields)}
               </dt>
               <dd className="mt-1 whitespace-pre-wrap text-[13px] text-[#071D27]">
                 {valueFor(value, ar)}

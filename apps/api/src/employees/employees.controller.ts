@@ -142,8 +142,16 @@ export class EmployeesController {
     @Query('search') search?: string,
     @Query('status') status?: string,
     @Query('workforceType') workforceType?: string,
+    @Query('page') page?: string,
+    @Query('pageSize') pageSize?: string,
   ) {
-    return this.employees.list(user, { search, status, workforceType });
+    return this.employees.list(user, {
+      search,
+      status,
+      workforceType,
+      page: page != null && page !== '' ? Number(page) : undefined,
+      pageSize: pageSize != null && pageSize !== '' ? Number(pageSize) : undefined,
+    });
   }
 
   @Get('compliance/people-expiry')

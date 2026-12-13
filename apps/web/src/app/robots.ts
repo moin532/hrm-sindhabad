@@ -25,6 +25,6 @@ export default function robots(): MetadataRoute.Robots {
         ],
       },
     ],
-    sitemap: "https://hr.x-360.ai/sitemap.xml",
+    sitemap: "https://hr.electi.sa/sitemap.xml",
   };
 }

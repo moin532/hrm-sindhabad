@@ -8,14 +8,14 @@ export const SPLASH_MARKUP = `
       <svg class="brand-mark brand-mark--animated brand-mark--charcoal" viewBox="0 0 410 147" width="148" height="53" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="color:#17232b">
         <defs>
           <linearGradient id="splash-sheen" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#c6a15b" stop-opacity="0"/>
-            <stop offset="45%" stop-color="#d8bd86" stop-opacity="0.85"/>
-            <stop offset="55%" stop-color="#c6a15b" stop-opacity="0.85"/>
-            <stop offset="100%" stop-color="#c6a15b" stop-opacity="0"/>
+            <stop offset="0%" stop-color="var(--gold, #c6a15b)" stop-opacity="0"/>
+            <stop offset="45%" stop-color="var(--gold-soft, #d8bd86)" stop-opacity="0.85"/>
+            <stop offset="55%" stop-color="var(--gold, #c6a15b)" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="var(--gold, #c6a15b)" stop-opacity="0"/>
           </linearGradient>
           <radialGradient id="splash-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#d8bd86" stop-opacity="0.55"/>
-            <stop offset="100%" stop-color="#c6a15b" stop-opacity="0"/>
+            <stop offset="0%" stop-color="var(--gold-soft, #d8bd86)" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="var(--gold, #c6a15b)" stop-opacity="0"/>
           </radialGradient>
           <clipPath id="splash-bars-clip">
             <rect x="0" y="0" width="410" height="18"/>

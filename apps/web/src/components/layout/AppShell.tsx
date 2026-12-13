@@ -6,7 +6,7 @@ import { Sidebar } from "./Sidebar";
 import { TopNavbar } from "./TopNavbar";
 import { DocumentTitle } from "@/components/seo/DocumentTitle";
 import { useAuthStore } from "@/stores/auth-store";
-import { useLocaleStore } from "@/stores/locale-store";
+import { applyLocaleToDocument, useLocaleStore } from "@/stores/locale-store";
 import { apiRefresh } from "@/lib/api";
 
 const STORAGE_KEY = "electi.sidebar.expanded";
@@ -20,7 +20,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const logout = useAuthStore((s) => s.logout);
   const hydrated = useAuthStore((s) => s._hasHydrated);
   const locale = useLocaleStore((s) => s.locale);
-  const setLocale = useLocaleStore((s) => s.setLocale);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sessionReady, setSessionReady] = useState(false);
   const [sidebarExpanded, setSidebarExpanded] = useState(true);
@@ -28,6 +27,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isPublicPage =
     pathname.startsWith("/login") ||
     pathname.startsWith("/reset-password") ||
+    pathname.startsWith("/signup") ||
+    pathname.startsWith("/verify-email") ||
     pathname === "/learn" ||
     pathname.startsWith("/learn/") ||
     pathname.startsWith("/documents/verify");
@@ -50,9 +51,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     };
   }, [mobileOpen]);
 
+  // Only mirror the language onto <html>. Never write it back to the store here: during
+  // hydration `locale` is still the server default ("en") and writing it would erase the
+  // user's saved Arabic choice on every full page load.
   useEffect(() => {
-    setLocale(locale);
-  }, [locale, setLocale]);
+    applyLocaleToDocument(useLocaleStore.getState().locale);
+  }, [locale]);
 
   useEffect(() => {
     // Safety: if persist rehydration never fires, unlock the shell
@@ -194,7 +198,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         className="flex min-h-screen w-full min-w-0 flex-1 flex-col transition-[margin] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:ms-[var(--shell-sidebar)]"
       >
         <TopNavbar onMenuClick={() => setMobileOpen(true)} />
-        <main className="relative z-0 min-w-0 flex-1 overflow-x-clip px-[var(--page-gutter)] pb-16 pt-[var(--page-top)]">
+        <main key={locale} className="relative z-0 min-w-0 flex-1 overflow-x-clip px-[var(--page-gutter)] pb-16 pt-[var(--page-top)]">
           {children}
         </main>
       </div>

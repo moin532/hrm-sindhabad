@@ -380,3 +380,37 @@ export async function apiOpenAuthenticatedFile(
   }
   setTimeout(() => URL.revokeObjectURL(blobUrl), 60_000);
 }
+
+/** Fetch a binary file with auth and save it to disk under `fileName`. */
+export async function apiDownloadAuthenticatedFile(
+  path: string,
+  token: string,
+  fileName: string,
+  companyId?: string | null,
+): Promise<void> {
+  const headers: Record<string, string> = {};
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (companyId) headers["X-Company-Id"] = companyId;
+  let res = await fetch(`${API_BASE}${path}`, { headers });
+  if (res.status === 401) {
+    const refreshed = await tryRefreshSession();
+    if (refreshed?.accessToken) {
+      res = await fetch(`${API_BASE}${path}`, {
+        headers: authHeaders(
+          refreshed.accessToken,
+          companyId ?? refreshed.activeCompany?.id,
+        ) as Record<string, string>,
+      });
+    }
+  }
+  if (!res.ok) await parseError(res, path);
+  const blob = await res.blob();
+  const blobUrl = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = blobUrl;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 30_000);
+}

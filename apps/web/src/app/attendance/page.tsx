@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { WorkforceBadge } from "@/components/ui/WorkforceBadge";
 import { FolderTabs } from "@/components/ui/FolderTabs";
+import { PaginationBar, paginateSlice } from "@/components/ui/PaginationBar";
 import { apiGet, apiPost } from "@/lib/api";
 import { useSyncedTab } from "@/hooks/useSyncedTab";
 import { useAuthStore } from "@/stores/auth-store";
@@ -158,6 +159,8 @@ function AttendancePageInner() {
   >("ALL");
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [savingId, setSavingId] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
 
   const openEmployee = (id: string, monthKey?: string) => {
     const qs = new URLSearchParams({ tab: "attendance" });
@@ -207,7 +210,7 @@ function AttendancePageInner() {
     else void loadMonthly();
   }, [mode, loadDaily, loadMonthly]);
 
-  const rows = useMemo(() => {
+  const filteredRows = useMemo(() => {
     const list = data?.rows ?? [];
     const q = search.trim().toLowerCase();
     return list.filter((row) => {
@@ -221,7 +224,7 @@ function AttendancePageInner() {
     });
   }, [data?.rows, filter, search]);
 
-  const monthlyRows = useMemo(() => {
+  const monthlyFiltered = useMemo(() => {
     const list = monthly?.rows ?? [];
     const q = search.trim().toLowerCase();
     if (!q) return list;
@@ -230,6 +233,21 @@ function AttendancePageInner() {
       return name.includes(q);
     });
   }, [monthly?.rows, search]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [mode, date, year, month, filter, search]);
+
+  const dailyPage = useMemo(
+    () => paginateSlice(filteredRows, page, pageSize),
+    [filteredRows, page, pageSize],
+  );
+  const monthlyPage = useMemo(
+    () => paginateSlice(monthlyFiltered, page, pageSize),
+    [monthlyFiltered, page, pageSize],
+  );
+  const rows = dailyPage.items;
+  const monthlyRows = monthlyPage.items;
 
   const displayName = (emp: DailyRow["employee"]) =>
     ar
@@ -708,7 +726,7 @@ function AttendancePageInner() {
                   </tr>
                 );
               })}
-              {!loading && rows.length === 0 ? (
+              {!loading && filteredRows.length === 0 ? (
                 <tr>
                   <td
                     colSpan={6}
@@ -720,6 +738,17 @@ function AttendancePageInner() {
               ) : null}
             </tbody>
           </table>
+          <PaginationBar
+            page={dailyPage.page}
+            pageSize={pageSize}
+            total={filteredRows.length}
+            locale={locale}
+            onPageChange={setPage}
+            onPageSizeChange={(n) => {
+              setPageSize(n);
+              setPage(1);
+            }}
+          />
         </div>
       ) : (
         <div className="hr-card overflow-x-auto">
@@ -792,7 +821,7 @@ function AttendancePageInner() {
                   })}
                 </tr>
               ))}
-              {!loading && monthlyRows.length === 0 ? (
+              {!loading && monthlyFiltered.length === 0 ? (
                 <tr>
                   <td
                     colSpan={(monthly?.days.length ?? 0) + 3}
@@ -804,6 +833,17 @@ function AttendancePageInner() {
               ) : null}
             </tbody>
           </table>
+          <PaginationBar
+            page={monthlyPage.page}
+            pageSize={pageSize}
+            total={monthlyFiltered.length}
+            locale={locale}
+            onPageChange={setPage}
+            onPageSizeChange={(n) => {
+              setPageSize(n);
+              setPage(1);
+            }}
+          />
           <p className="border-t border-[#071D27]/8 px-4 py-3 text-[11px] text-[var(--text-muted)]">
             P Present · A Absent · L Leave · R Remote · T Late · · Not marked —{" "}
             {ar

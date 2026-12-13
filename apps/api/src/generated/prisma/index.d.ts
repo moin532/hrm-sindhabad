@@ -314,6 +314,11 @@ export type KnowledgeDocument = $Result.DefaultSelection<Prisma.$KnowledgeDocume
  */
 export type KnowledgeChunk = $Result.DefaultSelection<Prisma.$KnowledgeChunkPayload>
 /**
+ * Model KnowledgeAttachment
+ * Extra files (Word, Excel, PowerPoint, PDF, images, text…) attached to a policy / knowledge document.
+ */
+export type KnowledgeAttachment = $Result.DefaultSelection<Prisma.$KnowledgeAttachmentPayload>
+/**
  * Model PolicyAcknowledgment
  * 
  */
@@ -1772,6 +1777,16 @@ export class PrismaClient<
     * ```
     */
   get knowledgeChunk(): Prisma.KnowledgeChunkDelegate<ExtArgs>;
+
+  /**
+   * `prisma.knowledgeAttachment`: Exposes CRUD operations for the **KnowledgeAttachment** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more KnowledgeAttachments
+    * const knowledgeAttachments = await prisma.knowledgeAttachment.findMany()
+    * ```
+    */
+  get knowledgeAttachment(): Prisma.KnowledgeAttachmentDelegate<ExtArgs>;
 
   /**
    * `prisma.policyAcknowledgment`: Exposes CRUD operations for the **PolicyAcknowledgment** model.
@@ -3393,6 +3408,7 @@ export namespace Prisma {
     GeneratedDocument: 'GeneratedDocument',
     KnowledgeDocument: 'KnowledgeDocument',
     KnowledgeChunk: 'KnowledgeChunk',
+    KnowledgeAttachment: 'KnowledgeAttachment',
     PolicyAcknowledgment: 'PolicyAcknowledgment',
     WorkflowDefinition: 'WorkflowDefinition',
     WorkflowInstance: 'WorkflowInstance',
@@ -3520,7 +3536,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "organization" | "company" | "analyticsSavedReport" | "analyticsInsight" | "mediaAsset" | "companyBrandAsset" | "branch" | "department" | "businessUnit" | "team" | "jobGrade" | "costCenter" | "position" | "employeeTransfer" | "user" | "role" | "permission" | "rolePermission" | "companyMembership" | "accessAssignmentLog" | "session" | "employee" | "employeeWorkExperience" | "employeeEmergencyContact" | "employeeAttachment" | "employeeCompensationHistory" | "employeeLifecycleEvent" | "auditEvent" | "leaveType" | "leavePolicy" | "leaveBalance" | "leaveRequest" | "attendanceRecord" | "attendanceSession" | "attendanceException" | "attendancePolicy" | "overtimeRequest" | "overtimePolicy" | "shiftDefinition" | "shiftAssignment" | "shiftSwapRequest" | "timesheet" | "timesheetEntry" | "workforcePlan" | "workforcePlanPosition" | "attendanceDevice" | "attendanceIntegrationLog" | "gosiConfig" | "payrollPeriod" | "payrollRun" | "payrollRunItem" | "payslip" | "wageFile" | "complianceDocument" | "complianceTask" | "authorizedSignatory" | "documentTemplate" | "generatedDocument" | "knowledgeDocument" | "knowledgeChunk" | "policyAcknowledgment" | "workflowDefinition" | "workflowInstance" | "workflowAction" | "jobOpening" | "jobCampaignLink" | "jobAttachment" | "candidate" | "candidateDocument" | "candidateNote" | "application" | "applicationStageHistory" | "interview" | "interviewEvaluation" | "recruitmentOffer" | "onboardingTemplate" | "onboardingTemplateTask" | "onboardingTask" | "probationReview" | "confirmationRecord" | "offboardingCase" | "asset" | "assetAssignment" | "trainingCourse" | "trainingRecord" | "courseCompetency" | "learningPath" | "learningPathItem" | "trainingSession" | "trainingEnrollment" | "trainingSessionAttendance" | "learningAssessment" | "learningQuestion" | "learningAttempt" | "trainingCertificate" | "mandatoryTrainingAssignment" | "trainingBudget" | "trainingBudgetSpend" | "engagementCampaign" | "engagementSurvey" | "surveyQuestion" | "surveyInvitation" | "surveyResponse" | "recognitionEvent" | "pointsLedgerEntry" | "rewardCatalogItem" | "rewardRedemption" | "engagementActionPlan" | "milestoneRule" | "trainingProgram" | "trainingModule" | "trainingQuizQuestion" | "trainingLearnerAccess" | "trainingLearnerProgress" | "performanceGoal" | "goalKeyResult" | "performanceCycle" | "performanceReview" | "performanceFeedback" | "competency" | "competencyLevel" | "positionCompetency" | "employeeCompetencyAssessment" | "calibrationSession" | "calibrationAdjustment" | "performanceImprovementPlan" | "pipCheckpoint" | "developmentPlan" | "developmentActivity" | "compensationRecommendation" | "expenseClaim" | "employeeCase" | "hrDecision" | "hrDecisionStep" | "hrDecisionComment" | "hrDecisionFile" | "supportTicket" | "aiConversation" | "aiMessage" | "whatsappConversation" | "whatsappMessage" | "automationRule" | "appNotification" | "notificationDelivery" | "leaveLedgerEntry" | "finalSettlement" | "attendancePunchEvent" | "complianceExpiryAlert" | "requestNumberSequence" | "serviceCategory" | "serviceDefinition" | "serviceEligibilityRule" | "servicePolicyVersion" | "serviceRequest" | "serviceRequestAssignment" | "serviceRequestAttachment" | "serviceRequestComment" | "serviceRequestEscalation" | "serviceRequestEvent" | "serviceRequestFeedback" | "serviceRequestFulfillment" | "serviceRequestSla" | "salaryStructure" | "salaryStructureComponent" | "employeeSalaryAssignment" | "salaryRevision" | "payrollAdjustment" | "benefitPlan" | "employeeBenefit" | "employeeLoan" | "loanInstallment" | "workflowDelegation"
+      modelProps: "organization" | "company" | "analyticsSavedReport" | "analyticsInsight" | "mediaAsset" | "companyBrandAsset" | "branch" | "department" | "businessUnit" | "team" | "jobGrade" | "costCenter" | "position" | "employeeTransfer" | "user" | "role" | "permission" | "rolePermission" | "companyMembership" | "accessAssignmentLog" | "session" | "employee" | "employeeWorkExperience" | "employeeEmergencyContact" | "employeeAttachment" | "employeeCompensationHistory" | "employeeLifecycleEvent" | "auditEvent" | "leaveType" | "leavePolicy" | "leaveBalance" | "leaveRequest" | "attendanceRecord" | "attendanceSession" | "attendanceException" | "attendancePolicy" | "overtimeRequest" | "overtimePolicy" | "shiftDefinition" | "shiftAssignment" | "shiftSwapRequest" | "timesheet" | "timesheetEntry" | "workforcePlan" | "workforcePlanPosition" | "attendanceDevice" | "attendanceIntegrationLog" | "gosiConfig" | "payrollPeriod" | "payrollRun" | "payrollRunItem" | "payslip" | "wageFile" | "complianceDocument" | "complianceTask" | "authorizedSignatory" | "documentTemplate" | "generatedDocument" | "knowledgeDocument" | "knowledgeChunk" | "knowledgeAttachment" | "policyAcknowledgment" | "workflowDefinition" | "workflowInstance" | "workflowAction" | "jobOpening" | "jobCampaignLink" | "jobAttachment" | "candidate" | "candidateDocument" | "candidateNote" | "application" | "applicationStageHistory" | "interview" | "interviewEvaluation" | "recruitmentOffer" | "onboardingTemplate" | "onboardingTemplateTask" | "onboardingTask" | "probationReview" | "confirmationRecord" | "offboardingCase" | "asset" | "assetAssignment" | "trainingCourse" | "trainingRecord" | "courseCompetency" | "learningPath" | "learningPathItem" | "trainingSession" | "trainingEnrollment" | "trainingSessionAttendance" | "learningAssessment" | "learningQuestion" | "learningAttempt" | "trainingCertificate" | "mandatoryTrainingAssignment" | "trainingBudget" | "trainingBudgetSpend" | "engagementCampaign" | "engagementSurvey" | "surveyQuestion" | "surveyInvitation" | "surveyResponse" | "recognitionEvent" | "pointsLedgerEntry" | "rewardCatalogItem" | "rewardRedemption" | "engagementActionPlan" | "milestoneRule" | "trainingProgram" | "trainingModule" | "trainingQuizQuestion" | "trainingLearnerAccess" | "trainingLearnerProgress" | "performanceGoal" | "goalKeyResult" | "performanceCycle" | "performanceReview" | "performanceFeedback" | "competency" | "competencyLevel" | "positionCompetency" | "employeeCompetencyAssessment" | "calibrationSession" | "calibrationAdjustment" | "performanceImprovementPlan" | "pipCheckpoint" | "developmentPlan" | "developmentActivity" | "compensationRecommendation" | "expenseClaim" | "employeeCase" | "hrDecision" | "hrDecisionStep" | "hrDecisionComment" | "hrDecisionFile" | "supportTicket" | "aiConversation" | "aiMessage" | "whatsappConversation" | "whatsappMessage" | "automationRule" | "appNotification" | "notificationDelivery" | "leaveLedgerEntry" | "finalSettlement" | "attendancePunchEvent" | "complianceExpiryAlert" | "requestNumberSequence" | "serviceCategory" | "serviceDefinition" | "serviceEligibilityRule" | "servicePolicyVersion" | "serviceRequest" | "serviceRequestAssignment" | "serviceRequestAttachment" | "serviceRequestComment" | "serviceRequestEscalation" | "serviceRequestEvent" | "serviceRequestFeedback" | "serviceRequestFulfillment" | "serviceRequestSla" | "salaryStructure" | "salaryStructureComponent" | "employeeSalaryAssignment" | "salaryRevision" | "payrollAdjustment" | "benefitPlan" | "employeeBenefit" | "employeeLoan" | "loanInstallment" | "workflowDelegation"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -7721,6 +7737,76 @@ export namespace Prisma {
           count: {
             args: Prisma.KnowledgeChunkCountArgs<ExtArgs>
             result: $Utils.Optional<KnowledgeChunkCountAggregateOutputType> | number
+          }
+        }
+      }
+      KnowledgeAttachment: {
+        payload: Prisma.$KnowledgeAttachmentPayload<ExtArgs>
+        fields: Prisma.KnowledgeAttachmentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.KnowledgeAttachmentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeAttachmentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.KnowledgeAttachmentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeAttachmentPayload>
+          }
+          findFirst: {
+            args: Prisma.KnowledgeAttachmentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeAttachmentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.KnowledgeAttachmentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeAttachmentPayload>
+          }
+          findMany: {
+            args: Prisma.KnowledgeAttachmentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeAttachmentPayload>[]
+          }
+          create: {
+            args: Prisma.KnowledgeAttachmentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeAttachmentPayload>
+          }
+          createMany: {
+            args: Prisma.KnowledgeAttachmentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.KnowledgeAttachmentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeAttachmentPayload>[]
+          }
+          delete: {
+            args: Prisma.KnowledgeAttachmentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeAttachmentPayload>
+          }
+          update: {
+            args: Prisma.KnowledgeAttachmentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeAttachmentPayload>
+          }
+          deleteMany: {
+            args: Prisma.KnowledgeAttachmentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.KnowledgeAttachmentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.KnowledgeAttachmentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnowledgeAttachmentPayload>
+          }
+          aggregate: {
+            args: Prisma.KnowledgeAttachmentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateKnowledgeAttachment>
+          }
+          groupBy: {
+            args: Prisma.KnowledgeAttachmentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<KnowledgeAttachmentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.KnowledgeAttachmentCountArgs<ExtArgs>
+            result: $Utils.Optional<KnowledgeAttachmentCountAggregateOutputType> | number
           }
         }
       }
@@ -15800,6 +15886,7 @@ export namespace Prisma {
     positions: number
     jobOpenings: number
     knowledgeChunks: number
+    knowledgeAttachments: number
     knowledgeDocuments: number
     leaveLedgerEntries: number
     leavePolicies: number
@@ -15911,6 +15998,7 @@ export namespace Prisma {
     positions?: boolean | CompanyCountOutputTypeCountPositionsArgs
     jobOpenings?: boolean | CompanyCountOutputTypeCountJobOpeningsArgs
     knowledgeChunks?: boolean | CompanyCountOutputTypeCountKnowledgeChunksArgs
+    knowledgeAttachments?: boolean | CompanyCountOutputTypeCountKnowledgeAttachmentsArgs
     knowledgeDocuments?: boolean | CompanyCountOutputTypeCountKnowledgeDocumentsArgs
     leaveLedgerEntries?: boolean | CompanyCountOutputTypeCountLeaveLedgerEntriesArgs
     leavePolicies?: boolean | CompanyCountOutputTypeCountLeavePoliciesArgs
@@ -16294,6 +16382,13 @@ export namespace Prisma {
    */
   export type CompanyCountOutputTypeCountKnowledgeChunksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: KnowledgeChunkWhereInput
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountKnowledgeAttachmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: KnowledgeAttachmentWhereInput
   }
 
   /**
@@ -18095,11 +18190,13 @@ export namespace Prisma {
 
   export type KnowledgeDocumentCountOutputType = {
     chunks: number
+    attachments: number
     acknowledgments: number
   }
 
   export type KnowledgeDocumentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     chunks?: boolean | KnowledgeDocumentCountOutputTypeCountChunksArgs
+    attachments?: boolean | KnowledgeDocumentCountOutputTypeCountAttachmentsArgs
     acknowledgments?: boolean | KnowledgeDocumentCountOutputTypeCountAcknowledgmentsArgs
   }
 
@@ -18119,6 +18216,13 @@ export namespace Prisma {
    */
   export type KnowledgeDocumentCountOutputTypeCountChunksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: KnowledgeChunkWhereInput
+  }
+
+  /**
+   * KnowledgeDocumentCountOutputType without action
+   */
+  export type KnowledgeDocumentCountOutputTypeCountAttachmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: KnowledgeAttachmentWhereInput
   }
 
   /**
@@ -20889,6 +20993,7 @@ export namespace Prisma {
     positions?: boolean | Company$positionsArgs<ExtArgs>
     jobOpenings?: boolean | Company$jobOpeningsArgs<ExtArgs>
     knowledgeChunks?: boolean | Company$knowledgeChunksArgs<ExtArgs>
+    knowledgeAttachments?: boolean | Company$knowledgeAttachmentsArgs<ExtArgs>
     knowledgeDocuments?: boolean | Company$knowledgeDocumentsArgs<ExtArgs>
     leaveLedgerEntries?: boolean | Company$leaveLedgerEntriesArgs<ExtArgs>
     leavePolicies?: boolean | Company$leavePoliciesArgs<ExtArgs>
@@ -21043,6 +21148,7 @@ export namespace Prisma {
     positions?: boolean | Company$positionsArgs<ExtArgs>
     jobOpenings?: boolean | Company$jobOpeningsArgs<ExtArgs>
     knowledgeChunks?: boolean | Company$knowledgeChunksArgs<ExtArgs>
+    knowledgeAttachments?: boolean | Company$knowledgeAttachmentsArgs<ExtArgs>
     knowledgeDocuments?: boolean | Company$knowledgeDocumentsArgs<ExtArgs>
     leaveLedgerEntries?: boolean | Company$leaveLedgerEntriesArgs<ExtArgs>
     leavePolicies?: boolean | Company$leavePoliciesArgs<ExtArgs>
@@ -21161,6 +21267,7 @@ export namespace Prisma {
       positions: Prisma.$PositionPayload<ExtArgs>[]
       jobOpenings: Prisma.$JobOpeningPayload<ExtArgs>[]
       knowledgeChunks: Prisma.$KnowledgeChunkPayload<ExtArgs>[]
+      knowledgeAttachments: Prisma.$KnowledgeAttachmentPayload<ExtArgs>[]
       knowledgeDocuments: Prisma.$KnowledgeDocumentPayload<ExtArgs>[]
       leaveLedgerEntries: Prisma.$LeaveLedgerEntryPayload<ExtArgs>[]
       leavePolicies: Prisma.$LeavePolicyPayload<ExtArgs>[]
@@ -21653,6 +21760,7 @@ export namespace Prisma {
     positions<T extends Company$positionsArgs<ExtArgs> = {}>(args?: Subset<T, Company$positionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PositionPayload<ExtArgs>, T, "findMany"> | Null>
     jobOpenings<T extends Company$jobOpeningsArgs<ExtArgs> = {}>(args?: Subset<T, Company$jobOpeningsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JobOpeningPayload<ExtArgs>, T, "findMany"> | Null>
     knowledgeChunks<T extends Company$knowledgeChunksArgs<ExtArgs> = {}>(args?: Subset<T, Company$knowledgeChunksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeChunkPayload<ExtArgs>, T, "findMany"> | Null>
+    knowledgeAttachments<T extends Company$knowledgeAttachmentsArgs<ExtArgs> = {}>(args?: Subset<T, Company$knowledgeAttachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeAttachmentPayload<ExtArgs>, T, "findMany"> | Null>
     knowledgeDocuments<T extends Company$knowledgeDocumentsArgs<ExtArgs> = {}>(args?: Subset<T, Company$knowledgeDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeDocumentPayload<ExtArgs>, T, "findMany"> | Null>
     leaveLedgerEntries<T extends Company$leaveLedgerEntriesArgs<ExtArgs> = {}>(args?: Subset<T, Company$leaveLedgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveLedgerEntryPayload<ExtArgs>, T, "findMany"> | Null>
     leavePolicies<T extends Company$leavePoliciesArgs<ExtArgs> = {}>(args?: Subset<T, Company$leavePoliciesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeavePolicyPayload<ExtArgs>, T, "findMany"> | Null>
@@ -22973,6 +23081,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: KnowledgeChunkScalarFieldEnum | KnowledgeChunkScalarFieldEnum[]
+  }
+
+  /**
+   * Company.knowledgeAttachments
+   */
+  export type Company$knowledgeAttachmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeAttachment
+     */
+    select?: KnowledgeAttachmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeAttachmentInclude<ExtArgs> | null
+    where?: KnowledgeAttachmentWhereInput
+    orderBy?: KnowledgeAttachmentOrderByWithRelationInput | KnowledgeAttachmentOrderByWithRelationInput[]
+    cursor?: KnowledgeAttachmentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: KnowledgeAttachmentScalarFieldEnum | KnowledgeAttachmentScalarFieldEnum[]
   }
 
   /**
@@ -37082,6 +37210,7 @@ export namespace Prisma {
     fullNameAr: string | null
     isActive: boolean | null
     mfaEnabled: boolean | null
+    emailVerificationRequired: boolean | null
     lastLoginAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -37095,6 +37224,7 @@ export namespace Prisma {
     fullNameAr: string | null
     isActive: boolean | null
     mfaEnabled: boolean | null
+    emailVerificationRequired: boolean | null
     lastLoginAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -37108,6 +37238,7 @@ export namespace Prisma {
     fullNameAr: number
     isActive: number
     mfaEnabled: number
+    emailVerificationRequired: number
     lastLoginAt: number
     createdAt: number
     updatedAt: number
@@ -37123,6 +37254,7 @@ export namespace Prisma {
     fullNameAr?: true
     isActive?: true
     mfaEnabled?: true
+    emailVerificationRequired?: true
     lastLoginAt?: true
     createdAt?: true
     updatedAt?: true
@@ -37136,6 +37268,7 @@ export namespace Prisma {
     fullNameAr?: true
     isActive?: true
     mfaEnabled?: true
+    emailVerificationRequired?: true
     lastLoginAt?: true
     createdAt?: true
     updatedAt?: true
@@ -37149,6 +37282,7 @@ export namespace Prisma {
     fullNameAr?: true
     isActive?: true
     mfaEnabled?: true
+    emailVerificationRequired?: true
     lastLoginAt?: true
     createdAt?: true
     updatedAt?: true
@@ -37235,6 +37369,7 @@ export namespace Prisma {
     fullNameAr: string | null
     isActive: boolean
     mfaEnabled: boolean
+    emailVerificationRequired: boolean
     lastLoginAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -37265,6 +37400,7 @@ export namespace Prisma {
     fullNameAr?: boolean
     isActive?: boolean
     mfaEnabled?: boolean
+    emailVerificationRequired?: boolean
     lastLoginAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -37284,6 +37420,7 @@ export namespace Prisma {
     fullNameAr?: boolean
     isActive?: boolean
     mfaEnabled?: boolean
+    emailVerificationRequired?: boolean
     lastLoginAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -37297,6 +37434,7 @@ export namespace Prisma {
     fullNameAr?: boolean
     isActive?: boolean
     mfaEnabled?: boolean
+    emailVerificationRequired?: boolean
     lastLoginAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -37329,6 +37467,10 @@ export namespace Prisma {
       fullNameAr: string | null
       isActive: boolean
       mfaEnabled: boolean
+      /**
+       * True only for self-signup accounts until the email link is confirmed.
+       */
+      emailVerificationRequired: boolean
       lastLoginAt: Date | null
       createdAt: Date
       updatedAt: Date
@@ -37737,6 +37879,7 @@ export namespace Prisma {
     readonly fullNameAr: FieldRef<"User", 'String'>
     readonly isActive: FieldRef<"User", 'Boolean'>
     readonly mfaEnabled: FieldRef<"User", 'Boolean'>
+    readonly emailVerificationRequired: FieldRef<"User", 'Boolean'>
     readonly lastLoginAt: FieldRef<"User", 'DateTime'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
@@ -85943,6 +86086,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     chunks?: boolean | KnowledgeDocument$chunksArgs<ExtArgs>
+    attachments?: boolean | KnowledgeDocument$attachmentsArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
     acknowledgments?: boolean | KnowledgeDocument$acknowledgmentsArgs<ExtArgs>
     _count?: boolean | KnowledgeDocumentCountOutputTypeDefaultArgs<ExtArgs>
@@ -85983,6 +86127,7 @@ export namespace Prisma {
 
   export type KnowledgeDocumentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     chunks?: boolean | KnowledgeDocument$chunksArgs<ExtArgs>
+    attachments?: boolean | KnowledgeDocument$attachmentsArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
     acknowledgments?: boolean | KnowledgeDocument$acknowledgmentsArgs<ExtArgs>
     _count?: boolean | KnowledgeDocumentCountOutputTypeDefaultArgs<ExtArgs>
@@ -85995,6 +86140,7 @@ export namespace Prisma {
     name: "KnowledgeDocument"
     objects: {
       chunks: Prisma.$KnowledgeChunkPayload<ExtArgs>[]
+      attachments: Prisma.$KnowledgeAttachmentPayload<ExtArgs>[]
       company: Prisma.$CompanyPayload<ExtArgs>
       acknowledgments: Prisma.$PolicyAcknowledgmentPayload<ExtArgs>[]
     }
@@ -86377,6 +86523,7 @@ export namespace Prisma {
   export interface Prisma__KnowledgeDocumentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     chunks<T extends KnowledgeDocument$chunksArgs<ExtArgs> = {}>(args?: Subset<T, KnowledgeDocument$chunksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeChunkPayload<ExtArgs>, T, "findMany"> | Null>
+    attachments<T extends KnowledgeDocument$attachmentsArgs<ExtArgs> = {}>(args?: Subset<T, KnowledgeDocument$attachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeAttachmentPayload<ExtArgs>, T, "findMany"> | Null>
     company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     acknowledgments<T extends KnowledgeDocument$acknowledgmentsArgs<ExtArgs> = {}>(args?: Subset<T, KnowledgeDocument$acknowledgmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PolicyAcknowledgmentPayload<ExtArgs>, T, "findMany"> | Null>
     /**
@@ -86756,6 +86903,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: KnowledgeChunkScalarFieldEnum | KnowledgeChunkScalarFieldEnum[]
+  }
+
+  /**
+   * KnowledgeDocument.attachments
+   */
+  export type KnowledgeDocument$attachmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeAttachment
+     */
+    select?: KnowledgeAttachmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeAttachmentInclude<ExtArgs> | null
+    where?: KnowledgeAttachmentWhereInput
+    orderBy?: KnowledgeAttachmentOrderByWithRelationInput | KnowledgeAttachmentOrderByWithRelationInput[]
+    cursor?: KnowledgeAttachmentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: KnowledgeAttachmentScalarFieldEnum | KnowledgeAttachmentScalarFieldEnum[]
   }
 
   /**
@@ -87775,6 +87942,1027 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: KnowledgeChunkInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model KnowledgeAttachment
+   */
+
+  export type AggregateKnowledgeAttachment = {
+    _count: KnowledgeAttachmentCountAggregateOutputType | null
+    _avg: KnowledgeAttachmentAvgAggregateOutputType | null
+    _sum: KnowledgeAttachmentSumAggregateOutputType | null
+    _min: KnowledgeAttachmentMinAggregateOutputType | null
+    _max: KnowledgeAttachmentMaxAggregateOutputType | null
+  }
+
+  export type KnowledgeAttachmentAvgAggregateOutputType = {
+    byteSize: number | null
+  }
+
+  export type KnowledgeAttachmentSumAggregateOutputType = {
+    byteSize: number | null
+  }
+
+  export type KnowledgeAttachmentMinAggregateOutputType = {
+    id: string | null
+    knowledgeDocumentId: string | null
+    companyId: string | null
+    fileName: string | null
+    mimeType: string | null
+    byteSize: number | null
+    storageKey: string | null
+    uploadedById: string | null
+    createdAt: Date | null
+  }
+
+  export type KnowledgeAttachmentMaxAggregateOutputType = {
+    id: string | null
+    knowledgeDocumentId: string | null
+    companyId: string | null
+    fileName: string | null
+    mimeType: string | null
+    byteSize: number | null
+    storageKey: string | null
+    uploadedById: string | null
+    createdAt: Date | null
+  }
+
+  export type KnowledgeAttachmentCountAggregateOutputType = {
+    id: number
+    knowledgeDocumentId: number
+    companyId: number
+    fileName: number
+    mimeType: number
+    byteSize: number
+    storageKey: number
+    uploadedById: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type KnowledgeAttachmentAvgAggregateInputType = {
+    byteSize?: true
+  }
+
+  export type KnowledgeAttachmentSumAggregateInputType = {
+    byteSize?: true
+  }
+
+  export type KnowledgeAttachmentMinAggregateInputType = {
+    id?: true
+    knowledgeDocumentId?: true
+    companyId?: true
+    fileName?: true
+    mimeType?: true
+    byteSize?: true
+    storageKey?: true
+    uploadedById?: true
+    createdAt?: true
+  }
+
+  export type KnowledgeAttachmentMaxAggregateInputType = {
+    id?: true
+    knowledgeDocumentId?: true
+    companyId?: true
+    fileName?: true
+    mimeType?: true
+    byteSize?: true
+    storageKey?: true
+    uploadedById?: true
+    createdAt?: true
+  }
+
+  export type KnowledgeAttachmentCountAggregateInputType = {
+    id?: true
+    knowledgeDocumentId?: true
+    companyId?: true
+    fileName?: true
+    mimeType?: true
+    byteSize?: true
+    storageKey?: true
+    uploadedById?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type KnowledgeAttachmentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which KnowledgeAttachment to aggregate.
+     */
+    where?: KnowledgeAttachmentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KnowledgeAttachments to fetch.
+     */
+    orderBy?: KnowledgeAttachmentOrderByWithRelationInput | KnowledgeAttachmentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: KnowledgeAttachmentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KnowledgeAttachments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KnowledgeAttachments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned KnowledgeAttachments
+    **/
+    _count?: true | KnowledgeAttachmentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: KnowledgeAttachmentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: KnowledgeAttachmentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: KnowledgeAttachmentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: KnowledgeAttachmentMaxAggregateInputType
+  }
+
+  export type GetKnowledgeAttachmentAggregateType<T extends KnowledgeAttachmentAggregateArgs> = {
+        [P in keyof T & keyof AggregateKnowledgeAttachment]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateKnowledgeAttachment[P]>
+      : GetScalarType<T[P], AggregateKnowledgeAttachment[P]>
+  }
+
+
+
+
+  export type KnowledgeAttachmentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: KnowledgeAttachmentWhereInput
+    orderBy?: KnowledgeAttachmentOrderByWithAggregationInput | KnowledgeAttachmentOrderByWithAggregationInput[]
+    by: KnowledgeAttachmentScalarFieldEnum[] | KnowledgeAttachmentScalarFieldEnum
+    having?: KnowledgeAttachmentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: KnowledgeAttachmentCountAggregateInputType | true
+    _avg?: KnowledgeAttachmentAvgAggregateInputType
+    _sum?: KnowledgeAttachmentSumAggregateInputType
+    _min?: KnowledgeAttachmentMinAggregateInputType
+    _max?: KnowledgeAttachmentMaxAggregateInputType
+  }
+
+  export type KnowledgeAttachmentGroupByOutputType = {
+    id: string
+    knowledgeDocumentId: string
+    companyId: string
+    fileName: string
+    mimeType: string
+    byteSize: number
+    storageKey: string
+    uploadedById: string | null
+    createdAt: Date
+    _count: KnowledgeAttachmentCountAggregateOutputType | null
+    _avg: KnowledgeAttachmentAvgAggregateOutputType | null
+    _sum: KnowledgeAttachmentSumAggregateOutputType | null
+    _min: KnowledgeAttachmentMinAggregateOutputType | null
+    _max: KnowledgeAttachmentMaxAggregateOutputType | null
+  }
+
+  type GetKnowledgeAttachmentGroupByPayload<T extends KnowledgeAttachmentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<KnowledgeAttachmentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof KnowledgeAttachmentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], KnowledgeAttachmentGroupByOutputType[P]>
+            : GetScalarType<T[P], KnowledgeAttachmentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type KnowledgeAttachmentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    knowledgeDocumentId?: boolean
+    companyId?: boolean
+    fileName?: boolean
+    mimeType?: boolean
+    byteSize?: boolean
+    storageKey?: boolean
+    uploadedById?: boolean
+    createdAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    document?: boolean | KnowledgeDocumentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["knowledgeAttachment"]>
+
+  export type KnowledgeAttachmentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    knowledgeDocumentId?: boolean
+    companyId?: boolean
+    fileName?: boolean
+    mimeType?: boolean
+    byteSize?: boolean
+    storageKey?: boolean
+    uploadedById?: boolean
+    createdAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    document?: boolean | KnowledgeDocumentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["knowledgeAttachment"]>
+
+  export type KnowledgeAttachmentSelectScalar = {
+    id?: boolean
+    knowledgeDocumentId?: boolean
+    companyId?: boolean
+    fileName?: boolean
+    mimeType?: boolean
+    byteSize?: boolean
+    storageKey?: boolean
+    uploadedById?: boolean
+    createdAt?: boolean
+  }
+
+  export type KnowledgeAttachmentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    document?: boolean | KnowledgeDocumentDefaultArgs<ExtArgs>
+  }
+  export type KnowledgeAttachmentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    document?: boolean | KnowledgeDocumentDefaultArgs<ExtArgs>
+  }
+
+  export type $KnowledgeAttachmentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "KnowledgeAttachment"
+    objects: {
+      company: Prisma.$CompanyPayload<ExtArgs>
+      document: Prisma.$KnowledgeDocumentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      knowledgeDocumentId: string
+      companyId: string
+      fileName: string
+      mimeType: string
+      byteSize: number
+      storageKey: string
+      uploadedById: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["knowledgeAttachment"]>
+    composites: {}
+  }
+
+  type KnowledgeAttachmentGetPayload<S extends boolean | null | undefined | KnowledgeAttachmentDefaultArgs> = $Result.GetResult<Prisma.$KnowledgeAttachmentPayload, S>
+
+  type KnowledgeAttachmentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<KnowledgeAttachmentFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: KnowledgeAttachmentCountAggregateInputType | true
+    }
+
+  export interface KnowledgeAttachmentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['KnowledgeAttachment'], meta: { name: 'KnowledgeAttachment' } }
+    /**
+     * Find zero or one KnowledgeAttachment that matches the filter.
+     * @param {KnowledgeAttachmentFindUniqueArgs} args - Arguments to find a KnowledgeAttachment
+     * @example
+     * // Get one KnowledgeAttachment
+     * const knowledgeAttachment = await prisma.knowledgeAttachment.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends KnowledgeAttachmentFindUniqueArgs>(args: SelectSubset<T, KnowledgeAttachmentFindUniqueArgs<ExtArgs>>): Prisma__KnowledgeAttachmentClient<$Result.GetResult<Prisma.$KnowledgeAttachmentPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one KnowledgeAttachment that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {KnowledgeAttachmentFindUniqueOrThrowArgs} args - Arguments to find a KnowledgeAttachment
+     * @example
+     * // Get one KnowledgeAttachment
+     * const knowledgeAttachment = await prisma.knowledgeAttachment.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends KnowledgeAttachmentFindUniqueOrThrowArgs>(args: SelectSubset<T, KnowledgeAttachmentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__KnowledgeAttachmentClient<$Result.GetResult<Prisma.$KnowledgeAttachmentPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first KnowledgeAttachment that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeAttachmentFindFirstArgs} args - Arguments to find a KnowledgeAttachment
+     * @example
+     * // Get one KnowledgeAttachment
+     * const knowledgeAttachment = await prisma.knowledgeAttachment.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends KnowledgeAttachmentFindFirstArgs>(args?: SelectSubset<T, KnowledgeAttachmentFindFirstArgs<ExtArgs>>): Prisma__KnowledgeAttachmentClient<$Result.GetResult<Prisma.$KnowledgeAttachmentPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first KnowledgeAttachment that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeAttachmentFindFirstOrThrowArgs} args - Arguments to find a KnowledgeAttachment
+     * @example
+     * // Get one KnowledgeAttachment
+     * const knowledgeAttachment = await prisma.knowledgeAttachment.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends KnowledgeAttachmentFindFirstOrThrowArgs>(args?: SelectSubset<T, KnowledgeAttachmentFindFirstOrThrowArgs<ExtArgs>>): Prisma__KnowledgeAttachmentClient<$Result.GetResult<Prisma.$KnowledgeAttachmentPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more KnowledgeAttachments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeAttachmentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all KnowledgeAttachments
+     * const knowledgeAttachments = await prisma.knowledgeAttachment.findMany()
+     * 
+     * // Get first 10 KnowledgeAttachments
+     * const knowledgeAttachments = await prisma.knowledgeAttachment.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const knowledgeAttachmentWithIdOnly = await prisma.knowledgeAttachment.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends KnowledgeAttachmentFindManyArgs>(args?: SelectSubset<T, KnowledgeAttachmentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeAttachmentPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a KnowledgeAttachment.
+     * @param {KnowledgeAttachmentCreateArgs} args - Arguments to create a KnowledgeAttachment.
+     * @example
+     * // Create one KnowledgeAttachment
+     * const KnowledgeAttachment = await prisma.knowledgeAttachment.create({
+     *   data: {
+     *     // ... data to create a KnowledgeAttachment
+     *   }
+     * })
+     * 
+     */
+    create<T extends KnowledgeAttachmentCreateArgs>(args: SelectSubset<T, KnowledgeAttachmentCreateArgs<ExtArgs>>): Prisma__KnowledgeAttachmentClient<$Result.GetResult<Prisma.$KnowledgeAttachmentPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many KnowledgeAttachments.
+     * @param {KnowledgeAttachmentCreateManyArgs} args - Arguments to create many KnowledgeAttachments.
+     * @example
+     * // Create many KnowledgeAttachments
+     * const knowledgeAttachment = await prisma.knowledgeAttachment.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends KnowledgeAttachmentCreateManyArgs>(args?: SelectSubset<T, KnowledgeAttachmentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many KnowledgeAttachments and returns the data saved in the database.
+     * @param {KnowledgeAttachmentCreateManyAndReturnArgs} args - Arguments to create many KnowledgeAttachments.
+     * @example
+     * // Create many KnowledgeAttachments
+     * const knowledgeAttachment = await prisma.knowledgeAttachment.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many KnowledgeAttachments and only return the `id`
+     * const knowledgeAttachmentWithIdOnly = await prisma.knowledgeAttachment.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends KnowledgeAttachmentCreateManyAndReturnArgs>(args?: SelectSubset<T, KnowledgeAttachmentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnowledgeAttachmentPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a KnowledgeAttachment.
+     * @param {KnowledgeAttachmentDeleteArgs} args - Arguments to delete one KnowledgeAttachment.
+     * @example
+     * // Delete one KnowledgeAttachment
+     * const KnowledgeAttachment = await prisma.knowledgeAttachment.delete({
+     *   where: {
+     *     // ... filter to delete one KnowledgeAttachment
+     *   }
+     * })
+     * 
+     */
+    delete<T extends KnowledgeAttachmentDeleteArgs>(args: SelectSubset<T, KnowledgeAttachmentDeleteArgs<ExtArgs>>): Prisma__KnowledgeAttachmentClient<$Result.GetResult<Prisma.$KnowledgeAttachmentPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one KnowledgeAttachment.
+     * @param {KnowledgeAttachmentUpdateArgs} args - Arguments to update one KnowledgeAttachment.
+     * @example
+     * // Update one KnowledgeAttachment
+     * const knowledgeAttachment = await prisma.knowledgeAttachment.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends KnowledgeAttachmentUpdateArgs>(args: SelectSubset<T, KnowledgeAttachmentUpdateArgs<ExtArgs>>): Prisma__KnowledgeAttachmentClient<$Result.GetResult<Prisma.$KnowledgeAttachmentPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more KnowledgeAttachments.
+     * @param {KnowledgeAttachmentDeleteManyArgs} args - Arguments to filter KnowledgeAttachments to delete.
+     * @example
+     * // Delete a few KnowledgeAttachments
+     * const { count } = await prisma.knowledgeAttachment.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends KnowledgeAttachmentDeleteManyArgs>(args?: SelectSubset<T, KnowledgeAttachmentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more KnowledgeAttachments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeAttachmentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many KnowledgeAttachments
+     * const knowledgeAttachment = await prisma.knowledgeAttachment.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends KnowledgeAttachmentUpdateManyArgs>(args: SelectSubset<T, KnowledgeAttachmentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one KnowledgeAttachment.
+     * @param {KnowledgeAttachmentUpsertArgs} args - Arguments to update or create a KnowledgeAttachment.
+     * @example
+     * // Update or create a KnowledgeAttachment
+     * const knowledgeAttachment = await prisma.knowledgeAttachment.upsert({
+     *   create: {
+     *     // ... data to create a KnowledgeAttachment
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the KnowledgeAttachment we want to update
+     *   }
+     * })
+     */
+    upsert<T extends KnowledgeAttachmentUpsertArgs>(args: SelectSubset<T, KnowledgeAttachmentUpsertArgs<ExtArgs>>): Prisma__KnowledgeAttachmentClient<$Result.GetResult<Prisma.$KnowledgeAttachmentPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of KnowledgeAttachments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeAttachmentCountArgs} args - Arguments to filter KnowledgeAttachments to count.
+     * @example
+     * // Count the number of KnowledgeAttachments
+     * const count = await prisma.knowledgeAttachment.count({
+     *   where: {
+     *     // ... the filter for the KnowledgeAttachments we want to count
+     *   }
+     * })
+    **/
+    count<T extends KnowledgeAttachmentCountArgs>(
+      args?: Subset<T, KnowledgeAttachmentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], KnowledgeAttachmentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a KnowledgeAttachment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeAttachmentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends KnowledgeAttachmentAggregateArgs>(args: Subset<T, KnowledgeAttachmentAggregateArgs>): Prisma.PrismaPromise<GetKnowledgeAttachmentAggregateType<T>>
+
+    /**
+     * Group by KnowledgeAttachment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnowledgeAttachmentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends KnowledgeAttachmentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: KnowledgeAttachmentGroupByArgs['orderBy'] }
+        : { orderBy?: KnowledgeAttachmentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, KnowledgeAttachmentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetKnowledgeAttachmentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the KnowledgeAttachment model
+   */
+  readonly fields: KnowledgeAttachmentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for KnowledgeAttachment.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__KnowledgeAttachmentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    document<T extends KnowledgeDocumentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, KnowledgeDocumentDefaultArgs<ExtArgs>>): Prisma__KnowledgeDocumentClient<$Result.GetResult<Prisma.$KnowledgeDocumentPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the KnowledgeAttachment model
+   */ 
+  interface KnowledgeAttachmentFieldRefs {
+    readonly id: FieldRef<"KnowledgeAttachment", 'String'>
+    readonly knowledgeDocumentId: FieldRef<"KnowledgeAttachment", 'String'>
+    readonly companyId: FieldRef<"KnowledgeAttachment", 'String'>
+    readonly fileName: FieldRef<"KnowledgeAttachment", 'String'>
+    readonly mimeType: FieldRef<"KnowledgeAttachment", 'String'>
+    readonly byteSize: FieldRef<"KnowledgeAttachment", 'Int'>
+    readonly storageKey: FieldRef<"KnowledgeAttachment", 'String'>
+    readonly uploadedById: FieldRef<"KnowledgeAttachment", 'String'>
+    readonly createdAt: FieldRef<"KnowledgeAttachment", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * KnowledgeAttachment findUnique
+   */
+  export type KnowledgeAttachmentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeAttachment
+     */
+    select?: KnowledgeAttachmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter, which KnowledgeAttachment to fetch.
+     */
+    where: KnowledgeAttachmentWhereUniqueInput
+  }
+
+  /**
+   * KnowledgeAttachment findUniqueOrThrow
+   */
+  export type KnowledgeAttachmentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeAttachment
+     */
+    select?: KnowledgeAttachmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter, which KnowledgeAttachment to fetch.
+     */
+    where: KnowledgeAttachmentWhereUniqueInput
+  }
+
+  /**
+   * KnowledgeAttachment findFirst
+   */
+  export type KnowledgeAttachmentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeAttachment
+     */
+    select?: KnowledgeAttachmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter, which KnowledgeAttachment to fetch.
+     */
+    where?: KnowledgeAttachmentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KnowledgeAttachments to fetch.
+     */
+    orderBy?: KnowledgeAttachmentOrderByWithRelationInput | KnowledgeAttachmentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for KnowledgeAttachments.
+     */
+    cursor?: KnowledgeAttachmentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KnowledgeAttachments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KnowledgeAttachments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of KnowledgeAttachments.
+     */
+    distinct?: KnowledgeAttachmentScalarFieldEnum | KnowledgeAttachmentScalarFieldEnum[]
+  }
+
+  /**
+   * KnowledgeAttachment findFirstOrThrow
+   */
+  export type KnowledgeAttachmentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeAttachment
+     */
+    select?: KnowledgeAttachmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter, which KnowledgeAttachment to fetch.
+     */
+    where?: KnowledgeAttachmentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KnowledgeAttachments to fetch.
+     */
+    orderBy?: KnowledgeAttachmentOrderByWithRelationInput | KnowledgeAttachmentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for KnowledgeAttachments.
+     */
+    cursor?: KnowledgeAttachmentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KnowledgeAttachments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KnowledgeAttachments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of KnowledgeAttachments.
+     */
+    distinct?: KnowledgeAttachmentScalarFieldEnum | KnowledgeAttachmentScalarFieldEnum[]
+  }
+
+  /**
+   * KnowledgeAttachment findMany
+   */
+  export type KnowledgeAttachmentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeAttachment
+     */
+    select?: KnowledgeAttachmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter, which KnowledgeAttachments to fetch.
+     */
+    where?: KnowledgeAttachmentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KnowledgeAttachments to fetch.
+     */
+    orderBy?: KnowledgeAttachmentOrderByWithRelationInput | KnowledgeAttachmentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing KnowledgeAttachments.
+     */
+    cursor?: KnowledgeAttachmentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KnowledgeAttachments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KnowledgeAttachments.
+     */
+    skip?: number
+    distinct?: KnowledgeAttachmentScalarFieldEnum | KnowledgeAttachmentScalarFieldEnum[]
+  }
+
+  /**
+   * KnowledgeAttachment create
+   */
+  export type KnowledgeAttachmentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeAttachment
+     */
+    select?: KnowledgeAttachmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeAttachmentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a KnowledgeAttachment.
+     */
+    data: XOR<KnowledgeAttachmentCreateInput, KnowledgeAttachmentUncheckedCreateInput>
+  }
+
+  /**
+   * KnowledgeAttachment createMany
+   */
+  export type KnowledgeAttachmentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many KnowledgeAttachments.
+     */
+    data: KnowledgeAttachmentCreateManyInput | KnowledgeAttachmentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * KnowledgeAttachment createManyAndReturn
+   */
+  export type KnowledgeAttachmentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeAttachment
+     */
+    select?: KnowledgeAttachmentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many KnowledgeAttachments.
+     */
+    data: KnowledgeAttachmentCreateManyInput | KnowledgeAttachmentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeAttachmentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * KnowledgeAttachment update
+   */
+  export type KnowledgeAttachmentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeAttachment
+     */
+    select?: KnowledgeAttachmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeAttachmentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a KnowledgeAttachment.
+     */
+    data: XOR<KnowledgeAttachmentUpdateInput, KnowledgeAttachmentUncheckedUpdateInput>
+    /**
+     * Choose, which KnowledgeAttachment to update.
+     */
+    where: KnowledgeAttachmentWhereUniqueInput
+  }
+
+  /**
+   * KnowledgeAttachment updateMany
+   */
+  export type KnowledgeAttachmentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update KnowledgeAttachments.
+     */
+    data: XOR<KnowledgeAttachmentUpdateManyMutationInput, KnowledgeAttachmentUncheckedUpdateManyInput>
+    /**
+     * Filter which KnowledgeAttachments to update
+     */
+    where?: KnowledgeAttachmentWhereInput
+  }
+
+  /**
+   * KnowledgeAttachment upsert
+   */
+  export type KnowledgeAttachmentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeAttachment
+     */
+    select?: KnowledgeAttachmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeAttachmentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the KnowledgeAttachment to update in case it exists.
+     */
+    where: KnowledgeAttachmentWhereUniqueInput
+    /**
+     * In case the KnowledgeAttachment found by the `where` argument doesn't exist, create a new KnowledgeAttachment with this data.
+     */
+    create: XOR<KnowledgeAttachmentCreateInput, KnowledgeAttachmentUncheckedCreateInput>
+    /**
+     * In case the KnowledgeAttachment was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<KnowledgeAttachmentUpdateInput, KnowledgeAttachmentUncheckedUpdateInput>
+  }
+
+  /**
+   * KnowledgeAttachment delete
+   */
+  export type KnowledgeAttachmentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeAttachment
+     */
+    select?: KnowledgeAttachmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter which KnowledgeAttachment to delete.
+     */
+    where: KnowledgeAttachmentWhereUniqueInput
+  }
+
+  /**
+   * KnowledgeAttachment deleteMany
+   */
+  export type KnowledgeAttachmentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which KnowledgeAttachments to delete
+     */
+    where?: KnowledgeAttachmentWhereInput
+  }
+
+  /**
+   * KnowledgeAttachment without action
+   */
+  export type KnowledgeAttachmentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnowledgeAttachment
+     */
+    select?: KnowledgeAttachmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KnowledgeAttachmentInclude<ExtArgs> | null
   }
 
 
@@ -206529,6 +207717,7 @@ export namespace Prisma {
     fullNameAr: 'fullNameAr',
     isActive: 'isActive',
     mfaEnabled: 'mfaEnabled',
+    emailVerificationRequired: 'emailVerificationRequired',
     lastLoginAt: 'lastLoginAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -207374,6 +208563,21 @@ export namespace Prisma {
   };
 
   export type KnowledgeChunkScalarFieldEnum = (typeof KnowledgeChunkScalarFieldEnum)[keyof typeof KnowledgeChunkScalarFieldEnum]
+
+
+  export const KnowledgeAttachmentScalarFieldEnum: {
+    id: 'id',
+    knowledgeDocumentId: 'knowledgeDocumentId',
+    companyId: 'companyId',
+    fileName: 'fileName',
+    mimeType: 'mimeType',
+    byteSize: 'byteSize',
+    storageKey: 'storageKey',
+    uploadedById: 'uploadedById',
+    createdAt: 'createdAt'
+  };
+
+  export type KnowledgeAttachmentScalarFieldEnum = (typeof KnowledgeAttachmentScalarFieldEnum)[keyof typeof KnowledgeAttachmentScalarFieldEnum]
 
 
   export const PolicyAcknowledgmentScalarFieldEnum: {
@@ -209730,6 +210934,7 @@ export namespace Prisma {
     positions?: PositionListRelationFilter
     jobOpenings?: JobOpeningListRelationFilter
     knowledgeChunks?: KnowledgeChunkListRelationFilter
+    knowledgeAttachments?: KnowledgeAttachmentListRelationFilter
     knowledgeDocuments?: KnowledgeDocumentListRelationFilter
     leaveLedgerEntries?: LeaveLedgerEntryListRelationFilter
     leavePolicies?: LeavePolicyListRelationFilter
@@ -209859,6 +211064,7 @@ export namespace Prisma {
     positions?: PositionOrderByRelationAggregateInput
     jobOpenings?: JobOpeningOrderByRelationAggregateInput
     knowledgeChunks?: KnowledgeChunkOrderByRelationAggregateInput
+    knowledgeAttachments?: KnowledgeAttachmentOrderByRelationAggregateInput
     knowledgeDocuments?: KnowledgeDocumentOrderByRelationAggregateInput
     leaveLedgerEntries?: LeaveLedgerEntryOrderByRelationAggregateInput
     leavePolicies?: LeavePolicyOrderByRelationAggregateInput
@@ -209991,6 +211197,7 @@ export namespace Prisma {
     positions?: PositionListRelationFilter
     jobOpenings?: JobOpeningListRelationFilter
     knowledgeChunks?: KnowledgeChunkListRelationFilter
+    knowledgeAttachments?: KnowledgeAttachmentListRelationFilter
     knowledgeDocuments?: KnowledgeDocumentListRelationFilter
     leaveLedgerEntries?: LeaveLedgerEntryListRelationFilter
     leavePolicies?: LeavePolicyListRelationFilter
@@ -211269,6 +212476,7 @@ export namespace Prisma {
     fullNameAr?: StringNullableFilter<"User"> | string | null
     isActive?: BoolFilter<"User"> | boolean
     mfaEnabled?: BoolFilter<"User"> | boolean
+    emailVerificationRequired?: BoolFilter<"User"> | boolean
     lastLoginAt?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -211287,6 +212495,7 @@ export namespace Prisma {
     fullNameAr?: SortOrderInput | SortOrder
     isActive?: SortOrder
     mfaEnabled?: SortOrder
+    emailVerificationRequired?: SortOrder
     lastLoginAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -211308,6 +212517,7 @@ export namespace Prisma {
     fullNameAr?: StringNullableFilter<"User"> | string | null
     isActive?: BoolFilter<"User"> | boolean
     mfaEnabled?: BoolFilter<"User"> | boolean
+    emailVerificationRequired?: BoolFilter<"User"> | boolean
     lastLoginAt?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -211326,6 +212536,7 @@ export namespace Prisma {
     fullNameAr?: SortOrderInput | SortOrder
     isActive?: SortOrder
     mfaEnabled?: SortOrder
+    emailVerificationRequired?: SortOrder
     lastLoginAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -211345,6 +212556,7 @@ export namespace Prisma {
     fullNameAr?: StringNullableWithAggregatesFilter<"User"> | string | null
     isActive?: BoolWithAggregatesFilter<"User"> | boolean
     mfaEnabled?: BoolWithAggregatesFilter<"User"> | boolean
+    emailVerificationRequired?: BoolWithAggregatesFilter<"User"> | boolean
     lastLoginAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -215827,6 +217039,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"KnowledgeDocument"> | Date | string
     updatedAt?: DateTimeFilter<"KnowledgeDocument"> | Date | string
     chunks?: KnowledgeChunkListRelationFilter
+    attachments?: KnowledgeAttachmentListRelationFilter
     company?: XOR<CompanyRelationFilter, CompanyWhereInput>
     acknowledgments?: PolicyAcknowledgmentListRelationFilter
   }
@@ -215846,6 +217059,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     chunks?: KnowledgeChunkOrderByRelationAggregateInput
+    attachments?: KnowledgeAttachmentOrderByRelationAggregateInput
     company?: CompanyOrderByWithRelationInput
     acknowledgments?: PolicyAcknowledgmentOrderByRelationAggregateInput
   }
@@ -215868,6 +217082,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"KnowledgeDocument"> | Date | string
     updatedAt?: DateTimeFilter<"KnowledgeDocument"> | Date | string
     chunks?: KnowledgeChunkListRelationFilter
+    attachments?: KnowledgeAttachmentListRelationFilter
     company?: XOR<CompanyRelationFilter, CompanyWhereInput>
     acknowledgments?: PolicyAcknowledgmentListRelationFilter
   }, "id">
@@ -215975,6 +217190,86 @@ export namespace Prisma {
     chunkIndex?: IntWithAggregatesFilter<"KnowledgeChunk"> | number
     content?: StringWithAggregatesFilter<"KnowledgeChunk"> | string
     createdAt?: DateTimeWithAggregatesFilter<"KnowledgeChunk"> | Date | string
+  }
+
+  export type KnowledgeAttachmentWhereInput = {
+    AND?: KnowledgeAttachmentWhereInput | KnowledgeAttachmentWhereInput[]
+    OR?: KnowledgeAttachmentWhereInput[]
+    NOT?: KnowledgeAttachmentWhereInput | KnowledgeAttachmentWhereInput[]
+    id?: StringFilter<"KnowledgeAttachment"> | string
+    knowledgeDocumentId?: StringFilter<"KnowledgeAttachment"> | string
+    companyId?: StringFilter<"KnowledgeAttachment"> | string
+    fileName?: StringFilter<"KnowledgeAttachment"> | string
+    mimeType?: StringFilter<"KnowledgeAttachment"> | string
+    byteSize?: IntFilter<"KnowledgeAttachment"> | number
+    storageKey?: StringFilter<"KnowledgeAttachment"> | string
+    uploadedById?: StringNullableFilter<"KnowledgeAttachment"> | string | null
+    createdAt?: DateTimeFilter<"KnowledgeAttachment"> | Date | string
+    company?: XOR<CompanyRelationFilter, CompanyWhereInput>
+    document?: XOR<KnowledgeDocumentRelationFilter, KnowledgeDocumentWhereInput>
+  }
+
+  export type KnowledgeAttachmentOrderByWithRelationInput = {
+    id?: SortOrder
+    knowledgeDocumentId?: SortOrder
+    companyId?: SortOrder
+    fileName?: SortOrder
+    mimeType?: SortOrder
+    byteSize?: SortOrder
+    storageKey?: SortOrder
+    uploadedById?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    company?: CompanyOrderByWithRelationInput
+    document?: KnowledgeDocumentOrderByWithRelationInput
+  }
+
+  export type KnowledgeAttachmentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: KnowledgeAttachmentWhereInput | KnowledgeAttachmentWhereInput[]
+    OR?: KnowledgeAttachmentWhereInput[]
+    NOT?: KnowledgeAttachmentWhereInput | KnowledgeAttachmentWhereInput[]
+    knowledgeDocumentId?: StringFilter<"KnowledgeAttachment"> | string
+    companyId?: StringFilter<"KnowledgeAttachment"> | string
+    fileName?: StringFilter<"KnowledgeAttachment"> | string
+    mimeType?: StringFilter<"KnowledgeAttachment"> | string
+    byteSize?: IntFilter<"KnowledgeAttachment"> | number
+    storageKey?: StringFilter<"KnowledgeAttachment"> | string
+    uploadedById?: StringNullableFilter<"KnowledgeAttachment"> | string | null
+    createdAt?: DateTimeFilter<"KnowledgeAttachment"> | Date | string
+    company?: XOR<CompanyRelationFilter, CompanyWhereInput>
+    document?: XOR<KnowledgeDocumentRelationFilter, KnowledgeDocumentWhereInput>
+  }, "id">
+
+  export type KnowledgeAttachmentOrderByWithAggregationInput = {
+    id?: SortOrder
+    knowledgeDocumentId?: SortOrder
+    companyId?: SortOrder
+    fileName?: SortOrder
+    mimeType?: SortOrder
+    byteSize?: SortOrder
+    storageKey?: SortOrder
+    uploadedById?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: KnowledgeAttachmentCountOrderByAggregateInput
+    _avg?: KnowledgeAttachmentAvgOrderByAggregateInput
+    _max?: KnowledgeAttachmentMaxOrderByAggregateInput
+    _min?: KnowledgeAttachmentMinOrderByAggregateInput
+    _sum?: KnowledgeAttachmentSumOrderByAggregateInput
+  }
+
+  export type KnowledgeAttachmentScalarWhereWithAggregatesInput = {
+    AND?: KnowledgeAttachmentScalarWhereWithAggregatesInput | KnowledgeAttachmentScalarWhereWithAggregatesInput[]
+    OR?: KnowledgeAttachmentScalarWhereWithAggregatesInput[]
+    NOT?: KnowledgeAttachmentScalarWhereWithAggregatesInput | KnowledgeAttachmentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"KnowledgeAttachment"> | string
+    knowledgeDocumentId?: StringWithAggregatesFilter<"KnowledgeAttachment"> | string
+    companyId?: StringWithAggregatesFilter<"KnowledgeAttachment"> | string
+    fileName?: StringWithAggregatesFilter<"KnowledgeAttachment"> | string
+    mimeType?: StringWithAggregatesFilter<"KnowledgeAttachment"> | string
+    byteSize?: IntWithAggregatesFilter<"KnowledgeAttachment"> | number
+    storageKey?: StringWithAggregatesFilter<"KnowledgeAttachment"> | string
+    uploadedById?: StringNullableWithAggregatesFilter<"KnowledgeAttachment"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"KnowledgeAttachment"> | Date | string
   }
 
   export type PolicyAcknowledgmentWhereInput = {
@@ -226497,6 +227792,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -226625,6 +227921,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -226753,6 +228050,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -226881,6 +228179,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -228298,6 +229597,7 @@ export namespace Prisma {
     fullNameAr?: string | null
     isActive?: boolean
     mfaEnabled?: boolean
+    emailVerificationRequired?: boolean
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -228316,6 +229616,7 @@ export namespace Prisma {
     fullNameAr?: string | null
     isActive?: boolean
     mfaEnabled?: boolean
+    emailVerificationRequired?: boolean
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -228334,6 +229635,7 @@ export namespace Prisma {
     fullNameAr?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    emailVerificationRequired?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -228352,6 +229654,7 @@ export namespace Prisma {
     fullNameAr?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    emailVerificationRequired?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -228370,6 +229673,7 @@ export namespace Prisma {
     fullNameAr?: string | null
     isActive?: boolean
     mfaEnabled?: boolean
+    emailVerificationRequired?: boolean
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -228383,6 +229687,7 @@ export namespace Prisma {
     fullNameAr?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    emailVerificationRequired?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -228396,6 +229701,7 @@ export namespace Prisma {
     fullNameAr?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    emailVerificationRequired?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -233411,6 +234717,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     chunks?: KnowledgeChunkCreateNestedManyWithoutDocumentInput
+    attachments?: KnowledgeAttachmentCreateNestedManyWithoutDocumentInput
     company: CompanyCreateNestedOneWithoutKnowledgeDocumentsInput
     acknowledgments?: PolicyAcknowledgmentCreateNestedManyWithoutDocumentInput
   }
@@ -233430,6 +234737,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     chunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutDocumentInput
+    attachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutDocumentInput
     acknowledgments?: PolicyAcknowledgmentUncheckedCreateNestedManyWithoutDocumentInput
   }
 
@@ -233447,6 +234755,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chunks?: KnowledgeChunkUpdateManyWithoutDocumentNestedInput
+    attachments?: KnowledgeAttachmentUpdateManyWithoutDocumentNestedInput
     company?: CompanyUpdateOneRequiredWithoutKnowledgeDocumentsNestedInput
     acknowledgments?: PolicyAcknowledgmentUpdateManyWithoutDocumentNestedInput
   }
@@ -233466,6 +234775,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chunks?: KnowledgeChunkUncheckedUpdateManyWithoutDocumentNestedInput
+    attachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutDocumentNestedInput
     acknowledgments?: PolicyAcknowledgmentUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
@@ -233574,6 +234884,88 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     chunkIndex?: IntFieldUpdateOperationsInput | number
     content?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KnowledgeAttachmentCreateInput = {
+    id?: string
+    fileName: string
+    mimeType: string
+    byteSize: number
+    storageKey: string
+    uploadedById?: string | null
+    createdAt?: Date | string
+    company: CompanyCreateNestedOneWithoutKnowledgeAttachmentsInput
+    document: KnowledgeDocumentCreateNestedOneWithoutAttachmentsInput
+  }
+
+  export type KnowledgeAttachmentUncheckedCreateInput = {
+    id?: string
+    knowledgeDocumentId: string
+    companyId: string
+    fileName: string
+    mimeType: string
+    byteSize: number
+    storageKey: string
+    uploadedById?: string | null
+    createdAt?: Date | string
+  }
+
+  export type KnowledgeAttachmentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    storageKey?: StringFieldUpdateOperationsInput | string
+    uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutKnowledgeAttachmentsNestedInput
+    document?: KnowledgeDocumentUpdateOneRequiredWithoutAttachmentsNestedInput
+  }
+
+  export type KnowledgeAttachmentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    knowledgeDocumentId?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    storageKey?: StringFieldUpdateOperationsInput | string
+    uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KnowledgeAttachmentCreateManyInput = {
+    id?: string
+    knowledgeDocumentId: string
+    companyId: string
+    fileName: string
+    mimeType: string
+    byteSize: number
+    storageKey: string
+    uploadedById?: string | null
+    createdAt?: Date | string
+  }
+
+  export type KnowledgeAttachmentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    storageKey?: StringFieldUpdateOperationsInput | string
+    uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KnowledgeAttachmentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    knowledgeDocumentId?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    storageKey?: StringFieldUpdateOperationsInput | string
+    uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -245440,6 +246832,12 @@ export namespace Prisma {
     none?: KnowledgeChunkWhereInput
   }
 
+  export type KnowledgeAttachmentListRelationFilter = {
+    every?: KnowledgeAttachmentWhereInput
+    some?: KnowledgeAttachmentWhereInput
+    none?: KnowledgeAttachmentWhereInput
+  }
+
   export type KnowledgeDocumentListRelationFilter = {
     every?: KnowledgeDocumentWhereInput
     some?: KnowledgeDocumentWhereInput
@@ -245997,6 +247395,10 @@ export namespace Prisma {
   }
 
   export type KnowledgeChunkOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type KnowledgeAttachmentOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -247186,6 +248588,7 @@ export namespace Prisma {
     fullNameAr?: SortOrder
     isActive?: SortOrder
     mfaEnabled?: SortOrder
+    emailVerificationRequired?: SortOrder
     lastLoginAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -247199,6 +248602,7 @@ export namespace Prisma {
     fullNameAr?: SortOrder
     isActive?: SortOrder
     mfaEnabled?: SortOrder
+    emailVerificationRequired?: SortOrder
     lastLoginAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -247212,6 +248616,7 @@ export namespace Prisma {
     fullNameAr?: SortOrder
     isActive?: SortOrder
     mfaEnabled?: SortOrder
+    emailVerificationRequired?: SortOrder
     lastLoginAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -250140,6 +251545,50 @@ export namespace Prisma {
 
   export type KnowledgeChunkSumOrderByAggregateInput = {
     chunkIndex?: SortOrder
+  }
+
+  export type KnowledgeAttachmentCountOrderByAggregateInput = {
+    id?: SortOrder
+    knowledgeDocumentId?: SortOrder
+    companyId?: SortOrder
+    fileName?: SortOrder
+    mimeType?: SortOrder
+    byteSize?: SortOrder
+    storageKey?: SortOrder
+    uploadedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type KnowledgeAttachmentAvgOrderByAggregateInput = {
+    byteSize?: SortOrder
+  }
+
+  export type KnowledgeAttachmentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    knowledgeDocumentId?: SortOrder
+    companyId?: SortOrder
+    fileName?: SortOrder
+    mimeType?: SortOrder
+    byteSize?: SortOrder
+    storageKey?: SortOrder
+    uploadedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type KnowledgeAttachmentMinOrderByAggregateInput = {
+    id?: SortOrder
+    knowledgeDocumentId?: SortOrder
+    companyId?: SortOrder
+    fileName?: SortOrder
+    mimeType?: SortOrder
+    byteSize?: SortOrder
+    storageKey?: SortOrder
+    uploadedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type KnowledgeAttachmentSumOrderByAggregateInput = {
+    byteSize?: SortOrder
   }
 
   export type PolicyAcknowledgmentDocumentIdUserIdCompoundUniqueInput = {
@@ -256909,6 +258358,13 @@ export namespace Prisma {
     connect?: KnowledgeChunkWhereUniqueInput | KnowledgeChunkWhereUniqueInput[]
   }
 
+  export type KnowledgeAttachmentCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<KnowledgeAttachmentCreateWithoutCompanyInput, KnowledgeAttachmentUncheckedCreateWithoutCompanyInput> | KnowledgeAttachmentCreateWithoutCompanyInput[] | KnowledgeAttachmentUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: KnowledgeAttachmentCreateOrConnectWithoutCompanyInput | KnowledgeAttachmentCreateOrConnectWithoutCompanyInput[]
+    createMany?: KnowledgeAttachmentCreateManyCompanyInputEnvelope
+    connect?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+  }
+
   export type KnowledgeDocumentCreateNestedManyWithoutCompanyInput = {
     create?: XOR<KnowledgeDocumentCreateWithoutCompanyInput, KnowledgeDocumentUncheckedCreateWithoutCompanyInput> | KnowledgeDocumentCreateWithoutCompanyInput[] | KnowledgeDocumentUncheckedCreateWithoutCompanyInput[]
     connectOrCreate?: KnowledgeDocumentCreateOrConnectWithoutCompanyInput | KnowledgeDocumentCreateOrConnectWithoutCompanyInput[]
@@ -257663,6 +259119,13 @@ export namespace Prisma {
     connectOrCreate?: KnowledgeChunkCreateOrConnectWithoutCompanyInput | KnowledgeChunkCreateOrConnectWithoutCompanyInput[]
     createMany?: KnowledgeChunkCreateManyCompanyInputEnvelope
     connect?: KnowledgeChunkWhereUniqueInput | KnowledgeChunkWhereUniqueInput[]
+  }
+
+  export type KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<KnowledgeAttachmentCreateWithoutCompanyInput, KnowledgeAttachmentUncheckedCreateWithoutCompanyInput> | KnowledgeAttachmentCreateWithoutCompanyInput[] | KnowledgeAttachmentUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: KnowledgeAttachmentCreateOrConnectWithoutCompanyInput | KnowledgeAttachmentCreateOrConnectWithoutCompanyInput[]
+    createMany?: KnowledgeAttachmentCreateManyCompanyInputEnvelope
+    connect?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
   }
 
   export type KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput = {
@@ -258741,6 +260204,20 @@ export namespace Prisma {
     update?: KnowledgeChunkUpdateWithWhereUniqueWithoutCompanyInput | KnowledgeChunkUpdateWithWhereUniqueWithoutCompanyInput[]
     updateMany?: KnowledgeChunkUpdateManyWithWhereWithoutCompanyInput | KnowledgeChunkUpdateManyWithWhereWithoutCompanyInput[]
     deleteMany?: KnowledgeChunkScalarWhereInput | KnowledgeChunkScalarWhereInput[]
+  }
+
+  export type KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<KnowledgeAttachmentCreateWithoutCompanyInput, KnowledgeAttachmentUncheckedCreateWithoutCompanyInput> | KnowledgeAttachmentCreateWithoutCompanyInput[] | KnowledgeAttachmentUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: KnowledgeAttachmentCreateOrConnectWithoutCompanyInput | KnowledgeAttachmentCreateOrConnectWithoutCompanyInput[]
+    upsert?: KnowledgeAttachmentUpsertWithWhereUniqueWithoutCompanyInput | KnowledgeAttachmentUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: KnowledgeAttachmentCreateManyCompanyInputEnvelope
+    set?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+    disconnect?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+    delete?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+    connect?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+    update?: KnowledgeAttachmentUpdateWithWhereUniqueWithoutCompanyInput | KnowledgeAttachmentUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: KnowledgeAttachmentUpdateManyWithWhereWithoutCompanyInput | KnowledgeAttachmentUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: KnowledgeAttachmentScalarWhereInput | KnowledgeAttachmentScalarWhereInput[]
   }
 
   export type KnowledgeDocumentUpdateManyWithoutCompanyNestedInput = {
@@ -260253,6 +261730,20 @@ export namespace Prisma {
     update?: KnowledgeChunkUpdateWithWhereUniqueWithoutCompanyInput | KnowledgeChunkUpdateWithWhereUniqueWithoutCompanyInput[]
     updateMany?: KnowledgeChunkUpdateManyWithWhereWithoutCompanyInput | KnowledgeChunkUpdateManyWithWhereWithoutCompanyInput[]
     deleteMany?: KnowledgeChunkScalarWhereInput | KnowledgeChunkScalarWhereInput[]
+  }
+
+  export type KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<KnowledgeAttachmentCreateWithoutCompanyInput, KnowledgeAttachmentUncheckedCreateWithoutCompanyInput> | KnowledgeAttachmentCreateWithoutCompanyInput[] | KnowledgeAttachmentUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: KnowledgeAttachmentCreateOrConnectWithoutCompanyInput | KnowledgeAttachmentCreateOrConnectWithoutCompanyInput[]
+    upsert?: KnowledgeAttachmentUpsertWithWhereUniqueWithoutCompanyInput | KnowledgeAttachmentUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: KnowledgeAttachmentCreateManyCompanyInputEnvelope
+    set?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+    disconnect?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+    delete?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+    connect?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+    update?: KnowledgeAttachmentUpdateWithWhereUniqueWithoutCompanyInput | KnowledgeAttachmentUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: KnowledgeAttachmentUpdateManyWithWhereWithoutCompanyInput | KnowledgeAttachmentUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: KnowledgeAttachmentScalarWhereInput | KnowledgeAttachmentScalarWhereInput[]
   }
 
   export type KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput = {
@@ -266900,6 +268391,13 @@ export namespace Prisma {
     connect?: KnowledgeChunkWhereUniqueInput | KnowledgeChunkWhereUniqueInput[]
   }
 
+  export type KnowledgeAttachmentCreateNestedManyWithoutDocumentInput = {
+    create?: XOR<KnowledgeAttachmentCreateWithoutDocumentInput, KnowledgeAttachmentUncheckedCreateWithoutDocumentInput> | KnowledgeAttachmentCreateWithoutDocumentInput[] | KnowledgeAttachmentUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: KnowledgeAttachmentCreateOrConnectWithoutDocumentInput | KnowledgeAttachmentCreateOrConnectWithoutDocumentInput[]
+    createMany?: KnowledgeAttachmentCreateManyDocumentInputEnvelope
+    connect?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+  }
+
   export type CompanyCreateNestedOneWithoutKnowledgeDocumentsInput = {
     create?: XOR<CompanyCreateWithoutKnowledgeDocumentsInput, CompanyUncheckedCreateWithoutKnowledgeDocumentsInput>
     connectOrCreate?: CompanyCreateOrConnectWithoutKnowledgeDocumentsInput
@@ -266918,6 +268416,13 @@ export namespace Prisma {
     connectOrCreate?: KnowledgeChunkCreateOrConnectWithoutDocumentInput | KnowledgeChunkCreateOrConnectWithoutDocumentInput[]
     createMany?: KnowledgeChunkCreateManyDocumentInputEnvelope
     connect?: KnowledgeChunkWhereUniqueInput | KnowledgeChunkWhereUniqueInput[]
+  }
+
+  export type KnowledgeAttachmentUncheckedCreateNestedManyWithoutDocumentInput = {
+    create?: XOR<KnowledgeAttachmentCreateWithoutDocumentInput, KnowledgeAttachmentUncheckedCreateWithoutDocumentInput> | KnowledgeAttachmentCreateWithoutDocumentInput[] | KnowledgeAttachmentUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: KnowledgeAttachmentCreateOrConnectWithoutDocumentInput | KnowledgeAttachmentCreateOrConnectWithoutDocumentInput[]
+    createMany?: KnowledgeAttachmentCreateManyDocumentInputEnvelope
+    connect?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
   }
 
   export type PolicyAcknowledgmentUncheckedCreateNestedManyWithoutDocumentInput = {
@@ -266939,6 +268444,20 @@ export namespace Prisma {
     update?: KnowledgeChunkUpdateWithWhereUniqueWithoutDocumentInput | KnowledgeChunkUpdateWithWhereUniqueWithoutDocumentInput[]
     updateMany?: KnowledgeChunkUpdateManyWithWhereWithoutDocumentInput | KnowledgeChunkUpdateManyWithWhereWithoutDocumentInput[]
     deleteMany?: KnowledgeChunkScalarWhereInput | KnowledgeChunkScalarWhereInput[]
+  }
+
+  export type KnowledgeAttachmentUpdateManyWithoutDocumentNestedInput = {
+    create?: XOR<KnowledgeAttachmentCreateWithoutDocumentInput, KnowledgeAttachmentUncheckedCreateWithoutDocumentInput> | KnowledgeAttachmentCreateWithoutDocumentInput[] | KnowledgeAttachmentUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: KnowledgeAttachmentCreateOrConnectWithoutDocumentInput | KnowledgeAttachmentCreateOrConnectWithoutDocumentInput[]
+    upsert?: KnowledgeAttachmentUpsertWithWhereUniqueWithoutDocumentInput | KnowledgeAttachmentUpsertWithWhereUniqueWithoutDocumentInput[]
+    createMany?: KnowledgeAttachmentCreateManyDocumentInputEnvelope
+    set?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+    disconnect?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+    delete?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+    connect?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+    update?: KnowledgeAttachmentUpdateWithWhereUniqueWithoutDocumentInput | KnowledgeAttachmentUpdateWithWhereUniqueWithoutDocumentInput[]
+    updateMany?: KnowledgeAttachmentUpdateManyWithWhereWithoutDocumentInput | KnowledgeAttachmentUpdateManyWithWhereWithoutDocumentInput[]
+    deleteMany?: KnowledgeAttachmentScalarWhereInput | KnowledgeAttachmentScalarWhereInput[]
   }
 
   export type CompanyUpdateOneRequiredWithoutKnowledgeDocumentsNestedInput = {
@@ -266975,6 +268494,20 @@ export namespace Prisma {
     update?: KnowledgeChunkUpdateWithWhereUniqueWithoutDocumentInput | KnowledgeChunkUpdateWithWhereUniqueWithoutDocumentInput[]
     updateMany?: KnowledgeChunkUpdateManyWithWhereWithoutDocumentInput | KnowledgeChunkUpdateManyWithWhereWithoutDocumentInput[]
     deleteMany?: KnowledgeChunkScalarWhereInput | KnowledgeChunkScalarWhereInput[]
+  }
+
+  export type KnowledgeAttachmentUncheckedUpdateManyWithoutDocumentNestedInput = {
+    create?: XOR<KnowledgeAttachmentCreateWithoutDocumentInput, KnowledgeAttachmentUncheckedCreateWithoutDocumentInput> | KnowledgeAttachmentCreateWithoutDocumentInput[] | KnowledgeAttachmentUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: KnowledgeAttachmentCreateOrConnectWithoutDocumentInput | KnowledgeAttachmentCreateOrConnectWithoutDocumentInput[]
+    upsert?: KnowledgeAttachmentUpsertWithWhereUniqueWithoutDocumentInput | KnowledgeAttachmentUpsertWithWhereUniqueWithoutDocumentInput[]
+    createMany?: KnowledgeAttachmentCreateManyDocumentInputEnvelope
+    set?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+    disconnect?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+    delete?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+    connect?: KnowledgeAttachmentWhereUniqueInput | KnowledgeAttachmentWhereUniqueInput[]
+    update?: KnowledgeAttachmentUpdateWithWhereUniqueWithoutDocumentInput | KnowledgeAttachmentUpdateWithWhereUniqueWithoutDocumentInput[]
+    updateMany?: KnowledgeAttachmentUpdateManyWithWhereWithoutDocumentInput | KnowledgeAttachmentUpdateManyWithWhereWithoutDocumentInput[]
+    deleteMany?: KnowledgeAttachmentScalarWhereInput | KnowledgeAttachmentScalarWhereInput[]
   }
 
   export type PolicyAcknowledgmentUncheckedUpdateManyWithoutDocumentNestedInput = {
@@ -267017,6 +268550,34 @@ export namespace Prisma {
     upsert?: KnowledgeDocumentUpsertWithoutChunksInput
     connect?: KnowledgeDocumentWhereUniqueInput
     update?: XOR<XOR<KnowledgeDocumentUpdateToOneWithWhereWithoutChunksInput, KnowledgeDocumentUpdateWithoutChunksInput>, KnowledgeDocumentUncheckedUpdateWithoutChunksInput>
+  }
+
+  export type CompanyCreateNestedOneWithoutKnowledgeAttachmentsInput = {
+    create?: XOR<CompanyCreateWithoutKnowledgeAttachmentsInput, CompanyUncheckedCreateWithoutKnowledgeAttachmentsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutKnowledgeAttachmentsInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type KnowledgeDocumentCreateNestedOneWithoutAttachmentsInput = {
+    create?: XOR<KnowledgeDocumentCreateWithoutAttachmentsInput, KnowledgeDocumentUncheckedCreateWithoutAttachmentsInput>
+    connectOrCreate?: KnowledgeDocumentCreateOrConnectWithoutAttachmentsInput
+    connect?: KnowledgeDocumentWhereUniqueInput
+  }
+
+  export type CompanyUpdateOneRequiredWithoutKnowledgeAttachmentsNestedInput = {
+    create?: XOR<CompanyCreateWithoutKnowledgeAttachmentsInput, CompanyUncheckedCreateWithoutKnowledgeAttachmentsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutKnowledgeAttachmentsInput
+    upsert?: CompanyUpsertWithoutKnowledgeAttachmentsInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutKnowledgeAttachmentsInput, CompanyUpdateWithoutKnowledgeAttachmentsInput>, CompanyUncheckedUpdateWithoutKnowledgeAttachmentsInput>
+  }
+
+  export type KnowledgeDocumentUpdateOneRequiredWithoutAttachmentsNestedInput = {
+    create?: XOR<KnowledgeDocumentCreateWithoutAttachmentsInput, KnowledgeDocumentUncheckedCreateWithoutAttachmentsInput>
+    connectOrCreate?: KnowledgeDocumentCreateOrConnectWithoutAttachmentsInput
+    upsert?: KnowledgeDocumentUpsertWithoutAttachmentsInput
+    connect?: KnowledgeDocumentWhereUniqueInput
+    update?: XOR<XOR<KnowledgeDocumentUpdateToOneWithWhereWithoutAttachmentsInput, KnowledgeDocumentUpdateWithoutAttachmentsInput>, KnowledgeDocumentUncheckedUpdateWithoutAttachmentsInput>
   }
 
   export type KnowledgeDocumentCreateNestedOneWithoutAcknowledgmentsInput = {
@@ -273654,6 +275215,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -273781,6 +275343,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -276035,6 +277598,38 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type KnowledgeAttachmentCreateWithoutCompanyInput = {
+    id?: string
+    fileName: string
+    mimeType: string
+    byteSize: number
+    storageKey: string
+    uploadedById?: string | null
+    createdAt?: Date | string
+    document: KnowledgeDocumentCreateNestedOneWithoutAttachmentsInput
+  }
+
+  export type KnowledgeAttachmentUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    knowledgeDocumentId: string
+    fileName: string
+    mimeType: string
+    byteSize: number
+    storageKey: string
+    uploadedById?: string | null
+    createdAt?: Date | string
+  }
+
+  export type KnowledgeAttachmentCreateOrConnectWithoutCompanyInput = {
+    where: KnowledgeAttachmentWhereUniqueInput
+    create: XOR<KnowledgeAttachmentCreateWithoutCompanyInput, KnowledgeAttachmentUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type KnowledgeAttachmentCreateManyCompanyInputEnvelope = {
+    data: KnowledgeAttachmentCreateManyCompanyInput | KnowledgeAttachmentCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
   export type KnowledgeDocumentCreateWithoutCompanyInput = {
     id?: string
     folder: string
@@ -276049,6 +277644,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     chunks?: KnowledgeChunkCreateNestedManyWithoutDocumentInput
+    attachments?: KnowledgeAttachmentCreateNestedManyWithoutDocumentInput
     acknowledgments?: PolicyAcknowledgmentCreateNestedManyWithoutDocumentInput
   }
 
@@ -276066,6 +277662,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     chunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutDocumentInput
+    attachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutDocumentInput
     acknowledgments?: PolicyAcknowledgmentUncheckedCreateNestedManyWithoutDocumentInput
   }
 
@@ -280421,6 +282018,37 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"KnowledgeChunk"> | Date | string
   }
 
+  export type KnowledgeAttachmentUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: KnowledgeAttachmentWhereUniqueInput
+    update: XOR<KnowledgeAttachmentUpdateWithoutCompanyInput, KnowledgeAttachmentUncheckedUpdateWithoutCompanyInput>
+    create: XOR<KnowledgeAttachmentCreateWithoutCompanyInput, KnowledgeAttachmentUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type KnowledgeAttachmentUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: KnowledgeAttachmentWhereUniqueInput
+    data: XOR<KnowledgeAttachmentUpdateWithoutCompanyInput, KnowledgeAttachmentUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type KnowledgeAttachmentUpdateManyWithWhereWithoutCompanyInput = {
+    where: KnowledgeAttachmentScalarWhereInput
+    data: XOR<KnowledgeAttachmentUpdateManyMutationInput, KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyInput>
+  }
+
+  export type KnowledgeAttachmentScalarWhereInput = {
+    AND?: KnowledgeAttachmentScalarWhereInput | KnowledgeAttachmentScalarWhereInput[]
+    OR?: KnowledgeAttachmentScalarWhereInput[]
+    NOT?: KnowledgeAttachmentScalarWhereInput | KnowledgeAttachmentScalarWhereInput[]
+    id?: StringFilter<"KnowledgeAttachment"> | string
+    knowledgeDocumentId?: StringFilter<"KnowledgeAttachment"> | string
+    companyId?: StringFilter<"KnowledgeAttachment"> | string
+    fileName?: StringFilter<"KnowledgeAttachment"> | string
+    mimeType?: StringFilter<"KnowledgeAttachment"> | string
+    byteSize?: IntFilter<"KnowledgeAttachment"> | number
+    storageKey?: StringFilter<"KnowledgeAttachment"> | string
+    uploadedById?: StringNullableFilter<"KnowledgeAttachment"> | string | null
+    createdAt?: DateTimeFilter<"KnowledgeAttachment"> | Date | string
+  }
+
   export type KnowledgeDocumentUpsertWithWhereUniqueWithoutCompanyInput = {
     where: KnowledgeDocumentWhereUniqueInput
     update: XOR<KnowledgeDocumentUpdateWithoutCompanyInput, KnowledgeDocumentUncheckedUpdateWithoutCompanyInput>
@@ -282732,6 +284360,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -282859,6 +284488,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -283002,6 +284632,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -283129,6 +284760,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -283256,6 +284888,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -283383,6 +285016,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -283526,6 +285160,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -283653,6 +285288,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -283780,6 +285416,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -283907,6 +285544,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -284050,6 +285688,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -284177,6 +285816,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -284303,6 +285943,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -284430,6 +286071,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -284573,6 +286215,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -284700,6 +286343,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -284827,6 +286471,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -284954,6 +286599,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -285391,6 +287037,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -285518,6 +287165,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -285661,6 +287309,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -285788,6 +287437,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -286492,6 +288142,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -286619,6 +288270,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -286943,6 +288595,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -287070,6 +288723,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -287295,6 +288949,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -287422,6 +289077,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -287581,6 +289237,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -287708,6 +289365,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -287921,6 +289579,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -288048,6 +289707,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -288257,6 +289917,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -288384,6 +290045,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -288569,6 +290231,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -288696,6 +290359,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -288839,6 +290503,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -288966,6 +290631,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -289197,6 +290863,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -289324,6 +290991,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -289483,6 +291151,7 @@ export namespace Prisma {
     costCenters?: CostCenterCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -289610,6 +291279,7 @@ export namespace Prisma {
     costCenters?: CostCenterUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -290174,6 +291844,7 @@ export namespace Prisma {
     costCenters?: CostCenterUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -290301,6 +291972,7 @@ export namespace Prisma {
     costCenters?: CostCenterUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -290592,6 +292264,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -290719,6 +292392,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -291151,6 +292825,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -291278,6 +292953,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -292568,6 +294244,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -292695,6 +294372,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -292929,6 +294607,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -293056,6 +294735,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -293415,6 +295095,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -293542,6 +295223,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -293660,6 +295342,7 @@ export namespace Prisma {
     fullNameAr?: string | null
     isActive?: boolean
     mfaEnabled?: boolean
+    emailVerificationRequired?: boolean
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -293677,6 +295360,7 @@ export namespace Prisma {
     fullNameAr?: string | null
     isActive?: boolean
     mfaEnabled?: boolean
+    emailVerificationRequired?: boolean
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -293763,6 +295447,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -293890,6 +295575,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -294020,6 +295706,7 @@ export namespace Prisma {
     fullNameAr?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    emailVerificationRequired?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -294037,6 +295724,7 @@ export namespace Prisma {
     fullNameAr?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    emailVerificationRequired?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -294107,6 +295795,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -294234,6 +295923,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -294416,6 +296106,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -294543,6 +296234,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -294662,6 +296354,7 @@ export namespace Prisma {
     fullNameAr?: string | null
     isActive?: boolean
     mfaEnabled?: boolean
+    emailVerificationRequired?: boolean
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -294679,6 +296372,7 @@ export namespace Prisma {
     fullNameAr?: string | null
     isActive?: boolean
     mfaEnabled?: boolean
+    emailVerificationRequired?: boolean
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -294712,6 +296406,7 @@ export namespace Prisma {
     fullNameAr?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    emailVerificationRequired?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -294729,6 +296424,7 @@ export namespace Prisma {
     fullNameAr?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    emailVerificationRequired?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -295196,6 +296892,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -295323,6 +297020,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -296646,6 +298344,7 @@ export namespace Prisma {
     fullNameAr?: string | null
     isActive?: boolean
     mfaEnabled?: boolean
+    emailVerificationRequired?: boolean
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -296663,6 +298362,7 @@ export namespace Prisma {
     fullNameAr?: string | null
     isActive?: boolean
     mfaEnabled?: boolean
+    emailVerificationRequired?: boolean
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -298745,6 +300445,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -298872,6 +300573,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -299669,6 +301371,7 @@ export namespace Prisma {
     fullNameAr?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    emailVerificationRequired?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -299686,6 +301389,7 @@ export namespace Prisma {
     fullNameAr?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    emailVerificationRequired?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -302363,6 +304067,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -302490,6 +304195,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -302922,6 +304628,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -303049,6 +304756,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -303471,6 +305179,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -303598,6 +305307,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -304030,6 +305740,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -304157,6 +305868,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -304579,6 +306291,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -304706,6 +306419,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -304785,6 +306499,7 @@ export namespace Prisma {
     fullNameAr?: string | null
     isActive?: boolean
     mfaEnabled?: boolean
+    emailVerificationRequired?: boolean
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -304802,6 +306517,7 @@ export namespace Prisma {
     fullNameAr?: string | null
     isActive?: boolean
     mfaEnabled?: boolean
+    emailVerificationRequired?: boolean
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -304888,6 +306604,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -305015,6 +306732,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -305100,6 +306818,7 @@ export namespace Prisma {
     fullNameAr?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    emailVerificationRequired?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -305117,6 +306836,7 @@ export namespace Prisma {
     fullNameAr?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    emailVerificationRequired?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -305332,6 +307052,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -305459,6 +307180,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -305666,6 +307388,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -305793,6 +307516,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -305920,6 +307644,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutCompanyInput
@@ -306047,6 +307772,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutCompanyInput
@@ -306225,6 +307951,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutCompanyNestedInput
@@ -306352,6 +308079,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutCompanyNestedInput
@@ -307180,6 +308908,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -307307,6 +309036,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -307774,6 +309504,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -307901,6 +309632,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -308487,6 +310219,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -308614,6 +310347,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -309094,6 +310828,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -309221,6 +310956,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -309690,6 +311426,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -309817,6 +311554,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -310302,6 +312040,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -310429,6 +312168,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -310898,6 +312638,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -311025,6 +312766,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -311510,6 +313252,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -311637,6 +313380,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -312059,6 +313803,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -312186,6 +313931,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -312329,6 +314075,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -312456,6 +314203,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -312584,6 +314332,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -312711,6 +314460,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -313143,6 +314893,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -313270,6 +315021,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -313691,6 +315443,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -313818,6 +315571,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -313961,6 +315715,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -314088,6 +315843,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -314328,6 +316084,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -314455,6 +316212,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -314646,6 +316404,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -314773,6 +316532,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -314900,6 +316660,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -315027,6 +316788,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -315500,6 +317262,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -315627,6 +317390,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -316095,6 +317859,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -316222,6 +317987,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -317025,6 +318791,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -317152,6 +318919,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -317993,6 +319761,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -318120,6 +319889,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -318582,6 +320352,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -318709,6 +320480,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -319247,6 +321019,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -319374,6 +321147,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -319548,6 +321322,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -319675,6 +321450,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -319870,6 +321646,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -319997,6 +321774,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -320172,6 +321950,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -320299,6 +322078,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -320481,6 +322261,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -320608,6 +322389,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -320796,6 +322578,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -320923,6 +322706,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -321050,6 +322834,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -321177,6 +322962,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -321320,6 +323106,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -321447,6 +323234,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -321575,6 +323363,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -321702,6 +323491,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -321891,6 +323681,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -322018,6 +323809,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -322161,6 +323953,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -322288,6 +324081,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -322594,6 +324388,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -322721,6 +324516,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -324386,6 +326182,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -324513,6 +326310,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -325013,6 +326811,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -325140,6 +326939,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -325594,6 +327394,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -325721,6 +327522,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -325899,6 +327701,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -326026,6 +327829,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -326194,6 +327998,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -326321,6 +328126,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -326510,6 +328316,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -326637,6 +328444,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -326780,6 +328588,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -326907,6 +328716,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -327096,6 +328906,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -327223,6 +329034,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -327366,6 +329178,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -327493,6 +329306,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -327997,6 +329811,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -328124,6 +329939,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -328595,6 +330411,38 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type KnowledgeAttachmentCreateWithoutDocumentInput = {
+    id?: string
+    fileName: string
+    mimeType: string
+    byteSize: number
+    storageKey: string
+    uploadedById?: string | null
+    createdAt?: Date | string
+    company: CompanyCreateNestedOneWithoutKnowledgeAttachmentsInput
+  }
+
+  export type KnowledgeAttachmentUncheckedCreateWithoutDocumentInput = {
+    id?: string
+    companyId: string
+    fileName: string
+    mimeType: string
+    byteSize: number
+    storageKey: string
+    uploadedById?: string | null
+    createdAt?: Date | string
+  }
+
+  export type KnowledgeAttachmentCreateOrConnectWithoutDocumentInput = {
+    where: KnowledgeAttachmentWhereUniqueInput
+    create: XOR<KnowledgeAttachmentCreateWithoutDocumentInput, KnowledgeAttachmentUncheckedCreateWithoutDocumentInput>
+  }
+
+  export type KnowledgeAttachmentCreateManyDocumentInputEnvelope = {
+    data: KnowledgeAttachmentCreateManyDocumentInput | KnowledgeAttachmentCreateManyDocumentInput[]
+    skipDuplicates?: boolean
+  }
+
   export type CompanyCreateWithoutKnowledgeDocumentsInput = {
     id?: string
     code: string
@@ -328657,6 +330505,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutCompanyInput
@@ -328784,6 +330633,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutCompanyInput
@@ -328892,6 +330742,22 @@ export namespace Prisma {
     data: XOR<KnowledgeChunkUpdateManyMutationInput, KnowledgeChunkUncheckedUpdateManyWithoutDocumentInput>
   }
 
+  export type KnowledgeAttachmentUpsertWithWhereUniqueWithoutDocumentInput = {
+    where: KnowledgeAttachmentWhereUniqueInput
+    update: XOR<KnowledgeAttachmentUpdateWithoutDocumentInput, KnowledgeAttachmentUncheckedUpdateWithoutDocumentInput>
+    create: XOR<KnowledgeAttachmentCreateWithoutDocumentInput, KnowledgeAttachmentUncheckedCreateWithoutDocumentInput>
+  }
+
+  export type KnowledgeAttachmentUpdateWithWhereUniqueWithoutDocumentInput = {
+    where: KnowledgeAttachmentWhereUniqueInput
+    data: XOR<KnowledgeAttachmentUpdateWithoutDocumentInput, KnowledgeAttachmentUncheckedUpdateWithoutDocumentInput>
+  }
+
+  export type KnowledgeAttachmentUpdateManyWithWhereWithoutDocumentInput = {
+    where: KnowledgeAttachmentScalarWhereInput
+    data: XOR<KnowledgeAttachmentUpdateManyMutationInput, KnowledgeAttachmentUncheckedUpdateManyWithoutDocumentInput>
+  }
+
   export type CompanyUpsertWithoutKnowledgeDocumentsInput = {
     update: XOR<CompanyUpdateWithoutKnowledgeDocumentsInput, CompanyUncheckedUpdateWithoutKnowledgeDocumentsInput>
     create: XOR<CompanyCreateWithoutKnowledgeDocumentsInput, CompanyUncheckedCreateWithoutKnowledgeDocumentsInput>
@@ -328965,6 +330831,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutCompanyNestedInput
@@ -329092,6 +330959,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutCompanyNestedInput
@@ -329244,6 +331112,7 @@ export namespace Prisma {
     costCenters?: CostCenterCreateNestedManyWithoutCompanyInput
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -329371,6 +331240,7 @@ export namespace Prisma {
     costCenters?: CostCenterUncheckedCreateNestedManyWithoutCompanyInput
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -329455,6 +331325,7 @@ export namespace Prisma {
     expiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    attachments?: KnowledgeAttachmentCreateNestedManyWithoutDocumentInput
     company: CompanyCreateNestedOneWithoutKnowledgeDocumentsInput
     acknowledgments?: PolicyAcknowledgmentCreateNestedManyWithoutDocumentInput
   }
@@ -329473,6 +331344,7 @@ export namespace Prisma {
     expiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    attachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutDocumentInput
     acknowledgments?: PolicyAcknowledgmentUncheckedCreateNestedManyWithoutDocumentInput
   }
 
@@ -329553,6 +331425,7 @@ export namespace Prisma {
     costCenters?: CostCenterUpdateManyWithoutCompanyNestedInput
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -329680,6 +331553,7 @@ export namespace Prisma {
     costCenters?: CostCenterUncheckedUpdateManyWithoutCompanyNestedInput
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -329770,6 +331644,7 @@ export namespace Prisma {
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attachments?: KnowledgeAttachmentUpdateManyWithoutDocumentNestedInput
     company?: CompanyUpdateOneRequiredWithoutKnowledgeDocumentsNestedInput
     acknowledgments?: PolicyAcknowledgmentUpdateManyWithoutDocumentNestedInput
   }
@@ -329788,6 +331663,623 @@ export namespace Prisma {
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutDocumentNestedInput
+    acknowledgments?: PolicyAcknowledgmentUncheckedUpdateManyWithoutDocumentNestedInput
+  }
+
+  export type CompanyCreateWithoutKnowledgeAttachmentsInput = {
+    id?: string
+    code: string
+    nameEn: string
+    nameAr: string
+    tradeNameEn?: string | null
+    tradeNameAr?: string | null
+    crNumber?: string | null
+    taxNumber?: string | null
+    nationalAddress?: string | null
+    email?: string | null
+    phone?: string | null
+    website?: string | null
+    logoUrl?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accessAssignmentLogs?: AccessAssignmentLogCreateNestedManyWithoutCompanyInput
+    aiConversations?: AiConversationCreateNestedManyWithoutCompanyInput
+    notifications?: AppNotificationCreateNestedManyWithoutCompanyInput
+    assets?: AssetCreateNestedManyWithoutCompanyInput
+    AttendancePunchEvent?: AttendancePunchEventCreateNestedManyWithoutCompanyInput
+    attendanceRecords?: AttendanceRecordCreateNestedManyWithoutCompanyInput
+    attendanceSessions?: AttendanceSessionCreateNestedManyWithoutCompanyInput
+    attendanceExceptions?: AttendanceExceptionCreateNestedManyWithoutCompanyInput
+    attendancePolicies?: AttendancePolicyCreateNestedManyWithoutCompanyInput
+    overtimePolicies?: OvertimePolicyCreateNestedManyWithoutCompanyInput
+    shiftSwapRequests?: ShiftSwapRequestCreateNestedManyWithoutCompanyInput
+    timesheets?: TimesheetCreateNestedManyWithoutCompanyInput
+    workforcePlans?: WorkforcePlanCreateNestedManyWithoutCompanyInput
+    attendanceDevices?: AttendanceDeviceCreateNestedManyWithoutCompanyInput
+    attendanceIntegrationLogs?: AttendanceIntegrationLogCreateNestedManyWithoutCompanyInput
+    auditEvents?: AuditEventCreateNestedManyWithoutCompanyInput
+    authorizedSignatories?: AuthorizedSignatoryCreateNestedManyWithoutCompanyInput
+    automationRules?: AutomationRuleCreateNestedManyWithoutCompanyInput
+    branches?: BranchCreateNestedManyWithoutCompanyInput
+    candidates?: CandidateCreateNestedManyWithoutCompanyInput
+    organization?: OrganizationCreateNestedOneWithoutCompaniesInput
+    brandAssets?: CompanyBrandAssetCreateNestedManyWithoutCompanyInput
+    memberships?: CompanyMembershipCreateNestedManyWithoutCompanyInput
+    complianceDocuments?: ComplianceDocumentCreateNestedManyWithoutCompanyInput
+    ComplianceExpiryAlert?: ComplianceExpiryAlertCreateNestedManyWithoutCompanyInput
+    complianceTasks?: ComplianceTaskCreateNestedManyWithoutCompanyInput
+    departments?: DepartmentCreateNestedManyWithoutCompanyInput
+    documentTemplates?: DocumentTemplateCreateNestedManyWithoutCompanyInput
+    employees?: EmployeeCreateNestedManyWithoutCompanyInput
+    employeeCases?: EmployeeCaseCreateNestedManyWithoutCompanyInput
+    employeeCompensationHistory?: EmployeeCompensationHistoryCreateNestedManyWithoutCompanyInput
+    employeeLifecycleEvents?: EmployeeLifecycleEventCreateNestedManyWithoutCompanyInput
+    employeeTransfers?: EmployeeTransferCreateNestedManyWithoutCompanyInput
+    hrDecisions?: HrDecisionCreateNestedManyWithoutCompanyInput
+    expenseClaims?: ExpenseClaimCreateNestedManyWithoutCompanyInput
+    finalSettlements?: FinalSettlementCreateNestedManyWithoutCompanyInput
+    generatedDocuments?: GeneratedDocumentCreateNestedManyWithoutCompanyInput
+    gosiConfigs?: GosiConfigCreateNestedManyWithoutCompanyInput
+    businessUnits?: BusinessUnitCreateNestedManyWithoutCompanyInput
+    teams?: TeamCreateNestedManyWithoutCompanyInput
+    jobGrades?: JobGradeCreateNestedManyWithoutCompanyInput
+    costCenters?: CostCenterCreateNestedManyWithoutCompanyInput
+    positions?: PositionCreateNestedManyWithoutCompanyInput
+    jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
+    knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
+    leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
+    leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
+    leaveRequests?: LeaveRequestCreateNestedManyWithoutCompanyInput
+    leaveTypes?: LeaveTypeCreateNestedManyWithoutCompanyInput
+    mediaAssets?: MediaAssetCreateNestedManyWithoutCompanyInput
+    offboardingCases?: OffboardingCaseCreateNestedManyWithoutCompanyInput
+    onboardingTasks?: OnboardingTaskCreateNestedManyWithoutCompanyInput
+    onboardingTemplates?: OnboardingTemplateCreateNestedManyWithoutCompanyInput
+    interviews?: InterviewCreateNestedManyWithoutCompanyInput
+    recruitmentOffers?: RecruitmentOfferCreateNestedManyWithoutCompanyInput
+    probationReviews?: ProbationReviewCreateNestedManyWithoutCompanyInput
+    confirmationRecords?: ConfirmationRecordCreateNestedManyWithoutCompanyInput
+    overtimeRequests?: OvertimeRequestCreateNestedManyWithoutCompanyInput
+    payrollPeriods?: PayrollPeriodCreateNestedManyWithoutCompanyInput
+    payrollRuns?: PayrollRunCreateNestedManyWithoutCompanyInput
+    performanceGoals?: PerformanceGoalCreateNestedManyWithoutCompanyInput
+    performanceCycles?: PerformanceCycleCreateNestedManyWithoutCompanyInput
+    performanceReviews?: PerformanceReviewCreateNestedManyWithoutCompanyInput
+    competencies?: CompetencyCreateNestedManyWithoutCompanyInput
+    employeeCompetencyAssessments?: EmployeeCompetencyAssessmentCreateNestedManyWithoutCompanyInput
+    calibrationSessions?: CalibrationSessionCreateNestedManyWithoutCompanyInput
+    performanceImprovementPlans?: PerformanceImprovementPlanCreateNestedManyWithoutCompanyInput
+    developmentPlans?: DevelopmentPlanCreateNestedManyWithoutCompanyInput
+    compensationRecommendations?: CompensationRecommendationCreateNestedManyWithoutCompanyInput
+    RequestNumberSequence?: RequestNumberSequenceCreateNestedManyWithoutCompanyInput
+    roles?: RoleCreateNestedManyWithoutCompanyInput
+    ServiceCategory?: ServiceCategoryCreateNestedManyWithoutCompanyInput
+    ServiceDefinition?: ServiceDefinitionCreateNestedManyWithoutCompanyInput
+    ServicePolicyVersion?: ServicePolicyVersionCreateNestedManyWithoutCompanyInput
+    ServiceRequest?: ServiceRequestCreateNestedManyWithoutCompanyInput
+    shiftAssignments?: ShiftAssignmentCreateNestedManyWithoutCompanyInput
+    shiftDefinitions?: ShiftDefinitionCreateNestedManyWithoutCompanyInput
+    supportTickets?: SupportTicketCreateNestedManyWithoutCompanyInput
+    trainingCourses?: TrainingCourseCreateNestedManyWithoutCompanyInput
+    trainingPrograms?: TrainingProgramCreateNestedManyWithoutCompanyInput
+    learningPaths?: LearningPathCreateNestedManyWithoutCompanyInput
+    trainingSessions?: TrainingSessionCreateNestedManyWithoutCompanyInput
+    trainingEnrollments?: TrainingEnrollmentCreateNestedManyWithoutCompanyInput
+    trainingCertificates?: TrainingCertificateCreateNestedManyWithoutCompanyInput
+    trainingBudgets?: TrainingBudgetCreateNestedManyWithoutCompanyInput
+    mandatoryTrainingAssignments?: MandatoryTrainingAssignmentCreateNestedManyWithoutCompanyInput
+    learningAssessments?: LearningAssessmentCreateNestedManyWithoutCompanyInput
+    engagementCampaigns?: EngagementCampaignCreateNestedManyWithoutCompanyInput
+    engagementSurveys?: EngagementSurveyCreateNestedManyWithoutCompanyInput
+    recognitionEvents?: RecognitionEventCreateNestedManyWithoutCompanyInput
+    rewardCatalogItems?: RewardCatalogItemCreateNestedManyWithoutCompanyInput
+    pointsLedgerEntries?: PointsLedgerEntryCreateNestedManyWithoutCompanyInput
+    rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutCompanyInput
+    engagementActionPlans?: EngagementActionPlanCreateNestedManyWithoutCompanyInput
+    milestoneRules?: MilestoneRuleCreateNestedManyWithoutCompanyInput
+    whatsappConversations?: WhatsappConversationCreateNestedManyWithoutCompanyInput
+    workflowDefinitions?: WorkflowDefinitionCreateNestedManyWithoutCompanyInput
+    workflowInstances?: WorkflowInstanceCreateNestedManyWithoutCompanyInput
+    salaryStructures?: SalaryStructureCreateNestedManyWithoutCompanyInput
+    employeeSalaryAssignments?: EmployeeSalaryAssignmentCreateNestedManyWithoutCompanyInput
+    employeeLoans?: EmployeeLoanCreateNestedManyWithoutCompanyInput
+    salaryRevisions?: SalaryRevisionCreateNestedManyWithoutCompanyInput
+    payrollAdjustments?: PayrollAdjustmentCreateNestedManyWithoutCompanyInput
+    benefitPlans?: BenefitPlanCreateNestedManyWithoutCompanyInput
+    employeeBenefits?: EmployeeBenefitCreateNestedManyWithoutCompanyInput
+    workflowDelegations?: WorkflowDelegationCreateNestedManyWithoutCompanyInput
+    analyticsSavedReports?: AnalyticsSavedReportCreateNestedManyWithoutCompanyInput
+    analyticsInsights?: AnalyticsInsightCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutKnowledgeAttachmentsInput = {
+    id?: string
+    organizationId?: string | null
+    code: string
+    nameEn: string
+    nameAr: string
+    tradeNameEn?: string | null
+    tradeNameAr?: string | null
+    crNumber?: string | null
+    taxNumber?: string | null
+    nationalAddress?: string | null
+    email?: string | null
+    phone?: string | null
+    website?: string | null
+    logoUrl?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accessAssignmentLogs?: AccessAssignmentLogUncheckedCreateNestedManyWithoutCompanyInput
+    aiConversations?: AiConversationUncheckedCreateNestedManyWithoutCompanyInput
+    notifications?: AppNotificationUncheckedCreateNestedManyWithoutCompanyInput
+    assets?: AssetUncheckedCreateNestedManyWithoutCompanyInput
+    AttendancePunchEvent?: AttendancePunchEventUncheckedCreateNestedManyWithoutCompanyInput
+    attendanceRecords?: AttendanceRecordUncheckedCreateNestedManyWithoutCompanyInput
+    attendanceSessions?: AttendanceSessionUncheckedCreateNestedManyWithoutCompanyInput
+    attendanceExceptions?: AttendanceExceptionUncheckedCreateNestedManyWithoutCompanyInput
+    attendancePolicies?: AttendancePolicyUncheckedCreateNestedManyWithoutCompanyInput
+    overtimePolicies?: OvertimePolicyUncheckedCreateNestedManyWithoutCompanyInput
+    shiftSwapRequests?: ShiftSwapRequestUncheckedCreateNestedManyWithoutCompanyInput
+    timesheets?: TimesheetUncheckedCreateNestedManyWithoutCompanyInput
+    workforcePlans?: WorkforcePlanUncheckedCreateNestedManyWithoutCompanyInput
+    attendanceDevices?: AttendanceDeviceUncheckedCreateNestedManyWithoutCompanyInput
+    attendanceIntegrationLogs?: AttendanceIntegrationLogUncheckedCreateNestedManyWithoutCompanyInput
+    auditEvents?: AuditEventUncheckedCreateNestedManyWithoutCompanyInput
+    authorizedSignatories?: AuthorizedSignatoryUncheckedCreateNestedManyWithoutCompanyInput
+    automationRules?: AutomationRuleUncheckedCreateNestedManyWithoutCompanyInput
+    branches?: BranchUncheckedCreateNestedManyWithoutCompanyInput
+    candidates?: CandidateUncheckedCreateNestedManyWithoutCompanyInput
+    brandAssets?: CompanyBrandAssetUncheckedCreateNestedManyWithoutCompanyInput
+    memberships?: CompanyMembershipUncheckedCreateNestedManyWithoutCompanyInput
+    complianceDocuments?: ComplianceDocumentUncheckedCreateNestedManyWithoutCompanyInput
+    ComplianceExpiryAlert?: ComplianceExpiryAlertUncheckedCreateNestedManyWithoutCompanyInput
+    complianceTasks?: ComplianceTaskUncheckedCreateNestedManyWithoutCompanyInput
+    departments?: DepartmentUncheckedCreateNestedManyWithoutCompanyInput
+    documentTemplates?: DocumentTemplateUncheckedCreateNestedManyWithoutCompanyInput
+    employees?: EmployeeUncheckedCreateNestedManyWithoutCompanyInput
+    employeeCases?: EmployeeCaseUncheckedCreateNestedManyWithoutCompanyInput
+    employeeCompensationHistory?: EmployeeCompensationHistoryUncheckedCreateNestedManyWithoutCompanyInput
+    employeeLifecycleEvents?: EmployeeLifecycleEventUncheckedCreateNestedManyWithoutCompanyInput
+    employeeTransfers?: EmployeeTransferUncheckedCreateNestedManyWithoutCompanyInput
+    hrDecisions?: HrDecisionUncheckedCreateNestedManyWithoutCompanyInput
+    expenseClaims?: ExpenseClaimUncheckedCreateNestedManyWithoutCompanyInput
+    finalSettlements?: FinalSettlementUncheckedCreateNestedManyWithoutCompanyInput
+    generatedDocuments?: GeneratedDocumentUncheckedCreateNestedManyWithoutCompanyInput
+    gosiConfigs?: GosiConfigUncheckedCreateNestedManyWithoutCompanyInput
+    businessUnits?: BusinessUnitUncheckedCreateNestedManyWithoutCompanyInput
+    teams?: TeamUncheckedCreateNestedManyWithoutCompanyInput
+    jobGrades?: JobGradeUncheckedCreateNestedManyWithoutCompanyInput
+    costCenters?: CostCenterUncheckedCreateNestedManyWithoutCompanyInput
+    positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
+    jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
+    leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
+    leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
+    leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutCompanyInput
+    leaveTypes?: LeaveTypeUncheckedCreateNestedManyWithoutCompanyInput
+    mediaAssets?: MediaAssetUncheckedCreateNestedManyWithoutCompanyInput
+    offboardingCases?: OffboardingCaseUncheckedCreateNestedManyWithoutCompanyInput
+    onboardingTasks?: OnboardingTaskUncheckedCreateNestedManyWithoutCompanyInput
+    onboardingTemplates?: OnboardingTemplateUncheckedCreateNestedManyWithoutCompanyInput
+    interviews?: InterviewUncheckedCreateNestedManyWithoutCompanyInput
+    recruitmentOffers?: RecruitmentOfferUncheckedCreateNestedManyWithoutCompanyInput
+    probationReviews?: ProbationReviewUncheckedCreateNestedManyWithoutCompanyInput
+    confirmationRecords?: ConfirmationRecordUncheckedCreateNestedManyWithoutCompanyInput
+    overtimeRequests?: OvertimeRequestUncheckedCreateNestedManyWithoutCompanyInput
+    payrollPeriods?: PayrollPeriodUncheckedCreateNestedManyWithoutCompanyInput
+    payrollRuns?: PayrollRunUncheckedCreateNestedManyWithoutCompanyInput
+    performanceGoals?: PerformanceGoalUncheckedCreateNestedManyWithoutCompanyInput
+    performanceCycles?: PerformanceCycleUncheckedCreateNestedManyWithoutCompanyInput
+    performanceReviews?: PerformanceReviewUncheckedCreateNestedManyWithoutCompanyInput
+    competencies?: CompetencyUncheckedCreateNestedManyWithoutCompanyInput
+    employeeCompetencyAssessments?: EmployeeCompetencyAssessmentUncheckedCreateNestedManyWithoutCompanyInput
+    calibrationSessions?: CalibrationSessionUncheckedCreateNestedManyWithoutCompanyInput
+    performanceImprovementPlans?: PerformanceImprovementPlanUncheckedCreateNestedManyWithoutCompanyInput
+    developmentPlans?: DevelopmentPlanUncheckedCreateNestedManyWithoutCompanyInput
+    compensationRecommendations?: CompensationRecommendationUncheckedCreateNestedManyWithoutCompanyInput
+    RequestNumberSequence?: RequestNumberSequenceUncheckedCreateNestedManyWithoutCompanyInput
+    roles?: RoleUncheckedCreateNestedManyWithoutCompanyInput
+    ServiceCategory?: ServiceCategoryUncheckedCreateNestedManyWithoutCompanyInput
+    ServiceDefinition?: ServiceDefinitionUncheckedCreateNestedManyWithoutCompanyInput
+    ServicePolicyVersion?: ServicePolicyVersionUncheckedCreateNestedManyWithoutCompanyInput
+    ServiceRequest?: ServiceRequestUncheckedCreateNestedManyWithoutCompanyInput
+    shiftAssignments?: ShiftAssignmentUncheckedCreateNestedManyWithoutCompanyInput
+    shiftDefinitions?: ShiftDefinitionUncheckedCreateNestedManyWithoutCompanyInput
+    supportTickets?: SupportTicketUncheckedCreateNestedManyWithoutCompanyInput
+    trainingCourses?: TrainingCourseUncheckedCreateNestedManyWithoutCompanyInput
+    trainingPrograms?: TrainingProgramUncheckedCreateNestedManyWithoutCompanyInput
+    learningPaths?: LearningPathUncheckedCreateNestedManyWithoutCompanyInput
+    trainingSessions?: TrainingSessionUncheckedCreateNestedManyWithoutCompanyInput
+    trainingEnrollments?: TrainingEnrollmentUncheckedCreateNestedManyWithoutCompanyInput
+    trainingCertificates?: TrainingCertificateUncheckedCreateNestedManyWithoutCompanyInput
+    trainingBudgets?: TrainingBudgetUncheckedCreateNestedManyWithoutCompanyInput
+    mandatoryTrainingAssignments?: MandatoryTrainingAssignmentUncheckedCreateNestedManyWithoutCompanyInput
+    learningAssessments?: LearningAssessmentUncheckedCreateNestedManyWithoutCompanyInput
+    engagementCampaigns?: EngagementCampaignUncheckedCreateNestedManyWithoutCompanyInput
+    engagementSurveys?: EngagementSurveyUncheckedCreateNestedManyWithoutCompanyInput
+    recognitionEvents?: RecognitionEventUncheckedCreateNestedManyWithoutCompanyInput
+    rewardCatalogItems?: RewardCatalogItemUncheckedCreateNestedManyWithoutCompanyInput
+    pointsLedgerEntries?: PointsLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
+    rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutCompanyInput
+    engagementActionPlans?: EngagementActionPlanUncheckedCreateNestedManyWithoutCompanyInput
+    milestoneRules?: MilestoneRuleUncheckedCreateNestedManyWithoutCompanyInput
+    whatsappConversations?: WhatsappConversationUncheckedCreateNestedManyWithoutCompanyInput
+    workflowDefinitions?: WorkflowDefinitionUncheckedCreateNestedManyWithoutCompanyInput
+    workflowInstances?: WorkflowInstanceUncheckedCreateNestedManyWithoutCompanyInput
+    salaryStructures?: SalaryStructureUncheckedCreateNestedManyWithoutCompanyInput
+    employeeSalaryAssignments?: EmployeeSalaryAssignmentUncheckedCreateNestedManyWithoutCompanyInput
+    employeeLoans?: EmployeeLoanUncheckedCreateNestedManyWithoutCompanyInput
+    salaryRevisions?: SalaryRevisionUncheckedCreateNestedManyWithoutCompanyInput
+    payrollAdjustments?: PayrollAdjustmentUncheckedCreateNestedManyWithoutCompanyInput
+    benefitPlans?: BenefitPlanUncheckedCreateNestedManyWithoutCompanyInput
+    employeeBenefits?: EmployeeBenefitUncheckedCreateNestedManyWithoutCompanyInput
+    workflowDelegations?: WorkflowDelegationUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsSavedReports?: AnalyticsSavedReportUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsInsights?: AnalyticsInsightUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutKnowledgeAttachmentsInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutKnowledgeAttachmentsInput, CompanyUncheckedCreateWithoutKnowledgeAttachmentsInput>
+  }
+
+  export type KnowledgeDocumentCreateWithoutAttachmentsInput = {
+    id?: string
+    folder: string
+    title: string
+    language?: string
+    contentText?: string | null
+    fileUrl?: string | null
+    confidentiality?: string
+    version?: number
+    effectiveFrom?: Date | string | null
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    chunks?: KnowledgeChunkCreateNestedManyWithoutDocumentInput
+    company: CompanyCreateNestedOneWithoutKnowledgeDocumentsInput
+    acknowledgments?: PolicyAcknowledgmentCreateNestedManyWithoutDocumentInput
+  }
+
+  export type KnowledgeDocumentUncheckedCreateWithoutAttachmentsInput = {
+    id?: string
+    companyId: string
+    folder: string
+    title: string
+    language?: string
+    contentText?: string | null
+    fileUrl?: string | null
+    confidentiality?: string
+    version?: number
+    effectiveFrom?: Date | string | null
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    chunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutDocumentInput
+    acknowledgments?: PolicyAcknowledgmentUncheckedCreateNestedManyWithoutDocumentInput
+  }
+
+  export type KnowledgeDocumentCreateOrConnectWithoutAttachmentsInput = {
+    where: KnowledgeDocumentWhereUniqueInput
+    create: XOR<KnowledgeDocumentCreateWithoutAttachmentsInput, KnowledgeDocumentUncheckedCreateWithoutAttachmentsInput>
+  }
+
+  export type CompanyUpsertWithoutKnowledgeAttachmentsInput = {
+    update: XOR<CompanyUpdateWithoutKnowledgeAttachmentsInput, CompanyUncheckedUpdateWithoutKnowledgeAttachmentsInput>
+    create: XOR<CompanyCreateWithoutKnowledgeAttachmentsInput, CompanyUncheckedCreateWithoutKnowledgeAttachmentsInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutKnowledgeAttachmentsInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutKnowledgeAttachmentsInput, CompanyUncheckedUpdateWithoutKnowledgeAttachmentsInput>
+  }
+
+  export type CompanyUpdateWithoutKnowledgeAttachmentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    nameEn?: StringFieldUpdateOperationsInput | string
+    nameAr?: StringFieldUpdateOperationsInput | string
+    tradeNameEn?: NullableStringFieldUpdateOperationsInput | string | null
+    tradeNameAr?: NullableStringFieldUpdateOperationsInput | string | null
+    crNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    taxNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    nationalAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accessAssignmentLogs?: AccessAssignmentLogUpdateManyWithoutCompanyNestedInput
+    aiConversations?: AiConversationUpdateManyWithoutCompanyNestedInput
+    notifications?: AppNotificationUpdateManyWithoutCompanyNestedInput
+    assets?: AssetUpdateManyWithoutCompanyNestedInput
+    AttendancePunchEvent?: AttendancePunchEventUpdateManyWithoutCompanyNestedInput
+    attendanceRecords?: AttendanceRecordUpdateManyWithoutCompanyNestedInput
+    attendanceSessions?: AttendanceSessionUpdateManyWithoutCompanyNestedInput
+    attendanceExceptions?: AttendanceExceptionUpdateManyWithoutCompanyNestedInput
+    attendancePolicies?: AttendancePolicyUpdateManyWithoutCompanyNestedInput
+    overtimePolicies?: OvertimePolicyUpdateManyWithoutCompanyNestedInput
+    shiftSwapRequests?: ShiftSwapRequestUpdateManyWithoutCompanyNestedInput
+    timesheets?: TimesheetUpdateManyWithoutCompanyNestedInput
+    workforcePlans?: WorkforcePlanUpdateManyWithoutCompanyNestedInput
+    attendanceDevices?: AttendanceDeviceUpdateManyWithoutCompanyNestedInput
+    attendanceIntegrationLogs?: AttendanceIntegrationLogUpdateManyWithoutCompanyNestedInput
+    auditEvents?: AuditEventUpdateManyWithoutCompanyNestedInput
+    authorizedSignatories?: AuthorizedSignatoryUpdateManyWithoutCompanyNestedInput
+    automationRules?: AutomationRuleUpdateManyWithoutCompanyNestedInput
+    branches?: BranchUpdateManyWithoutCompanyNestedInput
+    candidates?: CandidateUpdateManyWithoutCompanyNestedInput
+    organization?: OrganizationUpdateOneWithoutCompaniesNestedInput
+    brandAssets?: CompanyBrandAssetUpdateManyWithoutCompanyNestedInput
+    memberships?: CompanyMembershipUpdateManyWithoutCompanyNestedInput
+    complianceDocuments?: ComplianceDocumentUpdateManyWithoutCompanyNestedInput
+    ComplianceExpiryAlert?: ComplianceExpiryAlertUpdateManyWithoutCompanyNestedInput
+    complianceTasks?: ComplianceTaskUpdateManyWithoutCompanyNestedInput
+    departments?: DepartmentUpdateManyWithoutCompanyNestedInput
+    documentTemplates?: DocumentTemplateUpdateManyWithoutCompanyNestedInput
+    employees?: EmployeeUpdateManyWithoutCompanyNestedInput
+    employeeCases?: EmployeeCaseUpdateManyWithoutCompanyNestedInput
+    employeeCompensationHistory?: EmployeeCompensationHistoryUpdateManyWithoutCompanyNestedInput
+    employeeLifecycleEvents?: EmployeeLifecycleEventUpdateManyWithoutCompanyNestedInput
+    employeeTransfers?: EmployeeTransferUpdateManyWithoutCompanyNestedInput
+    hrDecisions?: HrDecisionUpdateManyWithoutCompanyNestedInput
+    expenseClaims?: ExpenseClaimUpdateManyWithoutCompanyNestedInput
+    finalSettlements?: FinalSettlementUpdateManyWithoutCompanyNestedInput
+    generatedDocuments?: GeneratedDocumentUpdateManyWithoutCompanyNestedInput
+    gosiConfigs?: GosiConfigUpdateManyWithoutCompanyNestedInput
+    businessUnits?: BusinessUnitUpdateManyWithoutCompanyNestedInput
+    teams?: TeamUpdateManyWithoutCompanyNestedInput
+    jobGrades?: JobGradeUpdateManyWithoutCompanyNestedInput
+    costCenters?: CostCenterUpdateManyWithoutCompanyNestedInput
+    positions?: PositionUpdateManyWithoutCompanyNestedInput
+    jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
+    knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
+    leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
+    leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
+    leaveRequests?: LeaveRequestUpdateManyWithoutCompanyNestedInput
+    leaveTypes?: LeaveTypeUpdateManyWithoutCompanyNestedInput
+    mediaAssets?: MediaAssetUpdateManyWithoutCompanyNestedInput
+    offboardingCases?: OffboardingCaseUpdateManyWithoutCompanyNestedInput
+    onboardingTasks?: OnboardingTaskUpdateManyWithoutCompanyNestedInput
+    onboardingTemplates?: OnboardingTemplateUpdateManyWithoutCompanyNestedInput
+    interviews?: InterviewUpdateManyWithoutCompanyNestedInput
+    recruitmentOffers?: RecruitmentOfferUpdateManyWithoutCompanyNestedInput
+    probationReviews?: ProbationReviewUpdateManyWithoutCompanyNestedInput
+    confirmationRecords?: ConfirmationRecordUpdateManyWithoutCompanyNestedInput
+    overtimeRequests?: OvertimeRequestUpdateManyWithoutCompanyNestedInput
+    payrollPeriods?: PayrollPeriodUpdateManyWithoutCompanyNestedInput
+    payrollRuns?: PayrollRunUpdateManyWithoutCompanyNestedInput
+    performanceGoals?: PerformanceGoalUpdateManyWithoutCompanyNestedInput
+    performanceCycles?: PerformanceCycleUpdateManyWithoutCompanyNestedInput
+    performanceReviews?: PerformanceReviewUpdateManyWithoutCompanyNestedInput
+    competencies?: CompetencyUpdateManyWithoutCompanyNestedInput
+    employeeCompetencyAssessments?: EmployeeCompetencyAssessmentUpdateManyWithoutCompanyNestedInput
+    calibrationSessions?: CalibrationSessionUpdateManyWithoutCompanyNestedInput
+    performanceImprovementPlans?: PerformanceImprovementPlanUpdateManyWithoutCompanyNestedInput
+    developmentPlans?: DevelopmentPlanUpdateManyWithoutCompanyNestedInput
+    compensationRecommendations?: CompensationRecommendationUpdateManyWithoutCompanyNestedInput
+    RequestNumberSequence?: RequestNumberSequenceUpdateManyWithoutCompanyNestedInput
+    roles?: RoleUpdateManyWithoutCompanyNestedInput
+    ServiceCategory?: ServiceCategoryUpdateManyWithoutCompanyNestedInput
+    ServiceDefinition?: ServiceDefinitionUpdateManyWithoutCompanyNestedInput
+    ServicePolicyVersion?: ServicePolicyVersionUpdateManyWithoutCompanyNestedInput
+    ServiceRequest?: ServiceRequestUpdateManyWithoutCompanyNestedInput
+    shiftAssignments?: ShiftAssignmentUpdateManyWithoutCompanyNestedInput
+    shiftDefinitions?: ShiftDefinitionUpdateManyWithoutCompanyNestedInput
+    supportTickets?: SupportTicketUpdateManyWithoutCompanyNestedInput
+    trainingCourses?: TrainingCourseUpdateManyWithoutCompanyNestedInput
+    trainingPrograms?: TrainingProgramUpdateManyWithoutCompanyNestedInput
+    learningPaths?: LearningPathUpdateManyWithoutCompanyNestedInput
+    trainingSessions?: TrainingSessionUpdateManyWithoutCompanyNestedInput
+    trainingEnrollments?: TrainingEnrollmentUpdateManyWithoutCompanyNestedInput
+    trainingCertificates?: TrainingCertificateUpdateManyWithoutCompanyNestedInput
+    trainingBudgets?: TrainingBudgetUpdateManyWithoutCompanyNestedInput
+    mandatoryTrainingAssignments?: MandatoryTrainingAssignmentUpdateManyWithoutCompanyNestedInput
+    learningAssessments?: LearningAssessmentUpdateManyWithoutCompanyNestedInput
+    engagementCampaigns?: EngagementCampaignUpdateManyWithoutCompanyNestedInput
+    engagementSurveys?: EngagementSurveyUpdateManyWithoutCompanyNestedInput
+    recognitionEvents?: RecognitionEventUpdateManyWithoutCompanyNestedInput
+    rewardCatalogItems?: RewardCatalogItemUpdateManyWithoutCompanyNestedInput
+    pointsLedgerEntries?: PointsLedgerEntryUpdateManyWithoutCompanyNestedInput
+    rewardRedemptions?: RewardRedemptionUpdateManyWithoutCompanyNestedInput
+    engagementActionPlans?: EngagementActionPlanUpdateManyWithoutCompanyNestedInput
+    milestoneRules?: MilestoneRuleUpdateManyWithoutCompanyNestedInput
+    whatsappConversations?: WhatsappConversationUpdateManyWithoutCompanyNestedInput
+    workflowDefinitions?: WorkflowDefinitionUpdateManyWithoutCompanyNestedInput
+    workflowInstances?: WorkflowInstanceUpdateManyWithoutCompanyNestedInput
+    salaryStructures?: SalaryStructureUpdateManyWithoutCompanyNestedInput
+    employeeSalaryAssignments?: EmployeeSalaryAssignmentUpdateManyWithoutCompanyNestedInput
+    employeeLoans?: EmployeeLoanUpdateManyWithoutCompanyNestedInput
+    salaryRevisions?: SalaryRevisionUpdateManyWithoutCompanyNestedInput
+    payrollAdjustments?: PayrollAdjustmentUpdateManyWithoutCompanyNestedInput
+    benefitPlans?: BenefitPlanUpdateManyWithoutCompanyNestedInput
+    employeeBenefits?: EmployeeBenefitUpdateManyWithoutCompanyNestedInput
+    workflowDelegations?: WorkflowDelegationUpdateManyWithoutCompanyNestedInput
+    analyticsSavedReports?: AnalyticsSavedReportUpdateManyWithoutCompanyNestedInput
+    analyticsInsights?: AnalyticsInsightUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutKnowledgeAttachmentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    code?: StringFieldUpdateOperationsInput | string
+    nameEn?: StringFieldUpdateOperationsInput | string
+    nameAr?: StringFieldUpdateOperationsInput | string
+    tradeNameEn?: NullableStringFieldUpdateOperationsInput | string | null
+    tradeNameAr?: NullableStringFieldUpdateOperationsInput | string | null
+    crNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    taxNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    nationalAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accessAssignmentLogs?: AccessAssignmentLogUncheckedUpdateManyWithoutCompanyNestedInput
+    aiConversations?: AiConversationUncheckedUpdateManyWithoutCompanyNestedInput
+    notifications?: AppNotificationUncheckedUpdateManyWithoutCompanyNestedInput
+    assets?: AssetUncheckedUpdateManyWithoutCompanyNestedInput
+    AttendancePunchEvent?: AttendancePunchEventUncheckedUpdateManyWithoutCompanyNestedInput
+    attendanceRecords?: AttendanceRecordUncheckedUpdateManyWithoutCompanyNestedInput
+    attendanceSessions?: AttendanceSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    attendanceExceptions?: AttendanceExceptionUncheckedUpdateManyWithoutCompanyNestedInput
+    attendancePolicies?: AttendancePolicyUncheckedUpdateManyWithoutCompanyNestedInput
+    overtimePolicies?: OvertimePolicyUncheckedUpdateManyWithoutCompanyNestedInput
+    shiftSwapRequests?: ShiftSwapRequestUncheckedUpdateManyWithoutCompanyNestedInput
+    timesheets?: TimesheetUncheckedUpdateManyWithoutCompanyNestedInput
+    workforcePlans?: WorkforcePlanUncheckedUpdateManyWithoutCompanyNestedInput
+    attendanceDevices?: AttendanceDeviceUncheckedUpdateManyWithoutCompanyNestedInput
+    attendanceIntegrationLogs?: AttendanceIntegrationLogUncheckedUpdateManyWithoutCompanyNestedInput
+    auditEvents?: AuditEventUncheckedUpdateManyWithoutCompanyNestedInput
+    authorizedSignatories?: AuthorizedSignatoryUncheckedUpdateManyWithoutCompanyNestedInput
+    automationRules?: AutomationRuleUncheckedUpdateManyWithoutCompanyNestedInput
+    branches?: BranchUncheckedUpdateManyWithoutCompanyNestedInput
+    candidates?: CandidateUncheckedUpdateManyWithoutCompanyNestedInput
+    brandAssets?: CompanyBrandAssetUncheckedUpdateManyWithoutCompanyNestedInput
+    memberships?: CompanyMembershipUncheckedUpdateManyWithoutCompanyNestedInput
+    complianceDocuments?: ComplianceDocumentUncheckedUpdateManyWithoutCompanyNestedInput
+    ComplianceExpiryAlert?: ComplianceExpiryAlertUncheckedUpdateManyWithoutCompanyNestedInput
+    complianceTasks?: ComplianceTaskUncheckedUpdateManyWithoutCompanyNestedInput
+    departments?: DepartmentUncheckedUpdateManyWithoutCompanyNestedInput
+    documentTemplates?: DocumentTemplateUncheckedUpdateManyWithoutCompanyNestedInput
+    employees?: EmployeeUncheckedUpdateManyWithoutCompanyNestedInput
+    employeeCases?: EmployeeCaseUncheckedUpdateManyWithoutCompanyNestedInput
+    employeeCompensationHistory?: EmployeeCompensationHistoryUncheckedUpdateManyWithoutCompanyNestedInput
+    employeeLifecycleEvents?: EmployeeLifecycleEventUncheckedUpdateManyWithoutCompanyNestedInput
+    employeeTransfers?: EmployeeTransferUncheckedUpdateManyWithoutCompanyNestedInput
+    hrDecisions?: HrDecisionUncheckedUpdateManyWithoutCompanyNestedInput
+    expenseClaims?: ExpenseClaimUncheckedUpdateManyWithoutCompanyNestedInput
+    finalSettlements?: FinalSettlementUncheckedUpdateManyWithoutCompanyNestedInput
+    generatedDocuments?: GeneratedDocumentUncheckedUpdateManyWithoutCompanyNestedInput
+    gosiConfigs?: GosiConfigUncheckedUpdateManyWithoutCompanyNestedInput
+    businessUnits?: BusinessUnitUncheckedUpdateManyWithoutCompanyNestedInput
+    teams?: TeamUncheckedUpdateManyWithoutCompanyNestedInput
+    jobGrades?: JobGradeUncheckedUpdateManyWithoutCompanyNestedInput
+    costCenters?: CostCenterUncheckedUpdateManyWithoutCompanyNestedInput
+    positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
+    jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
+    leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
+    leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
+    leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutCompanyNestedInput
+    leaveTypes?: LeaveTypeUncheckedUpdateManyWithoutCompanyNestedInput
+    mediaAssets?: MediaAssetUncheckedUpdateManyWithoutCompanyNestedInput
+    offboardingCases?: OffboardingCaseUncheckedUpdateManyWithoutCompanyNestedInput
+    onboardingTasks?: OnboardingTaskUncheckedUpdateManyWithoutCompanyNestedInput
+    onboardingTemplates?: OnboardingTemplateUncheckedUpdateManyWithoutCompanyNestedInput
+    interviews?: InterviewUncheckedUpdateManyWithoutCompanyNestedInput
+    recruitmentOffers?: RecruitmentOfferUncheckedUpdateManyWithoutCompanyNestedInput
+    probationReviews?: ProbationReviewUncheckedUpdateManyWithoutCompanyNestedInput
+    confirmationRecords?: ConfirmationRecordUncheckedUpdateManyWithoutCompanyNestedInput
+    overtimeRequests?: OvertimeRequestUncheckedUpdateManyWithoutCompanyNestedInput
+    payrollPeriods?: PayrollPeriodUncheckedUpdateManyWithoutCompanyNestedInput
+    payrollRuns?: PayrollRunUncheckedUpdateManyWithoutCompanyNestedInput
+    performanceGoals?: PerformanceGoalUncheckedUpdateManyWithoutCompanyNestedInput
+    performanceCycles?: PerformanceCycleUncheckedUpdateManyWithoutCompanyNestedInput
+    performanceReviews?: PerformanceReviewUncheckedUpdateManyWithoutCompanyNestedInput
+    competencies?: CompetencyUncheckedUpdateManyWithoutCompanyNestedInput
+    employeeCompetencyAssessments?: EmployeeCompetencyAssessmentUncheckedUpdateManyWithoutCompanyNestedInput
+    calibrationSessions?: CalibrationSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    performanceImprovementPlans?: PerformanceImprovementPlanUncheckedUpdateManyWithoutCompanyNestedInput
+    developmentPlans?: DevelopmentPlanUncheckedUpdateManyWithoutCompanyNestedInput
+    compensationRecommendations?: CompensationRecommendationUncheckedUpdateManyWithoutCompanyNestedInput
+    RequestNumberSequence?: RequestNumberSequenceUncheckedUpdateManyWithoutCompanyNestedInput
+    roles?: RoleUncheckedUpdateManyWithoutCompanyNestedInput
+    ServiceCategory?: ServiceCategoryUncheckedUpdateManyWithoutCompanyNestedInput
+    ServiceDefinition?: ServiceDefinitionUncheckedUpdateManyWithoutCompanyNestedInput
+    ServicePolicyVersion?: ServicePolicyVersionUncheckedUpdateManyWithoutCompanyNestedInput
+    ServiceRequest?: ServiceRequestUncheckedUpdateManyWithoutCompanyNestedInput
+    shiftAssignments?: ShiftAssignmentUncheckedUpdateManyWithoutCompanyNestedInput
+    shiftDefinitions?: ShiftDefinitionUncheckedUpdateManyWithoutCompanyNestedInput
+    supportTickets?: SupportTicketUncheckedUpdateManyWithoutCompanyNestedInput
+    trainingCourses?: TrainingCourseUncheckedUpdateManyWithoutCompanyNestedInput
+    trainingPrograms?: TrainingProgramUncheckedUpdateManyWithoutCompanyNestedInput
+    learningPaths?: LearningPathUncheckedUpdateManyWithoutCompanyNestedInput
+    trainingSessions?: TrainingSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    trainingEnrollments?: TrainingEnrollmentUncheckedUpdateManyWithoutCompanyNestedInput
+    trainingCertificates?: TrainingCertificateUncheckedUpdateManyWithoutCompanyNestedInput
+    trainingBudgets?: TrainingBudgetUncheckedUpdateManyWithoutCompanyNestedInput
+    mandatoryTrainingAssignments?: MandatoryTrainingAssignmentUncheckedUpdateManyWithoutCompanyNestedInput
+    learningAssessments?: LearningAssessmentUncheckedUpdateManyWithoutCompanyNestedInput
+    engagementCampaigns?: EngagementCampaignUncheckedUpdateManyWithoutCompanyNestedInput
+    engagementSurveys?: EngagementSurveyUncheckedUpdateManyWithoutCompanyNestedInput
+    recognitionEvents?: RecognitionEventUncheckedUpdateManyWithoutCompanyNestedInput
+    rewardCatalogItems?: RewardCatalogItemUncheckedUpdateManyWithoutCompanyNestedInput
+    pointsLedgerEntries?: PointsLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
+    rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutCompanyNestedInput
+    engagementActionPlans?: EngagementActionPlanUncheckedUpdateManyWithoutCompanyNestedInput
+    milestoneRules?: MilestoneRuleUncheckedUpdateManyWithoutCompanyNestedInput
+    whatsappConversations?: WhatsappConversationUncheckedUpdateManyWithoutCompanyNestedInput
+    workflowDefinitions?: WorkflowDefinitionUncheckedUpdateManyWithoutCompanyNestedInput
+    workflowInstances?: WorkflowInstanceUncheckedUpdateManyWithoutCompanyNestedInput
+    salaryStructures?: SalaryStructureUncheckedUpdateManyWithoutCompanyNestedInput
+    employeeSalaryAssignments?: EmployeeSalaryAssignmentUncheckedUpdateManyWithoutCompanyNestedInput
+    employeeLoans?: EmployeeLoanUncheckedUpdateManyWithoutCompanyNestedInput
+    salaryRevisions?: SalaryRevisionUncheckedUpdateManyWithoutCompanyNestedInput
+    payrollAdjustments?: PayrollAdjustmentUncheckedUpdateManyWithoutCompanyNestedInput
+    benefitPlans?: BenefitPlanUncheckedUpdateManyWithoutCompanyNestedInput
+    employeeBenefits?: EmployeeBenefitUncheckedUpdateManyWithoutCompanyNestedInput
+    workflowDelegations?: WorkflowDelegationUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsSavedReports?: AnalyticsSavedReportUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsInsights?: AnalyticsInsightUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type KnowledgeDocumentUpsertWithoutAttachmentsInput = {
+    update: XOR<KnowledgeDocumentUpdateWithoutAttachmentsInput, KnowledgeDocumentUncheckedUpdateWithoutAttachmentsInput>
+    create: XOR<KnowledgeDocumentCreateWithoutAttachmentsInput, KnowledgeDocumentUncheckedCreateWithoutAttachmentsInput>
+    where?: KnowledgeDocumentWhereInput
+  }
+
+  export type KnowledgeDocumentUpdateToOneWithWhereWithoutAttachmentsInput = {
+    where?: KnowledgeDocumentWhereInput
+    data: XOR<KnowledgeDocumentUpdateWithoutAttachmentsInput, KnowledgeDocumentUncheckedUpdateWithoutAttachmentsInput>
+  }
+
+  export type KnowledgeDocumentUpdateWithoutAttachmentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    folder?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    contentText?: NullableStringFieldUpdateOperationsInput | string | null
+    fileUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    confidentiality?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    effectiveFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chunks?: KnowledgeChunkUpdateManyWithoutDocumentNestedInput
+    company?: CompanyUpdateOneRequiredWithoutKnowledgeDocumentsNestedInput
+    acknowledgments?: PolicyAcknowledgmentUpdateManyWithoutDocumentNestedInput
+  }
+
+  export type KnowledgeDocumentUncheckedUpdateWithoutAttachmentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    folder?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    contentText?: NullableStringFieldUpdateOperationsInput | string | null
+    fileUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    confidentiality?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    effectiveFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chunks?: KnowledgeChunkUncheckedUpdateManyWithoutDocumentNestedInput
     acknowledgments?: PolicyAcknowledgmentUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
@@ -329805,6 +332297,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     chunks?: KnowledgeChunkCreateNestedManyWithoutDocumentInput
+    attachments?: KnowledgeAttachmentCreateNestedManyWithoutDocumentInput
     company: CompanyCreateNestedOneWithoutKnowledgeDocumentsInput
   }
 
@@ -329823,6 +332316,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     chunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutDocumentInput
+    attachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutDocumentInput
   }
 
   export type KnowledgeDocumentCreateOrConnectWithoutAcknowledgmentsInput = {
@@ -329855,6 +332349,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chunks?: KnowledgeChunkUpdateManyWithoutDocumentNestedInput
+    attachments?: KnowledgeAttachmentUpdateManyWithoutDocumentNestedInput
     company?: CompanyUpdateOneRequiredWithoutKnowledgeDocumentsNestedInput
   }
 
@@ -329873,6 +332368,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chunks?: KnowledgeChunkUncheckedUpdateManyWithoutDocumentNestedInput
+    attachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
   export type CompanyCreateWithoutWorkflowDefinitionsInput = {
@@ -329937,6 +332433,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -330064,6 +332561,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -330247,6 +332745,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -330374,6 +332873,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -330545,6 +333045,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -330672,6 +333173,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -330873,6 +333375,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -331000,6 +333503,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -331469,6 +333973,7 @@ export namespace Prisma {
     costCenters?: CostCenterCreateNestedManyWithoutCompanyInput
     positions?: PositionCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -331596,6 +334101,7 @@ export namespace Prisma {
     costCenters?: CostCenterUncheckedCreateNestedManyWithoutCompanyInput
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -331869,6 +334375,7 @@ export namespace Prisma {
     costCenters?: CostCenterUpdateManyWithoutCompanyNestedInput
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -331996,6 +334503,7 @@ export namespace Prisma {
     costCenters?: CostCenterUncheckedUpdateManyWithoutCompanyNestedInput
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -332831,6 +335339,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -332958,6 +335467,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -333205,6 +335715,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -333332,6 +335843,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -334752,6 +337264,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -334879,6 +337392,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -335321,6 +337835,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -335448,6 +337963,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -335948,6 +338464,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -336075,6 +338592,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -336479,6 +338997,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -336606,6 +339125,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -336733,6 +339253,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -336860,6 +339381,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -337033,6 +339555,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -337160,6 +339683,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -337385,6 +339909,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -337512,6 +340037,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -337944,6 +340470,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -338071,6 +340598,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -338493,6 +341021,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -338620,6 +341149,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -339052,6 +341582,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -339179,6 +341710,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -339601,6 +342133,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -339728,6 +342261,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -340160,6 +342694,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -340287,6 +342822,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -340709,6 +343245,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -340836,6 +343373,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -341268,6 +343806,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -341395,6 +343934,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -341816,6 +344356,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -341943,6 +344484,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -342110,6 +344652,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -342237,6 +344780,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -343021,6 +345565,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -343148,6 +345693,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -343573,6 +346119,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -343700,6 +346247,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -344972,6 +347520,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -345099,6 +347648,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -345266,6 +347816,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -345393,6 +347944,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -345776,6 +348328,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -345903,6 +348456,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -346205,6 +348759,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -346332,6 +348887,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -346576,6 +349132,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -346703,6 +349260,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -347295,6 +349853,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -347422,6 +349981,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -348703,6 +351263,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -348830,6 +351391,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -349114,6 +351676,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -349241,6 +351804,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -349755,6 +352319,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -349882,6 +352447,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -350393,6 +352959,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -350520,6 +353087,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -351027,6 +353595,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -351154,6 +353723,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -351376,6 +353946,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -351503,6 +354074,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -351715,6 +354287,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -351842,6 +354415,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -352011,6 +354585,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -352138,6 +354713,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -352361,6 +354937,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -352488,6 +355065,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -352689,6 +355267,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -352816,6 +355395,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -352959,6 +355539,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -353086,6 +355667,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -353358,6 +355940,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -353485,6 +356068,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -354655,6 +357239,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -354782,6 +357367,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -355503,6 +358089,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -355630,6 +358217,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -356347,6 +358935,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -356474,6 +359063,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -356906,6 +359496,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -357033,6 +359624,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -357455,6 +360047,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -357582,6 +360175,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -357759,6 +360353,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -357886,6 +360481,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -358029,6 +360625,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -358156,6 +360753,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -358623,6 +361221,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -358750,6 +361349,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -359213,6 +361813,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -359340,6 +361941,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -359483,6 +362085,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -359610,6 +362213,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -359737,6 +362341,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -359864,6 +362469,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -360007,6 +362613,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -360134,6 +362741,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -360329,6 +362937,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -360456,6 +363065,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -360688,6 +363298,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -360815,6 +363426,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -361342,6 +363954,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -361469,6 +364082,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -362115,6 +364729,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -362242,6 +364857,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -362964,6 +365580,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -363091,6 +365708,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -363396,6 +366014,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -363523,6 +366142,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -363698,6 +366318,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -363825,6 +366446,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -364418,6 +367040,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -364545,6 +367168,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -365788,6 +368412,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -365915,6 +368540,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -366160,6 +368786,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -366287,6 +368914,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -366737,6 +369365,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -366864,6 +369493,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -367335,6 +369965,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -367462,6 +370093,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -367929,6 +370561,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -368056,6 +370689,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -368278,6 +370912,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -368405,6 +371040,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -368787,6 +371423,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -368914,6 +371551,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -369376,6 +372014,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -369503,6 +372142,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -370043,6 +372683,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -370170,6 +372811,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -370634,6 +373276,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -370761,6 +373404,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -371290,6 +373934,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -371417,6 +374062,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -371906,6 +374552,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -372033,6 +374680,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -372517,6 +375165,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -372644,6 +375293,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -373076,6 +375726,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -373203,6 +375854,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -373625,6 +376277,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -373752,6 +376405,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -374184,6 +376838,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -374311,6 +376966,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -374733,6 +377389,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -374860,6 +377517,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -375386,6 +378044,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -375513,6 +378172,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -376412,6 +379072,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -376539,6 +379200,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -376682,6 +379344,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -376809,6 +379472,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -376935,6 +379599,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -377062,6 +379727,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -377141,6 +379807,7 @@ export namespace Prisma {
     fullNameAr?: string | null
     isActive?: boolean
     mfaEnabled?: boolean
+    emailVerificationRequired?: boolean
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -377158,6 +379825,7 @@ export namespace Prisma {
     fullNameAr?: string | null
     isActive?: boolean
     mfaEnabled?: boolean
+    emailVerificationRequired?: boolean
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -377270,6 +379938,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -377397,6 +380066,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -377482,6 +380152,7 @@ export namespace Prisma {
     fullNameAr?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    emailVerificationRequired?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -377499,6 +380170,7 @@ export namespace Prisma {
     fullNameAr?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    emailVerificationRequired?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -377646,6 +380318,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -377773,6 +380446,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -377944,6 +380618,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -378071,6 +380746,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -378282,6 +380958,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -378409,6 +381086,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -378552,6 +381230,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -378679,6 +381358,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -378806,6 +381486,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -378933,6 +381614,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -379124,6 +381806,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -379251,6 +381934,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -379478,6 +382162,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutCompanyInput
@@ -379605,6 +382290,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutCompanyInput
@@ -380072,6 +382758,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutCompanyNestedInput
@@ -380199,6 +382886,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutCompanyNestedInput
@@ -380661,6 +383349,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -380788,6 +383477,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -381220,6 +383910,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -381347,6 +384038,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -381816,6 +384508,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -381943,6 +384636,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -382428,6 +385122,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -382555,6 +385250,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -382977,6 +385673,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -383104,6 +385801,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -383282,6 +385980,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -383409,6 +386108,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -383578,6 +386278,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -383705,6 +386406,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -383848,6 +386550,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -383975,6 +386678,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -384102,6 +386806,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -384229,6 +386934,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -384424,6 +387130,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -384551,6 +387258,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -384723,6 +387431,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -384850,6 +387559,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -385152,6 +387862,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -385279,6 +387990,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -385538,6 +388250,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -385665,6 +388378,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -385966,6 +388680,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -386093,6 +388808,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -386289,6 +389005,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -386416,6 +389133,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -387151,6 +389869,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -387278,6 +389997,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -389337,6 +392057,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -389464,6 +392185,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -389753,6 +392475,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -389880,6 +392603,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -390170,6 +392894,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -390297,6 +393022,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -390770,6 +393496,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -390897,6 +393624,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -391366,6 +394094,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -391493,6 +394222,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -391966,6 +394696,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -392093,6 +394824,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -392562,6 +395294,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -392689,6 +395422,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -393162,6 +395896,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -393289,6 +396024,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -393758,6 +396494,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -393885,6 +396622,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -394062,6 +396800,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -394189,6 +396928,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -394332,6 +397072,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -394459,6 +397200,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -394928,6 +397670,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -395055,6 +397798,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -395520,6 +398264,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -395647,6 +398392,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -396111,6 +398857,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -396238,6 +398985,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -396783,6 +399531,7 @@ export namespace Prisma {
     positions?: PositionCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyCreateNestedManyWithoutCompanyInput
@@ -396910,6 +399659,7 @@ export namespace Prisma {
     positions?: PositionUncheckedCreateNestedManyWithoutCompanyInput
     jobOpenings?: JobOpeningUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeChunks?: KnowledgeChunkUncheckedCreateNestedManyWithoutCompanyInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedCreateNestedManyWithoutCompanyInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedCreateNestedManyWithoutCompanyInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedCreateNestedManyWithoutCompanyInput
     leavePolicies?: LeavePolicyUncheckedCreateNestedManyWithoutCompanyInput
@@ -397053,6 +399803,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -397180,6 +399931,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -397325,6 +400077,7 @@ export namespace Prisma {
     positions?: PositionUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUpdateManyWithoutCompanyNestedInput
@@ -397452,6 +400205,7 @@ export namespace Prisma {
     positions?: PositionUncheckedUpdateManyWithoutCompanyNestedInput
     jobOpenings?: JobOpeningUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeChunks?: KnowledgeChunkUncheckedUpdateManyWithoutCompanyNestedInput
+    knowledgeAttachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyNestedInput
     knowledgeDocuments?: KnowledgeDocumentUncheckedUpdateManyWithoutCompanyNestedInput
     leaveLedgerEntries?: LeaveLedgerEntryUncheckedUpdateManyWithoutCompanyNestedInput
     leavePolicies?: LeavePolicyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -398279,6 +401033,17 @@ export namespace Prisma {
     knowledgeDocumentId: string
     chunkIndex: number
     content: string
+    createdAt?: Date | string
+  }
+
+  export type KnowledgeAttachmentCreateManyCompanyInput = {
+    id?: string
+    knowledgeDocumentId: string
+    fileName: string
+    mimeType: string
+    byteSize: number
+    storageKey: string
+    uploadedById?: string | null
     createdAt?: Date | string
   }
 
@@ -401674,6 +404439,39 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type KnowledgeAttachmentUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    storageKey?: StringFieldUpdateOperationsInput | string
+    uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    document?: KnowledgeDocumentUpdateOneRequiredWithoutAttachmentsNestedInput
+  }
+
+  export type KnowledgeAttachmentUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    knowledgeDocumentId?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    storageKey?: StringFieldUpdateOperationsInput | string
+    uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KnowledgeAttachmentUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    knowledgeDocumentId?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    storageKey?: StringFieldUpdateOperationsInput | string
+    uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type KnowledgeDocumentUpdateWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
     folder?: StringFieldUpdateOperationsInput | string
@@ -401688,6 +404486,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chunks?: KnowledgeChunkUpdateManyWithoutDocumentNestedInput
+    attachments?: KnowledgeAttachmentUpdateManyWithoutDocumentNestedInput
     acknowledgments?: PolicyAcknowledgmentUpdateManyWithoutDocumentNestedInput
   }
 
@@ -401705,6 +404504,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chunks?: KnowledgeChunkUncheckedUpdateManyWithoutDocumentNestedInput
+    attachments?: KnowledgeAttachmentUncheckedUpdateManyWithoutDocumentNestedInput
     acknowledgments?: PolicyAcknowledgmentUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
@@ -412321,6 +415121,17 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type KnowledgeAttachmentCreateManyDocumentInput = {
+    id?: string
+    companyId: string
+    fileName: string
+    mimeType: string
+    byteSize: number
+    storageKey: string
+    uploadedById?: string | null
+    createdAt?: Date | string
+  }
+
   export type PolicyAcknowledgmentCreateManyDocumentInput = {
     id?: string
     userId: string
@@ -412348,6 +415159,39 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     chunkIndex?: IntFieldUpdateOperationsInput | number
     content?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KnowledgeAttachmentUpdateWithoutDocumentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    storageKey?: StringFieldUpdateOperationsInput | string
+    uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutKnowledgeAttachmentsNestedInput
+  }
+
+  export type KnowledgeAttachmentUncheckedUpdateWithoutDocumentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    storageKey?: StringFieldUpdateOperationsInput | string
+    uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KnowledgeAttachmentUncheckedUpdateManyWithoutDocumentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    storageKey?: StringFieldUpdateOperationsInput | string
+    uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -417190,6 +420034,10 @@ export namespace Prisma {
      * @deprecated Use KnowledgeChunkDefaultArgs instead
      */
     export type KnowledgeChunkArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = KnowledgeChunkDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use KnowledgeAttachmentDefaultArgs instead
+     */
+    export type KnowledgeAttachmentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = KnowledgeAttachmentDefaultArgs<ExtArgs>
     /**
      * @deprecated Use PolicyAcknowledgmentDefaultArgs instead
      */

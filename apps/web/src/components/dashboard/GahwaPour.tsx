@@ -72,9 +72,9 @@ export function GahwaPour({
   const stroke =
     variant === "night" ? `url(#${strokeNightId})` : `url(#${strokeId})`;
   const fillSoft =
-    variant === "night" ? "rgba(245,237,217,0.14)" : "rgba(198,161,91,0.1)";
-  const liquid = variant === "night" ? "#d8bd86" : "#c6a15b";
-  const finial = variant === "night" ? "#f5edd9" : "#c6a15b";
+    variant === "night" ? "rgb(var(--gold-tint-rgb) / 0.14)" : "rgb(var(--gold-rgb) / 0.1)";
+  const liquid = variant === "night" ? "var(--gold-300)" : "var(--gold-400)";
+  const finial = variant === "night" ? "var(--gold-100)" : "var(--gold-400)";
 
   return (
     <div
@@ -109,9 +109,9 @@ export function GahwaPour({
             y2="190"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stopColor="#e8dcc2" />
-            <stop offset="0.42" stopColor="#c6a15b" />
-            <stop offset="1" stopColor="#9a7b4f" />
+            <stop stopColor="var(--gold-200)" />
+            <stop offset="0.42" stopColor="var(--gold-400)" />
+            <stop offset="1" stopColor="var(--gold-600)" />
           </linearGradient>
           <linearGradient
             id={strokeNightId}
@@ -121,13 +121,13 @@ export function GahwaPour({
             y2="190"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stopColor="#fbf7ef" />
-            <stop offset="0.5" stopColor="#d8bd86" />
-            <stop offset="1" stopColor="#c6a15b" />
+            <stop stopColor="var(--gold-50)" />
+            <stop offset="0.5" stopColor="var(--gold-300)" />
+            <stop offset="1" stopColor="var(--gold-400)" />
           </linearGradient>
           <linearGradient id={liquidId} x1="0" y1="0" x2="0" y2="1">
-            <stop stopColor="#e8dcc2" stopOpacity="0.95" />
-            <stop offset="1" stopColor="#b8924a" stopOpacity="0.9" />
+            <stop stopColor="var(--gold-200)" stopOpacity="0.95" />
+            <stop offset="1" stopColor="var(--gold-500)" stopOpacity="0.9" />
           </linearGradient>
           <clipPath id={cup1ClipId}>
             <path d="M48 146h36c0 12-6 22-18 22s-18-10-18-22z" />

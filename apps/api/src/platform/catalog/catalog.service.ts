@@ -5,7 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { createHash, randomBytes, randomUUID } from 'crypto';
-import { existsSync, mkdirSync, writeFileSync } from 'fs';
+import { existsSync, mkdirSync, unlinkSync, writeFileSync } from 'fs';
 import { basename, join } from 'path';
 import { AuditAction, Prisma } from '../../generated/prisma';
 import { PrismaService } from '../../prisma/prisma.service';
@@ -15,6 +15,37 @@ import { NotificationsService } from '../../common/notifications.service';
 import { MailService } from '../../common/mail.service';
 import { resolveEmployeeForUser } from '../../common/employee-link';
 import { WorkflowRuntimeService } from '../workflows/workflow-runtime.service';
+
+const KNOWLEDGE_ATTACHMENT_MAX_BYTES = 15 * 1024 * 1024;
+const KNOWLEDGE_ATTACHMENT_MAX_PER_DOC = 20;
+const KNOWLEDGE_ATTACHMENT_SELECT = {
+  select: {
+    id: true,
+    fileName: true,
+    mimeType: true,
+    byteSize: true,
+    createdAt: true,
+  },
+  orderBy: { createdAt: 'asc' as const },
+};
+const KNOWLEDGE_ATTACHMENT_TYPES: Record<string, { mime: string; sig: string }> = {
+  pdf: { mime: 'application/pdf', sig: 'pdf' },
+  doc: { mime: 'application/msword', sig: 'ole' },
+  docx: { mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', sig: 'zip' },
+  xls: { mime: 'application/vnd.ms-excel', sig: 'ole' },
+  xlsx: { mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', sig: 'zip' },
+  ppt: { mime: 'application/vnd.ms-powerpoint', sig: 'ole' },
+  pptx: { mime: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', sig: 'zip' },
+  odt: { mime: 'application/vnd.oasis.opendocument.text', sig: 'zip' },
+  ods: { mime: 'application/vnd.oasis.opendocument.spreadsheet', sig: 'zip' },
+  rtf: { mime: 'application/rtf', sig: 'rtf' },
+  txt: { mime: 'text/plain; charset=utf-8', sig: 'text' },
+  csv: { mime: 'text/csv; charset=utf-8', sig: 'text' },
+  png: { mime: 'image/png', sig: 'png' },
+  jpg: { mime: 'image/jpeg', sig: 'jpg' },
+  jpeg: { mime: 'image/jpeg', sig: 'jpg' },
+  webp: { mime: 'image/webp', sig: 'webp' },
+};
 
 @Injectable()
 export class CatalogService {
@@ -1768,7 +1799,156 @@ export class CatalogService {
     return this.prisma.knowledgeDocument.findMany({
       where: { companyId: requireCompanyId(user) },
       orderBy: { updatedAt: 'desc' },
+      include: { attachments: KNOWLEDGE_ATTACHMENT_SELECT },
     });
+  }
+
+  // ——— Knowledge / policy attachments (Word, Excel, PowerPoint, PDF, images, text…) ———
+
+  private knowledgeAttachmentsDir(companyId: string) {
+    return join(this.knowledgeStorageDir(), 'attachments', companyId);
+  }
+
+  /** Validate type by extension + file signature. Returns the canonical mime type. */
+  private detectKnowledgeAttachment(buf: Buffer, originalName: string) {
+    const name = String(originalName || '').toLowerCase();
+    const ext = name.includes('.') ? name.split('.').pop()! : '';
+    const spec = KNOWLEDGE_ATTACHMENT_TYPES[ext];
+    if (!spec) {
+      throw new BadRequestException(
+        'File type not allowed. Use PDF, Word, Excel, PowerPoint, CSV/TXT, or an image (PNG/JPG/WebP).',
+      );
+    }
+    const startsWith = (...bytes: number[]) =>
+      buf.length >= bytes.length && bytes.every((b, i) => buf[i] === b);
+    let ok = true;
+    switch (spec.sig) {
+      case 'pdf':
+        ok = startsWith(0x25, 0x50, 0x44, 0x46);
+        break;
+      case 'zip':
+        ok = startsWith(0x50, 0x4b);
+        break;
+      case 'ole':
+        ok = startsWith(0xd0, 0xcf, 0x11, 0xe0);
+        break;
+      case 'png':
+        ok = startsWith(0x89, 0x50, 0x4e, 0x47);
+        break;
+      case 'jpg':
+        ok = startsWith(0xff, 0xd8, 0xff);
+        break;
+      case 'webp':
+        ok = buf.length >= 12 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP';
+        break;
+      case 'text':
+        ok = !buf.subarray(0, 4096).includes(0x00);
+        break;
+      case 'rtf':
+        ok = buf.toString('ascii', 0, 5) === '{\\rtf';
+        break;
+    }
+    if (!ok) throw new BadRequestException(`"${originalName}" does not look like a valid .${ext} file`);
+    return { ext, mimeType: spec.mime };
+  }
+
+  async addKnowledgeAttachments(
+    user: AuthUser,
+    id: string,
+    files: Express.Multer.File[] | undefined,
+  ) {
+    assertPermission(user, 'knowledge.write');
+    const companyId = requireCompanyId(user);
+    const doc = await this.prisma.knowledgeDocument.findFirst({
+      where: { id, companyId },
+      select: { id: true },
+    });
+    if (!doc) throw new NotFoundException('Document not found');
+    const list = (files ?? []).filter((f) => f?.buffer?.length);
+    if (!list.length) throw new BadRequestException('Select at least one file to attach');
+
+    const existing = await this.prisma.knowledgeAttachment.count({
+      where: { knowledgeDocumentId: id, companyId },
+    });
+    if (existing + list.length > KNOWLEDGE_ATTACHMENT_MAX_PER_DOC) {
+      throw new BadRequestException(
+        `A policy can have at most ${KNOWLEDGE_ATTACHMENT_MAX_PER_DOC} attachments`,
+      );
+    }
+
+    // Validate everything first so a bad file does not leave a half-saved batch.
+    const prepared = list.map((file) => {
+      if (file.buffer.length > KNOWLEDGE_ATTACHMENT_MAX_BYTES) {
+        throw new BadRequestException(
+          `"${file.originalname}" is larger than ${KNOWLEDGE_ATTACHMENT_MAX_BYTES / (1024 * 1024)} MB`,
+        );
+      }
+      // multer decodes names as latin1; restore UTF-8 (Arabic file names)
+      let originalName = file.originalname || 'attachment';
+      try {
+        const decoded = Buffer.from(originalName, 'latin1').toString('utf8');
+        if (!decoded.includes('\uFFFD')) originalName = decoded;
+      } catch {
+        /* keep original */
+      }
+      const { ext, mimeType } = this.detectKnowledgeAttachment(file.buffer, originalName);
+      return { file, originalName: originalName.replace(/[\\/\r\n"]/g, '_').slice(0, 200), ext, mimeType };
+    });
+
+    const dir = this.knowledgeAttachmentsDir(companyId);
+    mkdirSync(dir, { recursive: true });
+    const created = [];
+    for (const item of prepared) {
+      const storageKey = `${randomUUID().replace(/-/g, '')}.${item.ext}`;
+      writeFileSync(join(dir, storageKey), item.file.buffer);
+      created.push(
+        await this.prisma.knowledgeAttachment.create({
+          data: {
+            knowledgeDocumentId: id,
+            companyId,
+            fileName: item.originalName,
+            mimeType: item.mimeType,
+            byteSize: item.file.buffer.length,
+            storageKey,
+            uploadedById: user.userId,
+          },
+          select: KNOWLEDGE_ATTACHMENT_SELECT.select,
+        }),
+      );
+    }
+    await this.prisma.knowledgeDocument.update({ where: { id }, data: { updatedAt: new Date() } });
+    return created;
+  }
+
+  async resolveKnowledgeAttachment(user: AuthUser, id: string, attachmentId: string) {
+    assertPermission(user, 'knowledge.read');
+    const companyId = requireCompanyId(user);
+    const att = await this.prisma.knowledgeAttachment.findFirst({
+      where: { id: attachmentId, knowledgeDocumentId: id, companyId },
+    });
+    if (!att) throw new NotFoundException('Attachment not found');
+    const full = join(this.knowledgeAttachmentsDir(companyId), basename(att.storageKey));
+    if (!existsSync(full)) throw new NotFoundException('Attachment file is missing on the server');
+    return { path: full, fileName: att.fileName, mimeType: att.mimeType, byteSize: att.byteSize };
+  }
+
+  async removeKnowledgeAttachment(user: AuthUser, id: string, attachmentId: string) {
+    assertPermission(user, 'knowledge.write');
+    const companyId = requireCompanyId(user);
+    const att = await this.prisma.knowledgeAttachment.findFirst({
+      where: { id: attachmentId, knowledgeDocumentId: id, companyId },
+    });
+    if (!att) throw new NotFoundException('Attachment not found');
+    const full = join(this.knowledgeAttachmentsDir(companyId), basename(att.storageKey));
+    if (existsSync(full)) {
+      try {
+        unlinkSync(full);
+      } catch {
+        /* DB row is removed regardless */
+      }
+    }
+    await this.prisma.knowledgeAttachment.delete({ where: { id: att.id } });
+    return { ok: true };
   }
 
   /** Split text into ~500-char chunks with ~50-char overlap. */
@@ -1893,7 +2073,21 @@ export class CatalogService {
     const companyId = requireCompanyId(user);
     const existing = await this.prisma.knowledgeDocument.findFirst({ where: { id, companyId } });
     if (!existing) throw new BadRequestException('Document not found');
+    const atts = await this.prisma.knowledgeAttachment.findMany({
+      where: { knowledgeDocumentId: id, companyId },
+      select: { storageKey: true },
+    });
     await this.prisma.knowledgeDocument.delete({ where: { id } });
+    for (const a of atts) {
+      const full = join(this.knowledgeAttachmentsDir(companyId), basename(a.storageKey));
+      if (existsSync(full)) {
+        try {
+          unlinkSync(full);
+        } catch {
+          /* ignore */
+        }
+      }
+    }
     return { ok: true };
   }
 
@@ -1914,6 +2108,7 @@ export class CatalogService {
           },
         ],
       },
+      include: { attachments: KNOWLEDGE_ATTACHMENT_SELECT },
       take: 20,
     });
   }
@@ -2869,7 +3064,7 @@ export class CatalogService {
     const href =
       type.includes('MEMO')
         ? '/employee/memos'
-        : type.includes('VIOLATION')
+        : type.includes('VIOLATION') || type.includes('DISCIPLINARY')
           ? '/employee/violations'
           : type.includes('DECISION')
             ? '/employee/decisions'
@@ -4503,20 +4698,6 @@ export class CatalogService {
         ],
       },
       {
-        module: 'leave',
-        fieldKey: 'leaveType',
-        labelEn: 'Leave type',
-        labelAr: 'نوع الإجازة',
-        options: [
-          'Annual Leave',
-          'Sick Leave',
-          'Administrative Leave',
-          'Unpaid Leave',
-          'Eid Al-Fitr',
-          'Eid Al-Adha',
-        ],
-      },
-      {
         module: 'requests',
         fieldKey: 'priority',
         labelEn: 'Request priority',
@@ -4672,5 +4853,84 @@ export class CatalogService {
     if (!existing) throw new NotFoundException('Field customization not found');
     await this.prisma.companyBrandAsset.delete({ where: { id } });
     return { ok: true };
+  }
+  /* ── Company theme (admin-configurable accent / palette) ───────────── */
+  private static readonly THEME_KIND = 'THEME_CONFIG';
+  private static readonly THEME_COLOR_KEYS = [
+    'accent',
+    'accentSoft',
+    'accentDeep',
+    'accentMuted',
+    'primary',
+    'background',
+    'success',
+    'warning',
+    'danger',
+  ] as const;
+
+  private sanitizeTheme(body: any) {
+    const hex = /^#[0-9a-fA-F]{6}$/;
+    const out: Record<string, string> = {};
+    for (const key of CatalogService.THEME_COLOR_KEYS) {
+      const raw = body?.[key];
+      if (raw == null || raw === '') continue;
+      const v = String(raw).trim();
+      if (!hex.test(v)) {
+        throw new BadRequestException(`Invalid color for ${key}: use a #RRGGBB hex value`);
+      }
+      out[key] = v.toUpperCase();
+    }
+    if (!out.accent) throw new BadRequestException('accent color is required');
+    const preset = String(body?.preset ?? 'custom')
+      .trim()
+      .slice(0, 32)
+      .replace(/[^a-zA-Z0-9_-]/g, '');
+    return { preset: preset || 'custom', ...out };
+  }
+
+  /** Any authenticated company user can read the theme (it styles the whole UI). */
+  async getTheme(user: AuthUser) {
+    const companyId = requireCompanyId(user);
+    const row = await this.prisma.companyBrandAsset.findFirst({
+      where: { companyId, kind: CatalogService.THEME_KIND },
+      orderBy: { createdAt: 'desc' },
+    });
+    if (!row?.meta) return { configured: false, theme: null };
+    return { configured: true, theme: row.meta as Record<string, string> };
+  }
+
+  async saveTheme(user: AuthUser, body: any) {
+    assertPermission(user, 'settings.write');
+    const companyId = requireCompanyId(user);
+    const theme = this.sanitizeTheme(body);
+    const existing = await this.prisma.companyBrandAsset.findFirst({
+      where: { companyId, kind: CatalogService.THEME_KIND },
+    });
+    if (existing) {
+      await this.prisma.companyBrandAsset.update({
+        where: { id: existing.id },
+        data: { meta: theme as Prisma.InputJsonValue },
+      });
+    } else {
+      await this.prisma.companyBrandAsset.create({
+        data: {
+          companyId,
+          kind: CatalogService.THEME_KIND,
+          label: 'theme',
+          fileUrl: 'inline://theme',
+          meta: theme as Prisma.InputJsonValue,
+        },
+      });
+    }
+    return { configured: true, theme };
+  }
+
+  async resetTheme(user: AuthUser) {
+    assertPermission(user, 'settings.write');
+    const companyId = requireCompanyId(user);
+    await this.prisma.companyBrandAsset.deleteMany({
+      where: { companyId, kind: CatalogService.THEME_KIND },
+    });
+    return { configured: false, theme: null };
   }
 }

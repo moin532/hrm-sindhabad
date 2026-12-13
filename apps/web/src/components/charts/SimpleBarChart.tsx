@@ -10,7 +10,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { CHART_COLORS_HEX } from "@/lib/chartUtils";
+import { CHART_COLORS } from "@/lib/chartUtils";
 
 type Point = { name: string; value: number };
 
@@ -51,14 +51,14 @@ export function SimpleBarChart({ data }: { data: Point[] }) {
               fontSize: 12,
               padding: "10px 12px",
               background: "#fff",
-              color: "#17232B",
+              color: "var(--charcoal)",
             }}
           />
           <Bar dataKey="value" radius={[8, 8, 0, 0]} maxBarSize={44}>
             {data.map((_, i) => (
               <Cell
                 key={`bar-${i}`}
-                fill={CHART_COLORS_HEX[i % CHART_COLORS_HEX.length]}
+                fill={CHART_COLORS[i % CHART_COLORS.length]}
               />
             ))}
           </Bar>

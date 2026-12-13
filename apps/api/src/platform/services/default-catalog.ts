@@ -333,6 +333,7 @@ export const DEFAULT_SERVICE_DEFINITIONS: CatalogSeedService[] = [
           key: 'leaveType',
           type: 'select',
           required: true,
+          optionsSource: 'leaveTypes',
           options: [
             'ANNUAL',
             'SICK',

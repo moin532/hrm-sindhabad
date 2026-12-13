@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -10,6 +10,7 @@ import { fieldClass } from "@/components/ui/AdvancedFilterPanel";
 import { ViewDetailsModal } from "@/components/ui/ViewDetailsModal";
 import { RowActions } from "@/components/ui/RowActions";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { PaginationBar, paginateSlice } from "@/components/ui/PaginationBar";
 import { useCompanyApi } from "@/hooks/useCompanyApi";
 import { apiDelete, apiGet, apiPost } from "@/lib/api";
 import { useLocaleStore } from "@/stores/locale-store";
@@ -36,8 +37,27 @@ type Signatory = { id: string; nameEn: string; designationEn: string };
 export default function DocumentsPage() {
   const locale = useLocaleStore((s) => s.locale);
   const router = useRouter();
+
+  // Sidebar "Document editor" opens this page with ?new=1 → go straight to the create dialog.
   const { accessToken } = useAuthStore();
   const { data, loading, error, reload, companyId } = useCompanyApi<Doc[]>("/documents");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const paged = useMemo(
+    () => paginateSlice(data ?? [], page, pageSize),
+    [data, page, pageSize],
+  );
+  const autoOpenedRef = useRef(false);
+  useEffect(() => {
+    if (autoOpenedRef.current || typeof window === "undefined") return;
+    if (!accessToken || !companyId) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("new") !== "1") return;
+    autoOpenedRef.current = true;
+    router.replace("/documents");
+    void openCreate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [accessToken, companyId]);
   const { data: templates } = useCompanyApi<Template[]>("/documents/templates");
   const [open, setOpen] = useState(false);
   const [viewing, setViewing] = useState<Doc | null>(null);
@@ -150,10 +170,23 @@ export default function DocumentsPage() {
 
       <EntityDataTable
         loading={loading}
-        rows={data ?? []}
+        rows={paged.items}
         rowKey={(r) => r.id}
         emptyTitle="No documents yet"
         onRowClick={(r) => setViewing(r)}
+        footer={
+          <PaginationBar
+            page={paged.page}
+            pageSize={pageSize}
+            total={data?.length ?? 0}
+            locale={locale}
+            onPageChange={setPage}
+            onPageSizeChange={(n) => {
+              setPageSize(n);
+              setPage(1);
+            }}
+          />
+        }
         columns={[
           {
             key: "title",

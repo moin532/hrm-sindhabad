@@ -67,7 +67,7 @@ function Donut({
   const p = (present / total) * 100;
   const a = (absent / total) * 100;
   const l = (leave / total) * 100;
-  const gradient = `conic-gradient(#707A45 0 ${p}%, #A45A4A ${p}% ${p + a}%, #C6A15B ${p + a}% ${p + a + l}%, #F5F2EB ${p + a + l}% 100%)`;
+  const gradient = `conic-gradient(#707A45 0 ${p}%, #A45A4A ${p}% ${p + a}%, var(--gold) ${p + a}% ${p + a + l}%, #F5F2EB ${p + a + l}% 100%)`;
   return (
     <div className="flex flex-wrap items-center gap-5">
       <div

@@ -7,16 +7,31 @@ import {
   Cable,
   ClipboardList,
   FormInput,
+  ListChecks,
+  Palette,
   Shield,
   Users,
 } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { EntityDataTable } from "@/components/ui/EntityDataTable";
 import { FolderTabs } from "@/components/ui/FolderTabs";
+import { AppearancePanel } from "./AppearancePanel";
+import { RequestFormsPanel } from "./RequestFormsPanel";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { apiDelete, apiGet, apiPatch, apiPost } from "@/lib/api";
 import { useAuthStore } from "@/stores/auth-store";
 import { useLocaleStore } from "@/stores/locale-store";
+import { useToastStore } from "@/stores/toast-store";
+
+type LeaveTypeRow = {
+  id: string;
+  code: string;
+  nameEn: string;
+  nameAr: string;
+  paid: boolean;
+  annualQuota?: number | null;
+  isActive: boolean;
+};
 
 type Integrations = {
   openai: string;
@@ -98,7 +113,9 @@ const TABS = [
   { id: "integrations", labelEn: "Integrations", labelAr: "التكاملات" },
   { id: "roles", labelEn: "Access roles", labelAr: "أدوار الوصول" },
   { id: "people", labelEn: "People access", labelAr: "صلاحيات الأشخاص" },
-  { id: "fields", labelEn: "Field customization", labelAr: "تخصيص الحقول" },
+  { id: "forms", labelEn: "Request forms", labelAr: "نماذج الطلبات" },
+  { id: "fields", labelEn: "Dropdown lists", labelAr: "القوائم المنسدلة" },
+  { id: "appearance", labelEn: "Appearance", labelAr: "المظهر" },
   { id: "audit", labelEn: "Audit log", labelAr: "سجل التدقيق" },
 ] as const;
 
@@ -108,9 +125,79 @@ const SETTINGS_ICONS: Record<TabId, ReactNode> = {
   integrations: <Cable size={15} strokeWidth={1.7} />,
   roles: <Shield size={15} strokeWidth={1.7} />,
   people: <Users size={15} strokeWidth={1.7} />,
+  forms: <ListChecks size={15} strokeWidth={1.7} />,
   fields: <FormInput size={15} strokeWidth={1.7} />,
+  appearance: <Palette size={15} strokeWidth={1.7} />,
   audit: <ClipboardList size={15} strokeWidth={1.7} />,
 };
+
+type AiHealth = {
+  configured: boolean;
+  model: string;
+  ok?: boolean;
+  reason?: string;
+  message?: { en: string; ar: string };
+  checkedAt?: string;
+};
+
+function AiConnectionCard() {
+  const locale = useLocaleStore((s) => s.locale);
+  const ar = locale === "ar";
+  const { accessToken, activeCompany } = useAuthStore();
+  const [health, setHealth] = useState<AiHealth | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  async function test() {
+    if (!accessToken || !activeCompany) return;
+    setBusy(true);
+    setErr(null);
+    try {
+      setHealth(await apiGet<AiHealth>("/ai/status?probe=force", accessToken, activeCompany.id));
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Failed");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="hr-card space-y-2 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-[15px] font-semibold text-[#071D27]">
+          {ar ? "اتصال المساعد الذكي (AI)" : "AI assistant connection"}
+        </h3>
+        <button type="button" className="dash-chip" disabled={busy} onClick={() => void test()}>
+          {busy ? (ar ? "جارٍ الاختبار…" : "Testing…") : ar ? "اختبار الاتصال" : "Test connection"}
+        </button>
+      </div>
+      {health ? (
+        <p
+          className={`text-[13px] ${health.ok ? "text-[var(--semantic-success-fg)]" : "text-[var(--semantic-danger-fg)]"}`}
+        >
+          {health.ok
+            ? ar
+              ? `المساعد متصل ويعمل (النموذج: ${health.model}).`
+              : `The AI assistant is connected and working (model: ${health.model}).`
+            : health.message
+              ? ar
+                ? health.message.ar
+                : health.message.en
+              : ar
+                ? "تعذّر الاتصال."
+                : "Connection failed."}
+        </p>
+      ) : (
+        <p className="text-[12px] text-[#071D27]/60">
+          {ar
+            ? "اضغط «اختبار الاتصال» للتحقق من مفتاح OpenAI والرصيد والنموذج."
+            : "Press “Test connection” to verify the OpenAI key, credit balance and model."}
+        </p>
+      )}
+      {err ? <p className="text-[12px] text-[var(--semantic-danger-fg)]">{err}</p> : null}
+    </div>
+  );
+}
 
 export function SettingsClient() {
   const locale = useLocaleStore((s) => s.locale);
@@ -142,9 +229,20 @@ export function SettingsClient() {
     optionsText: "",
   });
   const [fieldBusy, setFieldBusy] = useState(false);
+  const [leaveTypes, setLeaveTypes] = useState<LeaveTypeRow[]>([]);
+  const [leaveForm, setLeaveForm] = useState({
+    code: "",
+    nameEn: "",
+    nameAr: "",
+    paid: true,
+    annualQuota: "",
+  });
+  const [leaveBusy, setLeaveBusy] = useState(false);
   const [audit, setAudit] = useState<AuditPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const toastSuccess = useToastStore((s) => s.success);
+  const toastError = useToastStore((s) => s.error);
 
   useEffect(() => {
     if (tabParam && TABS.some((t) => t.id === tabParam)) setTabState(tabParam);
@@ -167,13 +265,20 @@ export function SettingsClient() {
             await apiGet<AccessMember[]>("/settings/access-members", accessToken, activeCompany.id),
           );
         } else if (tab === "fields") {
-          setFields(
-            await apiGet<FieldCustomization[]>(
+          const [fieldRows, leaveRows] = await Promise.all([
+            apiGet<FieldCustomization[]>(
               "/settings/field-customizations",
               accessToken,
               activeCompany.id,
             ),
-          );
+            apiGet<LeaveTypeRow[]>(
+              "/leave/types?includeInactive=1",
+              accessToken,
+              activeCompany.id,
+            ).catch(() => [] as LeaveTypeRow[]),
+          ]);
+          setFields(fieldRows);
+          setLeaveTypes(leaveRows ?? []);
         } else if (tab === "audit") {
           setAudit(await apiGet<AuditPayload>("/settings/audit", accessToken, activeCompany.id));
         }
@@ -265,22 +370,39 @@ export function SettingsClient() {
     }
   }
 
-  async function updateFieldOptions(row: FieldCustomization, optionsText: string) {
+  async function updateField(
+    row: FieldCustomization,
+    patch: {
+      module?: string;
+      fieldKey?: string;
+      labelEn?: string;
+      labelAr?: string | null;
+      optionsText?: string;
+      isActive?: boolean;
+    },
+  ) {
     if (!accessToken || !activeCompany) return;
     setFieldBusy(true);
     try {
+      const { optionsText, ...rest } = patch;
       await apiPatch(
         `/settings/field-customizations/${row.id}`,
         accessToken,
         {
-          options: optionsText
-            .split("\n")
-            .map((s) => s.trim())
-            .filter(Boolean),
+          ...rest,
+          ...(optionsText !== undefined
+            ? {
+                options: optionsText
+                  .split("\n")
+                  .map((s) => s.trim())
+                  .filter(Boolean),
+              }
+            : {}),
         },
         activeCompany.id,
       );
       await reloadFields();
+      toastSuccess(locale === "ar" ? "تم الحفظ" : "Saved");
     } catch (err) {
       alert(err instanceof Error ? err.message : "Update failed");
     } finally {
@@ -299,6 +421,115 @@ export function SettingsClient() {
       alert(err instanceof Error ? err.message : "Delete failed");
     } finally {
       setFieldBusy(false);
+    }
+  }
+
+  async function reloadLeaveTypes() {
+    if (!accessToken || !activeCompany) return;
+    setLeaveTypes(
+      (await apiGet<LeaveTypeRow[]>(
+        "/leave/types?includeInactive=1",
+        accessToken,
+        activeCompany.id,
+      )) ?? [],
+    );
+  }
+
+  async function saveLeaveType() {
+    if (!accessToken || !activeCompany) return;
+    if (!leaveForm.code.trim() || !leaveForm.nameEn.trim()) {
+      toastError(
+        locale === "ar" ? "الرمز والاسم مطلوبان" : "Code and English name are required",
+      );
+      return;
+    }
+    setLeaveBusy(true);
+    try {
+      await apiPost(
+        "/leave/types",
+        accessToken,
+        {
+          code: leaveForm.code.trim(),
+          nameEn: leaveForm.nameEn.trim(),
+          nameAr: leaveForm.nameAr.trim() || leaveForm.nameEn.trim(),
+          paid: leaveForm.paid,
+          annualQuota: leaveForm.annualQuota.trim()
+            ? Number(leaveForm.annualQuota)
+            : null,
+        },
+        activeCompany.id,
+      );
+      setLeaveForm({
+        code: "",
+        nameEn: "",
+        nameAr: "",
+        paid: true,
+        annualQuota: "",
+      });
+      await reloadLeaveTypes();
+      toastSuccess(
+        locale === "ar" ? "تمت إضافة نوع الإجازة" : "Leave type added",
+        leaveForm.nameEn.trim(),
+      );
+    } catch (err) {
+      toastError(
+        locale === "ar" ? "فشل الحفظ" : "Save failed",
+        err instanceof Error ? err.message : undefined,
+      );
+    } finally {
+      setLeaveBusy(false);
+    }
+  }
+
+  async function updateLeaveType(
+    row: LeaveTypeRow,
+    patch: Partial<LeaveTypeRow> & { annualQuota?: number | null },
+  ) {
+    if (!accessToken || !activeCompany) return;
+    setLeaveBusy(true);
+    try {
+      await apiPatch(`/leave/types/${row.id}`, accessToken, patch, activeCompany.id);
+      await reloadLeaveTypes();
+      toastSuccess(
+        locale === "ar" ? "تم تحديث نوع الإجازة" : "Leave type updated",
+        patch.nameEn ?? row.nameEn,
+      );
+    } catch (err) {
+      toastError(
+        locale === "ar" ? "فشل التحديث" : "Update failed",
+        err instanceof Error ? err.message : undefined,
+      );
+    } finally {
+      setLeaveBusy(false);
+    }
+  }
+
+  async function removeLeaveType(row: LeaveTypeRow) {
+    if (!accessToken || !activeCompany) return;
+    if (
+      !confirm(
+        locale === "ar"
+          ? `إزالة نوع الإجازة «${row.nameAr || row.nameEn}» من القوائم؟`
+          : `Remove leave type “${row.nameEn}” from dropdowns?`,
+      )
+    ) {
+      return;
+    }
+    setLeaveBusy(true);
+    try {
+      await apiDelete(`/leave/types/${row.id}`, accessToken, activeCompany.id);
+      await reloadLeaveTypes();
+      toastSuccess(
+        locale === "ar" ? "تمت إزالة نوع الإجازة" : "Leave type removed",
+        row.nameEn,
+      );
+    } catch (err) {
+      toastError(
+        locale === "ar" ? "فشل الحذف" : "Delete failed",
+        err instanceof Error ? err.message : undefined,
+      );
+    } finally {
+      setLeaveBusy(false);
     }
   }
 
@@ -347,6 +578,8 @@ export function SettingsClient() {
       {loading ? <div className="hr-card p-6 text-[13px] text-[var(--text-taupe)]">Loading…</div> : null}
 
       {!loading && tab === "integrations" ? (
+        <div className="page-stack">
+        <AiConnectionCard />
         <EntityDataTable
           title="Integrations"
           rows={integrationRows}
@@ -361,6 +594,7 @@ export function SettingsClient() {
             },
           ]}
         />
+        </div>
       ) : null}
 
       {!loading && tab === "roles" ? (
@@ -476,12 +710,154 @@ export function SettingsClient() {
         <div className="page-stack">
           <div className="hr-card space-y-3 p-5">
             <h3 className="text-[15px] font-semibold text-[#071D27]">
+              {locale === "ar"
+                ? "أنواع الإجازة (طلب الإجازة)"
+                : "Leave types (Leave Request dropdown)"}
+            </h3>
+            <p className="text-[12px] text-[#071D27]/60">
+              {locale === "ar"
+                ? "أضف أو عدّل أو احذف خيارات قائمة «نوع الإجازة» في طلبات الإجازة. التغييرات تظهر مباشرة في نموذج الطلب."
+                : "Add, edit, or remove options in the Leave Request “Leave type” dropdown. Changes appear immediately on the request form."}
+            </p>
+            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-5">
+              <input
+                className="ios-field"
+                placeholder={locale === "ar" ? "الرمز (مثل ANNUAL)" : "Code (e.g. ANNUAL)"}
+                value={leaveForm.code}
+                onChange={(e) => setLeaveForm({ ...leaveForm, code: e.target.value })}
+              />
+              <input
+                className="ios-field"
+                placeholder={locale === "ar" ? "الاسم EN" : "Name (EN)"}
+                value={leaveForm.nameEn}
+                onChange={(e) => setLeaveForm({ ...leaveForm, nameEn: e.target.value })}
+              />
+              <input
+                className="ios-field"
+                placeholder={locale === "ar" ? "الاسم AR" : "Name (AR)"}
+                value={leaveForm.nameAr}
+                onChange={(e) => setLeaveForm({ ...leaveForm, nameAr: e.target.value })}
+              />
+              <input
+                className="ios-field"
+                type="number"
+                placeholder={locale === "ar" ? "الرصيد السنوي (اختياري)" : "Annual quota (optional)"}
+                value={leaveForm.annualQuota}
+                onChange={(e) =>
+                  setLeaveForm({ ...leaveForm, annualQuota: e.target.value })
+                }
+              />
+              <label className="ios-field flex items-center gap-2 text-[13px]">
+                <input
+                  type="checkbox"
+                  checked={leaveForm.paid}
+                  onChange={(e) =>
+                    setLeaveForm({ ...leaveForm, paid: e.target.checked })
+                  }
+                />
+                {locale === "ar" ? "مدفوعة" : "Paid"}
+              </label>
+            </div>
+            <button
+              type="button"
+              className="dash-primary-btn h-10 rounded-[0.9rem] px-4 text-[11px] font-semibold uppercase tracking-[0.16em]"
+              disabled={leaveBusy}
+              onClick={() => void saveLeaveType()}
+            >
+              {locale === "ar" ? "إضافة نوع إجازة" : "Add leave type"}
+            </button>
+
+            <div className="space-y-2 pt-2">
+              {leaveTypes.map((row) => (
+                <div
+                  key={row.id}
+                  className={`flex flex-wrap items-center gap-2 rounded-[0.9rem] border border-[#071D27]/08 bg-[#f8f8fa] p-3 ${
+                    row.isActive ? "" : "opacity-55"
+                  }`}
+                >
+                  <input
+                    className="ios-field w-28"
+                    defaultValue={row.code}
+                    disabled={leaveBusy}
+                    onBlur={(e) => {
+                      const next = e.target.value.trim().toUpperCase();
+                      if (next && next !== row.code) {
+                        void updateLeaveType(row, { code: next });
+                      }
+                    }}
+                  />
+                  <input
+                    className="ios-field min-w-[8rem] flex-1"
+                    defaultValue={row.nameEn}
+                    disabled={leaveBusy}
+                    onBlur={(e) => {
+                      const next = e.target.value.trim();
+                      if (next && next !== row.nameEn) {
+                        void updateLeaveType(row, { nameEn: next });
+                      }
+                    }}
+                  />
+                  <input
+                    className="ios-field min-w-[8rem] flex-1"
+                    defaultValue={row.nameAr}
+                    disabled={leaveBusy}
+                    onBlur={(e) => {
+                      const next = e.target.value.trim();
+                      if (next !== row.nameAr) {
+                        void updateLeaveType(row, { nameAr: next || row.nameEn });
+                      }
+                    }}
+                  />
+                  <label className="inline-flex items-center gap-1.5 text-[12px] text-[#071D27]/70">
+                    <input
+                      type="checkbox"
+                      checked={row.paid}
+                      disabled={leaveBusy}
+                      onChange={(e) =>
+                        void updateLeaveType(row, { paid: e.target.checked })
+                      }
+                    />
+                    {locale === "ar" ? "مدفوعة" : "Paid"}
+                  </label>
+                  {row.isActive ? (
+                    <button
+                      type="button"
+                      className="dash-chip text-[var(--semantic-danger-fg)]"
+                      disabled={leaveBusy}
+                      onClick={() => void removeLeaveType(row)}
+                    >
+                      {locale === "ar" ? "إزالة" : "Remove"}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="dash-chip"
+                      disabled={leaveBusy}
+                      onClick={() => void updateLeaveType(row, { isActive: true })}
+                    >
+                      {locale === "ar" ? "استعادة" : "Restore"}
+                    </button>
+                  )}
+                </div>
+              ))}
+              {!leaveTypes.length ? (
+                <p className="text-[13px] text-[var(--text-muted)]">
+                  {locale === "ar"
+                    ? "لا توجد أنواع إجازة بعد."
+                    : "No leave types yet."}
+                </p>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="hr-card space-y-3 p-5">
+            <h3 className="text-[15px] font-semibold text-[#071D27]">
               {locale === "ar" ? "إضافة حقل / خيارات" : "Add field / options"}
             </h3>
             <p className="text-[12px] text-[#071D27]/60">
               {locale === "ar"
-                ? "حقل «الأنواع» هنا يخصص خيارات القوائم المنسدلة ديناميكياً (فئات الأصول، أنواع الإجازات، أولوية الطلبات، وغيرها) دون تغيير الكود."
-                : "“Types” here means configurable dropdown option lists (asset categories, leave types, request priority, and more) — edit labels and choices without changing code."}
+                ? "خصص قوائم منسدلة أخرى (فئات الأصول، أولوية الطلبات، وغيرها). لأنواع الإجازة استخدم القسم أعلاه."
+                : "Configure other dropdown lists (asset categories, request priority, and more). For leave types, use the section above."}
             </p>
             <div className="grid gap-3 md:grid-cols-2">
               <select
@@ -490,7 +866,6 @@ export function SettingsClient() {
                 onChange={(e) => setFieldForm({ ...fieldForm, module: e.target.value })}
               >
                 <option value="requests">Requests</option>
-                <option value="leave">Leave</option>
                 <option value="assets">Assets</option>
                 <option value="general">General</option>
               </select>
@@ -535,40 +910,72 @@ export function SettingsClient() {
           </div>
 
           <div className="space-y-3">
-            {fields.map((row) => (
+            {fields
+              .filter((row) => !(row.module === "leave" && row.fieldKey === "leaveType"))
+              .map((row) => (
               <div key={row.id} className="hr-card space-y-3 p-5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
-                      {row.module} · {row.fieldKey}
-                    </p>
-                    <h4 className="mt-1 text-[15px] font-semibold text-[#071D27]">
-                      {locale === "ar" ? row.labelAr || row.labelEn : row.labelEn}
-                    </h4>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                    {row.module} · {row.fieldKey}
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <label className="inline-flex items-center gap-1.5 text-[12px] text-[#071D27]/70">
+                      <input
+                        type="checkbox"
+                        checked={row.isActive !== false}
+                        disabled={fieldBusy}
+                        onChange={(e) => void updateField(row, { isActive: e.target.checked })}
+                      />
+                      {locale === "ar" ? "مفعّل" : "Active"}
+                    </label>
+                    <button
+                      type="button"
+                      className="dash-chip text-[var(--semantic-danger-fg)]"
+                      disabled={fieldBusy}
+                      onClick={() => removeField(row.id)}
+                    >
+                      {locale === "ar" ? "حذف" : "Delete"}
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    className="dash-chip text-[var(--semantic-danger-fg)]"
+                </div>
+                <div className="grid gap-3 md:grid-cols-2">
+                  <input
+                    className="ios-field"
+                    defaultValue={row.labelEn}
                     disabled={fieldBusy}
-                    onClick={() => removeField(row.id)}
-                  >
-                    {locale === "ar" ? "حذف" : "Delete"}
-                  </button>
+                    placeholder={locale === "ar" ? "التسمية بالإنجليزية" : "Label (EN)"}
+                    onBlur={(e) => {
+                      const next = e.target.value.trim();
+                      if (next && next !== row.labelEn) void updateField(row, { labelEn: next });
+                    }}
+                  />
+                  <input
+                    className="ios-field"
+                    dir="rtl"
+                    defaultValue={row.labelAr ?? ""}
+                    disabled={fieldBusy}
+                    placeholder={locale === "ar" ? "التسمية بالعربية" : "Label (AR)"}
+                    onBlur={(e) => {
+                      const next = e.target.value.trim();
+                      if (next !== (row.labelAr ?? "")) void updateField(row, { labelAr: next || null });
+                    }}
+                  />
                 </div>
                 <textarea
                   className="ios-field"
                   rows={3}
                   defaultValue={row.options.join("\n")}
+                  disabled={fieldBusy}
                   onBlur={(e) => {
                     const next = e.target.value;
                     const prev = row.options.join("\n");
-                    if (next !== prev) updateFieldOptions(row, next);
+                    if (next !== prev) void updateField(row, { optionsText: next });
                   }}
                 />
                 <p className="text-[11px] text-[var(--text-muted)]">
                   {locale === "ar"
-                    ? "عدّل الخيارات ثم انقر خارج الحقل للحفظ."
-                    : "Edit options, then click outside the box to save."}
+                    ? "عدّل التسميات أو الخيارات ثم انقر خارج الحقل للحفظ."
+                    : "Edit labels or options, then click outside the box to save."}
                 </p>
               </div>
             ))}
@@ -580,6 +987,10 @@ export function SettingsClient() {
           </div>
         </div>
       ) : null}
+
+      {!loading && tab === "forms" ? <RequestFormsPanel /> : null}
+
+      {!loading && tab === "appearance" ? <AppearancePanel /> : null}
 
       {!loading && tab === "audit" ? (
         <div className="page-stack">

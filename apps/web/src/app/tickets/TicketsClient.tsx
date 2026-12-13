@@ -7,6 +7,7 @@ import { EntityDataTable } from "@/components/ui/EntityDataTable";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { fieldClass } from "@/components/ui/AdvancedFilterPanel";
 import { FolderTabs } from "@/components/ui/FolderTabs";
+import { PaginationBar, paginateSlice } from "@/components/ui/PaginationBar";
 import {
   CheckCircle2,
   CircleDot,
@@ -70,6 +71,15 @@ export default function TicketsClient() {
   const filtered = useMemo(
     () => (status ? rows.filter((r) => r.status === status) : rows),
     [rows, status],
+  );
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  useEffect(() => {
+    setPage(1);
+  }, [status]);
+  const paged = useMemo(
+    () => paginateSlice(filtered, page, pageSize),
+    [filtered, page, pageSize],
   );
 
   function openCreate() {
@@ -325,11 +335,24 @@ export default function TicketsClient() {
         ]}
       >
       <EntityDataTable
-        rows={filtered}
+        rows={paged.items}
         loading={loading}
         rowKey={(r) => r.id}
         emptyTitle="No tickets yet"
         onRowClick={(r) => setViewing(r)}
+        footer={
+          <PaginationBar
+            page={paged.page}
+            pageSize={pageSize}
+            total={filtered.length}
+            locale={locale}
+            onPageChange={setPage}
+            onPageSizeChange={(n) => {
+              setPageSize(n);
+              setPage(1);
+            }}
+          />
+        }
         columns={[
           { key: "id", header: "ID", render: (r) => r.id.slice(0, 8) },
           { key: "subject", header: "Subject", render: (r) => r.subject },

@@ -53,7 +53,7 @@ export default function WorkflowsPage() {
         }
       />
       {error ? <div className="hr-card mb-4 p-4 text-[13px] text-[var(--semantic-danger-fg)]">{error}</div> : null}
-      <div className="mb-4 flex flex-wrap gap-2">
+      <div className="mb-4 mt-4 flex flex-wrap gap-2">
         {(defs ?? []).map((d) => (
           <span key={d.id} className="rounded-md border border-[#071D27]/10 px-3 py-1 text-[12px]">
             {d.code} · {d.nameEn}

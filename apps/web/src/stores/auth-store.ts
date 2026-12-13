@@ -79,7 +79,7 @@ export const useAuthStore = create<AuthState>()(
         companies: state.companies,
         permissions: state.permissions,
       }),
-      onRehydrateStorage: () => (state, _error) => {
+      onRehydrateStorage: () => (state) => {
         // Always mark hydrated so AppShell never sticks on "Loading session…"
         if (state) state.setHasHydrated(true);
         else useAuthStore.setState({ _hasHydrated: true });

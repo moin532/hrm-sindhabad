@@ -597,6 +597,16 @@ export const navGroups: NavGroup[] = [
             href: "/documents",
           },
           {
+            labelEn: "Document editor",
+            labelAr: "محرر المستندات",
+            href: "/documents?new=1",
+          },
+          {
+            labelEn: "Company card",
+            labelAr: "بطاقة الشركة",
+            href: "/documents/company-card",
+          },
+          {
             labelEn: "Custodies",
             labelAr: "العهد",
             href: "/assets",

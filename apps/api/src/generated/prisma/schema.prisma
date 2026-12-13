@@ -80,6 +80,7 @@ model Company {
   positions                     Position[]
   jobOpenings                   JobOpening[]
   knowledgeChunks               KnowledgeChunk[]
+  knowledgeAttachments          KnowledgeAttachment[]
   knowledgeDocuments            KnowledgeDocument[]
   leaveLedgerEntries            LeaveLedgerEntry[]
   leavePolicies                 LeavePolicy[]
@@ -397,21 +398,23 @@ model EmployeeTransfer {
 }
 
 model User {
-  id              String              @id @default(cuid())
-  email           String              @unique
-  passwordHash    String
-  fullNameEn      String
-  fullNameAr      String?
-  isActive        Boolean             @default(true)
-  mfaEnabled      Boolean             @default(false)
-  lastLoginAt     DateTime?
-  createdAt       DateTime            @default(now())
-  updatedAt       DateTime            @updatedAt
-  aiConversations AiConversation[]
-  auditEvents     AuditEvent[]
-  memberships     CompanyMembership[]
-  employee        Employee?
-  sessions        Session[]
+  id                        String              @id @default(cuid())
+  email                     String              @unique
+  passwordHash              String
+  fullNameEn                String
+  fullNameAr                String?
+  isActive                  Boolean             @default(true)
+  mfaEnabled                Boolean             @default(false)
+  /// True only for self-signup accounts until the email link is confirmed.
+  emailVerificationRequired Boolean             @default(false)
+  lastLoginAt               DateTime?
+  createdAt                 DateTime            @default(now())
+  updatedAt                 DateTime            @updatedAt
+  aiConversations           AiConversation[]
+  auditEvents               AuditEvent[]
+  memberships               CompanyMembership[]
+  employee                  Employee?
+  sessions                  Session[]
 }
 
 model Role {
@@ -1396,6 +1399,7 @@ model KnowledgeDocument {
   createdAt       DateTime               @default(now())
   updatedAt       DateTime               @updatedAt
   chunks          KnowledgeChunk[]
+  attachments     KnowledgeAttachment[]
   company         Company                @relation(fields: [companyId], references: [id], onDelete: Cascade)
   acknowledgments PolicyAcknowledgment[]
 
@@ -1414,6 +1418,24 @@ model KnowledgeChunk {
 
   @@index([companyId, knowledgeDocumentId])
   @@index([knowledgeDocumentId, chunkIndex])
+}
+
+/// Extra files (Word, Excel, PowerPoint, PDF, images, text…) attached to a policy / knowledge document.
+model KnowledgeAttachment {
+  id                  String            @id @default(cuid())
+  knowledgeDocumentId String
+  companyId           String
+  fileName            String
+  mimeType            String
+  byteSize            Int
+  storageKey          String
+  uploadedById        String?
+  createdAt           DateTime          @default(now())
+  company             Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  document            KnowledgeDocument @relation(fields: [knowledgeDocumentId], references: [id], onDelete: Cascade)
+
+  @@index([knowledgeDocumentId])
+  @@index([companyId])
 }
 
 model PolicyAcknowledgment {

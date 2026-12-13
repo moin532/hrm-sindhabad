@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { apiLogin } from "@/lib/api";
 import { useAuthStore } from "@/stores/auth-store";
@@ -192,6 +193,11 @@ export default function LoginPage() {
             >
               {locale === "ar" ? "نسيت كلمة المرور؟" : "Forgot password?"}
             </button>
+            <p className="mt-3 text-center text-[12px]">
+              <Link href="/signup" className="auth-forgot-link">
+                {locale === "ar" ? "إنشاء حساب شركة جديد" : "New company? Create an account"}
+              </Link>
+            </p>
           </form>
         </div>
       </div>

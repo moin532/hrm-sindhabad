@@ -135,7 +135,13 @@ export class EmployeesService {
 
   async list(
     user: AuthUser,
-    query?: { search?: string; status?: string; workforceType?: string },
+    query?: {
+      search?: string;
+      status?: string;
+      workforceType?: string;
+      page?: number;
+      pageSize?: number;
+    },
   ) {
     const companyId = this.requireCompany(user);
 
@@ -161,14 +167,46 @@ export class EmployeesService {
         : {}),
     };
 
-    return this.prisma.employee.findMany({
-      where,
-      orderBy: [{ lastNameEn: 'asc' }, { firstNameEn: 'asc' }],
-      include: {
-        department: { select: { id: true, nameEn: true, nameAr: true } },
-        branch: { select: { id: true, nameEn: true, nameAr: true } },
-      },
-    });
+    const include = {
+      department: { select: { id: true, nameEn: true, nameAr: true } },
+      branch: { select: { id: true, nameEn: true, nameAr: true } },
+    } as const;
+
+    const orderBy = [{ lastNameEn: 'asc' as const }, { firstNameEn: 'asc' as const }];
+
+    // Opt-in pagination: dropdowns/forms keep calling without page and get a full array.
+    const paginate =
+      query?.page != null &&
+      Number.isFinite(query.page) &&
+      query.page > 0;
+
+    if (!paginate) {
+      return this.prisma.employee.findMany({ where, orderBy, include });
+    }
+
+    const pageSizeRaw = query?.pageSize != null ? Number(query.pageSize) : 20;
+    const pageSize = Math.min(100, Math.max(1, Number.isFinite(pageSizeRaw) ? pageSizeRaw : 20));
+    const page = Math.max(1, Math.floor(query!.page!));
+    const skip = (page - 1) * pageSize;
+
+    const [total, items] = await this.prisma.$transaction([
+      this.prisma.employee.count({ where }),
+      this.prisma.employee.findMany({
+        where,
+        orderBy,
+        include,
+        skip,
+        take: pageSize,
+      }),
+    ]);
+
+    return {
+      items,
+      total,
+      page,
+      pageSize,
+      totalPages: Math.max(1, Math.ceil(total / pageSize)),
+    };
   }
 
   async get(user: AuthUser, employeeId: string) {

@@ -5,7 +5,7 @@ import { ApexChart } from "@/components/charts/ApexChart";
 import {
   areaFill,
   baseChartOptions,
-  CHART_COLORS_HEX,
+  chartColorsHex,
   formatSAR,
 } from "@/lib/chartUtils";
 import { EntityDataTable } from "@/components/ui/EntityDataTable";
@@ -129,11 +129,11 @@ export function AnalyticsChart({
   const chartType = type === "pie" ? "donut" : type;
 
   const options = useMemo(() => {
-    const base = baseChartOptions("#17232B");
+    const base = baseChartOptions();
     if (chartType === "donut") {
       return {
         ...base,
-        colors: CHART_COLORS_HEX,
+        colors: chartColorsHex(),
         labels: categories,
         legend: {
           position: "bottom" as const,
@@ -161,9 +161,9 @@ export function AnalyticsChart({
     }
     return {
       ...base,
-      colors: CHART_COLORS_HEX,
+      colors: chartColorsHex(),
       chart: {
-        ...base.chart,
+        ...(base.chart as object),
         stacked: chartType === "bar" && series.length > 1,
       },
       stroke: {
@@ -181,9 +181,9 @@ export function AnalyticsChart({
               },
             }
           : base.plotOptions,
-      xaxis: { ...base.xaxis, categories },
+      xaxis: { ...(base.xaxis as object), categories },
       yaxis: {
-        ...base.yaxis,
+        ...(base.yaxis as object),
         labels: {
           ...(base.yaxis as { labels?: object }).labels,
           formatter: (val: number) =>
@@ -240,7 +240,7 @@ export function ResultsTable({
   if (!rows.length) return <EmptyAnalytics message={emptyTitle} />;
   const keys = Object.keys(rows[0]);
   return (
-    <EntityDataTable
+    <EntityDataTable<Record<string, unknown>>
       rowKey={(r) =>
         String(r.id ?? r.month ?? r.nameEn ?? r.status ?? JSON.stringify(r).slice(0, 40))
       }

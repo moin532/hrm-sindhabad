@@ -80,6 +80,25 @@ export class ServicesController {
     return this.services.catalog(user);
   }
 
+  @Get('admin/definitions')
+  adminDefinitions(@CurrentUser() user: AuthUser) {
+    return this.services.adminDefinitions(user);
+  }
+
+  @Patch('admin/definitions/:id')
+  updateDefinition(
+    @CurrentUser() user: AuthUser,
+    @Param('id') id: string,
+    @Body() body: Record<string, unknown>,
+  ) {
+    return this.services.updateDefinition(user, id, body as never);
+  }
+
+  @Post('admin/definitions/:id/reset')
+  resetDefinition(@CurrentUser() user: AuthUser, @Param('id') id: string) {
+    return this.services.resetDefinition(user, id);
+  }
+
   @Get('overview')
   overview(@CurrentUser() user: AuthUser) {
     return this.services.overview(user);

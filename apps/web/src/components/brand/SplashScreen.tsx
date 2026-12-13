@@ -88,7 +88,6 @@ export function SplashScreen() {
     const started = performance.now();
     let appReady = false;
     let finished = false;
-    let waitTimer: number | undefined;
     let exitTimer: number | undefined;
 
     function onReady() {
@@ -133,7 +132,7 @@ export function SplashScreen() {
       onReady();
     }
 
-    waitTimer = window.setInterval(() => {
+    const waitTimer = window.setInterval(() => {
       if (!appReady && performance.now() - started >= SPLASH_INTRO_MAX_MS) {
         root.classList.add("is-waiting");
       }

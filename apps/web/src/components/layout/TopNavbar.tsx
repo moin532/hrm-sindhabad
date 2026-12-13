@@ -100,6 +100,7 @@ export function TopNavbar({ onMenuClick }: Props) {
   const toggleLocale = useLocaleStore((s) => s.toggle);
   const { user, activeCompany, companies, accessToken, patchCompany, logout } =
     useAuthStore();
+  const canUseAi = useAuthStore((st) => st.permissions.includes("ai.use"));
   const [companyOpen, setCompanyOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
@@ -334,8 +335,8 @@ export function TopNavbar({ onMenuClick }: Props) {
           >
             <Menu size={18} strokeWidth={1.6} />
           </button>
-          <span className="flex items-center lg:hidden" aria-hidden>
-            <BrandMark width={36} markId="header" />
+          <span className="lux-header__brand flex items-center lg:hidden" aria-hidden>
+            <BrandMark width={32} markId="header" />
           </span>
 
           <nav className="lux-header__crumbs" aria-label="Breadcrumb">
@@ -449,6 +450,7 @@ export function TopNavbar({ onMenuClick }: Props) {
             ) : null}
           </div>
 
+          {canUseAi ? (
           <button
             type="button"
             className={`lux-header__slide lux-header__slide--ai ${
@@ -465,6 +467,7 @@ export function TopNavbar({ onMenuClick }: Props) {
               {locale === "ar" ? "اسأل AI" : "Ask AI"}
             </span>
           </button>
+          ) : null}
 
           <button
             type="button"
@@ -664,6 +667,19 @@ export function TopNavbar({ onMenuClick }: Props) {
                     ))}
                     <div className="my-1 border-t border-[var(--border-subtle)]" />
                   </div>
+                  {canUseAi ? (
+                  <button
+                    type="button"
+                    className="lux-header__menu-item lux-header__ai-menu-item"
+                    onClick={() => {
+                      setUserOpen(false);
+                      setAiOpen(true);
+                    }}
+                  >
+                    <AiOrbitIcon size={14} />
+                    {locale === "ar" ? "اسأل الذكاء الاصطناعي" : "Ask AI"}
+                  </button>
+                  ) : null}
                   <Link
                     href="/settings"
                     onClick={() => setUserOpen(false)}
@@ -719,7 +735,7 @@ export function TopNavbar({ onMenuClick }: Props) {
         }}
       />
 
-      <AIChatPanel open={aiOpen} onClose={() => setAiOpen(false)} />
+      {canUseAi ? <AIChatPanel open={aiOpen} onClose={() => setAiOpen(false)} /> : null}
     </header>
   );
 }

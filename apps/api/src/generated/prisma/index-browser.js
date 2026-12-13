@@ -337,6 +337,7 @@ exports.Prisma.UserScalarFieldEnum = {
   fullNameAr: 'fullNameAr',
   isActive: 'isActive',
   mfaEnabled: 'mfaEnabled',
+  emailVerificationRequired: 'emailVerificationRequired',
   lastLoginAt: 'lastLoginAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1043,6 +1044,18 @@ exports.Prisma.KnowledgeChunkScalarFieldEnum = {
   companyId: 'companyId',
   chunkIndex: 'chunkIndex',
   content: 'content',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.KnowledgeAttachmentScalarFieldEnum = {
+  id: 'id',
+  knowledgeDocumentId: 'knowledgeDocumentId',
+  companyId: 'companyId',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  byteSize: 'byteSize',
+  storageKey: 'storageKey',
+  uploadedById: 'uploadedById',
   createdAt: 'createdAt'
 };
 
@@ -2854,6 +2867,7 @@ exports.Prisma.ModelName = {
   GeneratedDocument: 'GeneratedDocument',
   KnowledgeDocument: 'KnowledgeDocument',
   KnowledgeChunk: 'KnowledgeChunk',
+  KnowledgeAttachment: 'KnowledgeAttachment',
   PolicyAcknowledgment: 'PolicyAcknowledgment',
   WorkflowDefinition: 'WorkflowDefinition',
   WorkflowInstance: 'WorkflowInstance',
